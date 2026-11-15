@@ -135,6 +135,10 @@
         "id": "serpong-utara",
         "lokasi": "Serpong Utara"
     },
+	  {
+        "id": "wonosobo",
+        "lokasi": "Wonosobo"
+    },
     {
         "id": "serpong",
         "lokasi": "Serpong"
@@ -2025,7 +2029,7 @@
     },
     {
         "id": "embong-malang",
-        "lokasi": "Embong Malang"
+        "lokasi": "Malang"
     },
     {
         "id": "basuki-rahmat",
