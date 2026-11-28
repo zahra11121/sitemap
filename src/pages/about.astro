@@ -5,6 +5,9 @@ import { Image } from 'astro:assets';
 // Menggunakan salah satu aset gambar produk galeri untuk ilustrasi about
 import Brokoli_2 from '../assets/products/Brokoli_2.jpg';
 
+const siteUrl = "https://greenfresh.co.id";
+const pageUrl = `${siteUrl}/about`;
+
 const companyData = {
   name: "CV Green Fresh Cipanas",
   npwp: "93.038.709.7-406.000",
@@ -20,7 +23,22 @@ const companyData = {
 };
 ---
 
-<Layout title="Tentang Kami — CV Green Fresh Cipanas">
+<Layout
+  title="Tentang Kami — CV Green Fresh Cipanas"
+  description="Profil resmi CV Green Fresh Cipanas, supplier sayur mayur segar, jamur, dan hasil tani B2B dari Pacet, Cianjur untuk hotel, restoran, katering, dan supermarket."
+  canonical={pageUrl}
+  lang="id"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="id" href={`${siteUrl}/about`} />
+    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/about`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/about`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/about`} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+  </Fragment>
 
   <!-- HERO SECTION ABOUT -->
   <section class="relative pt-12 pb-16 md:pt-24 md:pb-32 overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white select-none">

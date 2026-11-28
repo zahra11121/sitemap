@@ -5,6 +5,8 @@ import kotaData from '../../data/gabungan.json';
 const siteUrl = "https://greenfresh.co.id";
 // Menambahkan trailing slash pada URL halaman wilayah
 const pageUrl = `${siteUrl}/wilayah/`;
+const jaUrl = `${siteUrl}/ja/wilayah/`;
+const enUrl = `${siteUrl}/en/wilayah/`;
 
 const jsonLdSchema = {
   "@context": "https://schema.org",
@@ -58,9 +60,15 @@ function getUniqueDescription(id: string, namaLokasi: string) {
 <Layout 
   title="Daftar Area Layanan Supplier Sayuran — CV Green Fresh Cipanas"
   description="Pusat informasi area layanan pasokan sayur mayur segar B2B CV Green Fresh Cipanas untuk berbagai kota dan wilayah."
+  canonical={pageUrl}
+  lang="id"
 >
   <Fragment slot="head">
     <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" hreflang="id" href={pageUrl} />
+    <link rel="alternate" hreflang="ja" href={jaUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={pageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
     <meta name="robots" content="index, follow" />
   </Fragment>

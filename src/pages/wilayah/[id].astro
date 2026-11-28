@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import kotaData from '../../data/gabungan.json';
 
 // Import Seluruh 64 Gambar Produk
@@ -96,8 +97,13 @@ const kotaLain = [
 ].filter((k) => k.id !== item.id);
 
 // ====================== GENERATOR SPIN-TEXT 1000+ VARIASI UNIK ======================
-// Helper generator kombinasi modular acak terdeterminasi berdasarkan Hash ID
-function buildSpinVariations<T>(hashSeed: number, arrayA: string[], arrayB: string[], arrayC: string[], formatter: (a: string, b: string, c: string) => T): T[] {
+function buildSpinVariations<T>(
+  _hashSeed: number,
+  arrayA: string[],
+  arrayB: string[],
+  arrayC: string[],
+  formatter: (a: string, b: string, c: string) => T
+): T[] {
   const result: T[] = [];
   for (let i = 0; i < arrayA.length; i++) {
     for (let j = 0; j < arrayB.length; j++) {
@@ -111,26 +117,25 @@ function buildSpinVariations<T>(hashSeed: number, arrayA: string[], arrayB: stri
 
 // ====================== GENERATOR TITLES (Fokus Kata Kunci Utama) ======================
 const tKeyword = [
-  "Supplier Sayuran", 
-  "Distributor Sayuran", 
+  "Supplier Sayuran",
+  "Distributor Sayuran",
 ];
 
 const tWilayah = [
-  `${namaLokasi}`, 
-  `Segar ${namaLokasi}`, 
+  `${namaLokasi}`,
+  `Segar ${namaLokasi}`,
   `Terpercaya ${namaLokasi}`
 ];
 
 const tSuffix = [
-  "| CV Green Fresh Cipanas", 
-  "| Grade A", 
+  "| CV Green Fresh Cipanas",
+  "| Grade A",
   "| Langsung Dari Kebun"
 ];
 
-// Menghasilkan 3 x 4 x 4 = 48 variasi inti yang pas dan ramah SEO/Mobile
 const titles = buildSpinVariations(hash, tKeyword, tWilayah, tSuffix, (a, b, c) => `${a} ${b} ${c}`);
 
-// 2. GENERATOR DESCRIPTIONS (10 x 10 x 10 = 1.000 Variasi Unik)
+// 2. GENERATOR DESCRIPTIONS
 const dIntro = [
   `CV Green Fresh Cipanas adalah supplier & distributor sayuran segar Grade A di ${namaLokasi}`,
   `Butuh pemasok sayur segar berpengalaman di ${namaLokasi}? Green Fresh menyediakan`,
@@ -144,16 +149,16 @@ const dIntro = [
   `Vendor resmi pasokan komoditas segar langsung dari kebun Cipanas untuk bisnis Anda di ${namaLokasi}`
 ];
 const dMid = [
-  "untuk hotel, restoran, rumah sakit, dan katering pabrik.",
-  "skala B2B dengan garansi sortir QC ketat tangan pertama.",
-  "dengan skema fleksibel minimal order Rp 1.500.000 dan termin 7 hari.",
-  "didukung armada pengiriman rutin harian terintegrasi.",
-  "dengan jaminan retur 100% jika produk tidak memenuhi standar mutu.",
-  "menjamin kestabilan pasokan harian serta kepastian harga transparan.",
-  "melayani permintaan kustomisasi ukuran dan spesifikasi dapur industri.",
-  "berkelanjutan langsung dipanen dari kelompok tani dataran tinggi Puncak-Cipanas.",
-  "dilengkapi faktur resmi perusahaan dan layanan admin responsif 24/7.",
-  "dengan sistem distribusi higienis menjaga kestabilan ketersediaan komoditas."
+  " untuk hotel, restoran, rumah sakit, dan katering pabrik.",
+  " skala B2B dengan garansi sortir QC ketat tangan pertama.",
+  " dengan skema fleksibel minimal order Rp 1.500.000 dan termin 7 hari.",
+  " didukung armada pengiriman rutin harian terintegrasi.",
+  " dengan jaminan retur 100% jika produk tidak memenuhi standar mutu.",
+  " menjamin kestabilan pasokan harian serta kepastian harga transparan.",
+  " melayani permintaan kustomisasi ukuran dan spesifikasi dapur industri.",
+  " berkelanjutan langsung dipanen dari kelompok tani dataran tinggi Puncak-Cipanas.",
+  " dilengkapi faktur resmi perusahaan dan layanan admin responsif 24/7.",
+  " dengan sistem distribusi higienis menjaga kestabilan ketersediaan komoditas."
 ];
 const dOutro = [
   " Hubungi WhatsApp resmi kami 0877-8093-7884 untuk penawaran harga grosir terbaru.",
@@ -167,9 +172,9 @@ const dOutro = [
   " Rekening resmi pembayaran BCA atas nama CV Green Fresh Cipanas.",
   " Pilihan utama chef profesional dan manajemen perhotelan terkemuka."
 ];
-const descriptions = buildSpinVariations(hash, dIntro, dMid, dOutro, (a, b, c) => `${a} ${b}${c}`);
+const descriptions = buildSpinVariations(hash, dIntro, dMid, dOutro, (a, b, c) => `${a}${b}${c}`);
 
-// 3. GENERATOR ABOUT TEXTS (10 x 10 x 10 = 1.000 Variasi Unik)
+// 3. GENERATOR ABOUT TEXTS
 const aStart = [
   `Di kawasan komersial <strong>${namaLokasi}</strong>, <strong>CV Green Fresh Cipanas</strong> hadir sebagai mitra rantai pasok pangan profesional.`,
   `Sebagai <strong>distributor sayuran</strong> terkemuka di wilayah <strong>${namaLokasi}</strong>, kami memastikan kontinuitas pasokan harian Anda.`,
@@ -189,7 +194,7 @@ const aBody = [
   " Armada pengiriman harian kami bergerak sejak dini hari agar seluruh pesanan tiba tepat waktu sebelum operasional dapur dimulai.",
   " Jaminan retur 100% kami berikan untuk setiap komoditas yang tidak memenuhi kualifikasi kesegaran demi menjaga reputasi bisnis Anda.",
   " Kemitraan langsung dengan kelompok tani lokal memungkinkan kami memberikan kestabilan harga grosir yang sangat kompetitif.",
-  " Sistem manajemen rantai dingin (*cold chain*) kami jaga secara ketat untuk meminimalkan penyusutan bobot dan kadar air produk.",
+  " Sistem manajemen rantai dingin (cold chain) kami jaga secara ketat untuk meminimalkan penyusutan bobot dan kadar air produk.",
   " Kelengkapan dokumen faktur pajak dan administrasi legalitas korporasi siap kami fasilitasi untuk kemudahan klaim perusahaan.",
   " Skema pembayaran termin 7 hari (TOP 7) kami sediakan khusus untuk mendukung fleksibilitas arus kas bisnis korporasi mitra.",
   " Pilihan 64+ jenis komoditas segar ready stok siap dikirim sesuai spesifikasi ukuran dan potongan yang dibutuhkan dapur Anda."
@@ -226,7 +231,7 @@ const selectedAbout = aboutTexts[hash % aboutTexts.length];
 const logisticNotes = [
   `Pengiriman logistik ke ${namaLokasi} diberangkatkan langsung dari pool kebun Cipanas pada dini hari menggunakan armada berpendingin mikro untuk memastikan suhu sayuran hijau dan jamur tetap terjaga setibanya di dapur mitra ${namaLokasi}.`,
   `Jalur distribusi terpadu CV Green Fresh menjangkau seluruh titik komersial di ${namaLokasi} dengan estimasi kedatangan tepat waktu sebelum jam operasional dapur hotel dan restoran dimulai.`,
-  `Kami menerapkan sistem rantai dingin (*cold chain management*) dari dataran tinggi Puncak-Cipanas menuju sentra bisnis di ${namaLokasi}, meminimalkan susut bobot dan menjaga kerenyahan komoditas sayur premium.`,
+  `Kami menerapkan sistem rantai dingin (cold chain management) dari dataran tinggi Puncak-Cipanas menuju sentra bisnis di ${namaLokasi}, meminimalkan susut bobot dan menjaga kerenyahan komoditas sayur premium.`,
   `Didukung supir berpengalaman yang menguasai rute tercepat ke ${namaLokasi}, setiap pengiriman komoditas pertanian dijamin aman, bersih, dan langsung diserahterimakan kepada bagian gudang atau chef terkait.`,
 ];
 const selectedLogisticNote = logisticNotes[hash % logisticNotes.length];
@@ -373,7 +378,7 @@ const companyData = {
   bank: { name: "BCA", branch: "KCP Cipanas", accountName: "Green Fresh Cipanas", accountNumber: "1978400999" },
 };
 
-const products = [
+const products: { name: string; category: string; image: ImageMetadata }[] = [
   { name: 'Asparagus', category: 'Sayuran Premium', image: Asparagus_7 },
   { name: 'Bawang Bombay', category: 'Bumbu & Rempah', image: Bawang_Bombay_9 },
   { name: 'Bawang Daun', category: 'Bumbu & Rempah', image: Bawang_Daun_3 },
@@ -444,6 +449,8 @@ const categories = ['Semua', ...new Set(products.map(p => p.category))];
 
 const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/wilayah/${item.id}/`;
+// Sesuaikan URL ini jika halaman versi bahasa Inggris kamu punya struktur path yang berbeda
+const enPageUrl = `${siteUrl}/en/wilayah/${item.id}/`;
 
 const formattedPhone = companyData?.waNumber
   ? `+${companyData.waNumber.replace(/\D/g, "")}`
@@ -744,7 +751,7 @@ const jsonLdSchema = {
 ---
 
 <Layout
-  title={`${selectedTitle}`}
+  title={selectedTitle}
   description={selectedDescription}
   canonical={pageUrl}
 >
@@ -781,13 +788,15 @@ const jsonLdSchema = {
     <meta name="DC.language" content="id" />
 
     <!-- Hreflang -->
-    <link rel="alternate" hreflang="id-ID" href={pageUrl} />
-    <link rel="alternate" hreflang="x-default" href={pageUrl} />
+    <link rel="alternate" hreflang="id-ID" href={`${siteUrl}/wilayah/${item.id}/`} />
+    <link rel="alternate" hreflang="ja-JP" href={pageUrl} />
+    <link rel="alternate" hreflang="en-US" href={enPageUrl} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/wilayah/${item.id}/`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CV Green Fresh Cipanas" />
-    <meta property="og:title" content={`${selectedTitle}`} />
+    <meta property="og:title" content={selectedTitle} />
     <meta property="og:description" content={selectedDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="id_ID" />
@@ -812,152 +821,146 @@ const jsonLdSchema = {
     <!-- JSON-LD Schema -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
   </Fragment>
-  
+
   <!-- ================= HERO SECTION ================= -->
-<section id="hero" class="relative pt-20 pb-28 md:pt-48 md:pb-40 bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white overflow-hidden transition-all duration-300">
-  <div class="absolute inset-0 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-4xl">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs md:text-sm font-extrabold uppercase tracking-widest mb-6 backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-105">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-      <span>{selectedHeroBadge}</span>
-    </div>
-
-    <h1 class="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-snug md:leading-tight text-white mb-6">
-      {selectedTitle}
-    </h1>
-
-    <p class="text-emerald-100/90 text-sm sm:text-lg leading-relaxed max-w-3xl mx-auto font-light mb-10" set:html={selectedAbout}></p>
-
-    <div class="flex flex-col sm:flex-row justify-center gap-5 mt-8">
-      <a href="#order-form" class="px-8 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-xl transition-all duration-300 hover:scale-105 hover:bg-emerald-300 text-center">
-        Form Pesanan {namaLokasi}
-      </a>
-      <a href="#katalog" class="px-8 py-4 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 text-center">
-        Lihat Katalog ({products.length})
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- HIGHLIGHT INFO BAR -->
-<section class="py-6 md:py-8 bg-emerald-900 text-white border-y border-emerald-800 shadow-inner">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-      <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
-        <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedMinOrder}</div>
-        <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Minimal Order (MOV)</div>
+  <section id="hero" class="relative pt-20 pb-28 md:pt-48 md:pb-40 bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white overflow-hidden transition-all duration-300">
+    <div class="absolute inset-0 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs md:text-sm font-extrabold uppercase tracking-widest mb-6 backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-105">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>{selectedHeroBadge}</span>
       </div>
-      <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
-        <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedTermin}</div>
-        <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Termin Pembayaran</div>
-      </div>
-      <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
-        <div class="text-emerald-300 font-extrabold text-base md:text-xl">Bank BCA</div>
-        <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Rekening Perusahaan</div>
-      </div>
-      <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
-        <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedQC}</div>
-        <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Sortir Tangan Pertama</div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-snug md:leading-tight text-white mb-6">
+        {selectedTitle}
+      </h1>
+
+      <p class="text-emerald-100/90 text-sm sm:text-lg leading-relaxed max-w-3xl mx-auto font-light mb-10" set:html={selectedAbout}></p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-5 mt-8">
+        <a href="#order-form" class="px-8 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-xl transition-all duration-300 hover:scale-105 hover:bg-emerald-300 text-center">
+          Form Pesanan {namaLokasi}
+        </a>
+        <a href="#katalog" class="px-8 py-4 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 text-center">
+          Lihat Katalog ({products.length})
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- HIGHLIGHT INFO BAR -->
+  <section class="py-6 md:py-8 bg-emerald-900 text-white border-y border-emerald-800 shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedMinOrder}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Minimal Order (MOV)</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedTermin}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Termin Pembayaran</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">Bank BCA</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Rekening Perusahaan</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedQC}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">Sortir Tangan Pertama</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= VISI & MISI KORPORAT ================= -->
   <section class="py-12 md:py-20 bg-gradient-to-b from-white via-slate-50/50 to-emerald-50/20 border-b border-slate-200/80 relative overflow-hidden">
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-100/40 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-100/40 blur-[120px] rounded-full pointer-events-none"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-        <span>Komitmen Layanan B2B</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span>Komitmen Layanan B2B</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          Visi & Misi Strategis di <span class="text-emerald-700">{namaLokasi}</span>
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 font-normal leading-relaxed max-w-2xl mx-auto">
+          Landasan operasional dan komitmen penuh kami dalam menjaga kualitas serta kontinuitas rantai pasok kebutuhan segar harian Anda.
+        </p>
       </div>
-      <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-        Visi & Misi Strategis di <span class="text-emerald-700">{namaLokasi}</span>
-      </h2>
-      <p class="text-slate-600 text-sm sm:text-base mt-3 font-normal leading-relaxed max-w-2xl mx-auto">
-        Landasan operasional dan komitmen penuh kami dalam menjaga kualitas serta kontinuitas rantai pasok kebutuhan segar harian Anda.
-      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-600/30 flex-shrink-0">
+                👁️
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-extrabold text-emerald-700 tracking-widest block mb-0.5">Arah Perusahaan</span>
+                <h3 class="text-lg font-extrabold text-slate-900">{selectedVisionHeader}</h3>
+              </div>
+            </div>
+            <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
+              <p class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium italic">
+                "{selectedVision}"
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-100 flex-shrink-0"></span>
+            <span>Mutu pangan dan kontinuitas pasokan harian terjamin.</span>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-teal-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center text-xl shadow-md shadow-teal-600/30 flex-shrink-0">
+                🎯
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-extrabold text-teal-700 tracking-widest block mb-0.5">Langkah Strategis</span>
+                <h3 class="text-lg font-extrabold text-slate-900">Misi Operasional B2B</h3>
+              </div>
+            </div>
+            <ul class="space-y-2.5 bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
+              {selectedMissions.map((m) => (
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+                  <span class="text-slate-700 font-medium text-xs sm:text-sm leading-snug">{m}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-500 ring-4 ring-teal-100 flex-shrink-0"></span>
+            <span>{selectedMissionFooter}</span>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-      
-      <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
-        <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-600/30 flex-shrink-0">
-              👁️
-            </div>
-            <div>
-              <span class="text-[11px] uppercase font-extrabold text-emerald-700 tracking-widest block mb-0.5">Arah Perusahaan</span>
-              <h3 class="text-lg font-extrabold text-slate-900">{selectedVisionHeader}</h3>
-            </div>
-          </div>
-          <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
-            <p class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium italic">
-              "{selectedVision}"
-            </p>
-          </div>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-100 flex-shrink-0"></span>
-          <span>Mutu pangan dan kontinuitas pasokan harian terjamin.</span>
-        </div>
-      </div>
-
-      <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
-        <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-teal-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center text-xl shadow-md shadow-teal-600/30 flex-shrink-0">
-              🎯
-            </div>
-            <div>
-              <span class="text-[11px] uppercase font-extrabold text-teal-700 tracking-widest block mb-0.5">Langkah Strategis</span>
-              <h3 class="text-lg font-extrabold text-slate-900">Misi Operasional B2B</h3>
-            </div>
-          </div>
-          <ul class="space-y-2.5 bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
-            {selectedMissions.map((m) => (
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
-                <span class="text-slate-700 font-medium text-xs sm:text-sm leading-snug">{m}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-teal-500 ring-4 ring-teal-100 flex-shrink-0"></span>
-          <span>{selectedMissionFooter}</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ================= SECTION TAMBAHAN 100% UNIK: LOGISTIK & HOREKA LOKAL ================= -->
+  <!-- ================= SECTION TAMBAHAN 100% UNIK: LOGISTIK & HOREKA LOKAL ================= -->
   <section class="py-14 md:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        
-        <!-- Kotak 1: Rute & Pengiriman -->
         <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm">
           <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🚚 Rute & Jaminan Pengiriman</span>
           <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">Distribusi Rutin ke {namaLokasi}</h3>
           <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedLogisticNote}</p>
         </div>
 
-        <!-- Kotak 2: Standar Kualitas Horeka (Diubah ke tema terang senada) -->
         <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm relative overflow-hidden">
           <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-200/40 rounded-full blur-3xl"></div>
           <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🏨 Standar Kualitas Dapur Industri</span>
           <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">Mitra Horeka di {namaLokasi}</h3>
           <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedHorekaNote}</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -988,6 +991,7 @@ const jsonLdSchema = {
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           {categories.map((cat, index) => (
             <button
+              type="button"
               class={`filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
                 index === 0
                   ? 'bg-emerald-600 text-white shadow active-category scale-105'
@@ -1002,16 +1006,16 @@ const jsonLdSchema = {
       </div>
 
       <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
-        {products.map((item, index) => (
+        {products.map((prod, index) => (
           <div
             class={`product-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col group ${index >= 8 ? 'hidden' : ''}`}
-            data-name={item.name.toLowerCase()}
-            data-category={item.category}
+            data-name={prod.name.toLowerCase()}
+            data-category={prod.category}
           >
             <div class="relative aspect-square bg-slate-100 overflow-hidden">
               <Image
-                src={item.image}
-                alt={buildProductAlt(item)}
+                src={prod.image}
+                alt={buildProductAlt(prod)}
                 width={300}
                 height={300}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -1021,23 +1025,23 @@ const jsonLdSchema = {
                 quality={80}
               />
               <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-emerald-100">
-                {item.category}
+                {prod.category}
               </span>
             </div>
 
             <div class="p-4 md:p-5 flex flex-col flex-grow justify-between">
               <div>
                 <h3 class="font-extrabold text-slate-900 text-sm md:text-base line-clamp-1 group-hover:text-emerald-600">
-                  {item.name}
+                  {prod.name}
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Grade A Quality</p>
               </div>
 
               <button
                 type="button"
-                data-product-name={item.name}
+                data-product-name={prod.name}
                 class="add-to-form-btn mt-4 w-full py-2.5 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-xs text-center transition-all duration-300 hover:bg-emerald-600 hover:text-white active:scale-95 flex items-center justify-center gap-1.5 shadow-sm"
-                aria-label={`Tambah ${item.name} ke form pesanan`}
+                aria-label={`Tambah ${prod.name} ke form pesanan`}
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -1063,70 +1067,67 @@ const jsonLdSchema = {
       <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 mt-4">
         <p class="text-slate-500 text-xs font-semibold">Produk tidak ditemukan.</p>
       </div>
-
     </div>
   </section>
 
   <!-- ================= FORM DIRECT ORDER WA ================= -->
   <section id="order-form" class="relative z-20 transition-all duration-300 py-12 sm:py-16 md:py-20" style="background: linear-gradient(to bottom right, #f0fdf4, #ecfdf5, #f8fafc);">
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-200/50 blur-[140px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-200/50 blur-[140px] rounded-full pointer-events-none"></div>
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="bg-white/90 backdrop-blur-2xl text-slate-900 p-6 sm:p-10 rounded-[2.5rem] border border-emerald-100 shadow-2xl shadow-emerald-950/5 relative transition-all duration-500 hover:border-emerald-300">
-      
-      <div class="text-center mb-6">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          {selectedOrderSub}
-        </span>
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight mt-2">{selectedOrderTitle}</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-4 font-light">{selectedOrderDesc}</p>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="bg-white/90 backdrop-blur-2xl text-slate-900 p-6 sm:p-10 rounded-[2.5rem] border border-emerald-100 shadow-2xl shadow-emerald-950/5 relative transition-all duration-500 hover:border-emerald-300">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            {selectedOrderSub}
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight mt-2">{selectedOrderTitle}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4 font-light">{selectedOrderDesc}</p>
+        </div>
+
+        <form id="wa-order-form" class="space-y-5" data-lokasi={namaLokasi}>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama Usaha / Hotel / Resto *</label>
+              <input type="text" id="form-nama" required placeholder={`Nama Usaha di ${namaLokasi}`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+            <div>
+              <label for="form-alamat" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Alamat Kirim di {namaLokasi} *</label>
+              <input type="text" id="form-alamat" required placeholder={`Detail Alamat di ${namaLokasi}`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-tanggal" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tgl Pengiriman *</label>
+              <input type="date" id="form-tanggal" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+            <div>
+              <label for="form-pembayaran" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Metode Bayar</label>
+              <select id="form-pembayaran" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all">
+                <option value="Cash / Transfer Harian" class="bg-white text-slate-900">Cash / Transfer Harian (BCA 1978400999)</option>
+                <option value="Termin Pembayaran 7 Hari (TOP 7)" class="bg-white text-slate-900">Termin Pembayaran 7 Hari (B2B)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="form-komoditas" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Daftar Komoditas (Kg/Pack) *</label>
+            <textarea id="form-komoditas" rows="4" required placeholder="- Wortel: 50 Kg&#10;- Kentang: 30 Kg" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm font-mono bg-slate-50/80 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 transition-all duration-300 hover:scale-[1.01] hover:from-emerald-500 hover:to-teal-500 cursor-pointer flex items-center justify-center gap-2">
+            <span>Kirim Pesanan {namaLokasi} ke WhatsApp ({companyData.phone})</span>
+          </button>
+        </form>
       </div>
-
-      <form id="wa-order-form" class="space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label for="form-nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama Usaha / Hotel / Resto *</label>
-            <input type="text" id="form-nama" required placeholder={`Nama Usaha di ${namaLokasi}`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
-          </div>
-          <div>
-            <label for="form-alamat" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Alamat Kirim di {namaLokasi} *</label>
-            <input type="text" id="form-alamat" required placeholder={`Detail Alamat di ${namaLokasi}`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label for="form-tanggal" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tgl Pengiriman *</label>
-            <input type="date" id="form-tanggal" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
-          </div>
-          <div>
-            <label for="form-pembayaran" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Metode Bayar</label>
-            <select id="form-pembayaran" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all">
-              <option value="Cash / Transfer Harian" class="bg-white text-slate-900">Cash / Transfer Harian (BCA 1978400999)</option>
-              <option value="Termin Pembayaran 7 Hari (TOP 7)" class="bg-white text-slate-900">Termin Pembayaran 7 Hari (B2B)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="form-komoditas" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Daftar Komoditas (Kg/Pack) *</label>
-          <textarea id="form-komoditas" rows="4" required placeholder="- Wortel: 50 Kg&#10;- Kentang: 30 Kg" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm font-mono bg-slate-50/80 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 transition-all duration-300 hover:scale-[1.01] hover:from-emerald-500 hover:to-teal-500 cursor-pointer flex items-center justify-center gap-2">
-          <span>Kirim Pesanan {namaLokasi} ke WhatsApp ({companyData.phone})</span>
-        </button>
-      </form>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- ================= LEGAL, REKENING & MAPS ================= -->
   <section id="informasi-perusahaan" class="py-12 md:py-24 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        
         <div class="bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xl space-y-6 flex flex-col justify-between">
           <div>
             <span class="inline-block px-3.5 py-1 rounded-full bg-slate-200 text-slate-800 font-extrabold text-[10px] md:text-xs uppercase tracking-wider mb-2">Informasi Legalitas</span>
@@ -1142,7 +1143,7 @@ const jsonLdSchema = {
 
             <div class="flex items-center gap-3.5">
               <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">📞</div>
-              <p><strong>Telepon / WA Resmi:</strong> <a href={`https://wa.me/${companyData.waNumber}`} rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
+              <p><strong>Telepon / WA Resmi:</strong> <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
             </div>
           </div>
 
@@ -1168,19 +1169,18 @@ const jsonLdSchema = {
             <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — Supplier Sayur Mayur Pacet, Cianjur</p>
           </div>
           <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               title={`Lokasi CV Green Fresh Cipanas — Supplier Sayuran ${namaLokasi}`}
             ></iframe>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1235,11 +1235,10 @@ const jsonLdSchema = {
       </div>
     </div>
   </section>
-  
+
   <!-- ================= SECTION INTERNAL LINKING 4 KOTA ================= -->
   <section id="area-layanan-lain" class="py-12 md:py-16 bg-slate-900 text-white border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
       <div class="mb-6">
         <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-wider block mb-1">Jaringan Layanan B2B</span>
         <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -1269,48 +1268,49 @@ const jsonLdSchema = {
           );
         })}
       </div>
-
     </div>
   </section>
 
   <!-- ================= ANDROID APP STYLE BOTTOM NAVIGATION BAR ================= -->
- <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-2xl"
-     style="width:100%; max-width:100vw; overflow-x:hidden;">
-  <div class="max-w-md mx-auto px-2 py-2.5 flex justify-between items-center gap-1">
-
-    <a href="#hero" class="flex flex-col items-center justify-center text-emerald-700 flex-1 min-w-0 py-1">
-      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-      </svg>
-      <span class="text-[10px] font-bold mt-0.5 truncate">Home</span>
-    </a>
-
-    <a href="#katalog" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
-      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-      </svg>
-      <span class="text-[10px] font-bold mt-0.5 truncate">Katalog</span>
-    </a>
-
-    <a href="#order-form" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
-      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-      </svg>
-      <span class="text-[10px] font-bold mt-0.5 truncate">Order WA</span>
-    </a>
-
-    <a href={`https://wa.me/${companyData.waNumber}?text=Halo%20Green%20Fresh,%20saya%20ingin%20tanya%20produk%20di%20${namaLokasi}`} target="_blank" rel="noopener noreferrer"
-       class="flex flex-col items-center justify-center text-emerald-600 font-extrabold flex-1 min-w-0 py-1">
-      <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center -mt-3 shadow-lg shrink-0">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-2xl"
+       style="width:100%; max-width:100vw; overflow-x:hidden;">
+    <div class="max-w-md mx-auto px-2 py-2.5 flex justify-between items-center gap-1">
+      <a href="#hero" class="flex flex-col items-center justify-center text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
         </svg>
-      </div>
-      <span class="text-[10px] font-bold mt-0.5 truncate">WhatsApp</span>
-    </a>
+        <span class="text-[10px] font-bold mt-0.5 truncate">Home</span>
+      </a>
 
+      <a href="#katalog" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 truncate">Katalog</span>
+      </a>
+
+      <a href="#order-form" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 truncate">Order WA</span>
+      </a>
+
+      <a
+        href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`Halo Green Fresh, saya ingin tanya produk di ${namaLokasi}`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-col items-center justify-center text-emerald-600 font-extrabold flex-1 min-w-0 py-1"
+      >
+        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center -mt-3 shadow-lg shrink-0">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold mt-0.5 truncate">WhatsApp</span>
+      </a>
+    </div>
   </div>
-</div>
 
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -1331,7 +1331,7 @@ const jsonLdSchema = {
     let visibleLimit = 8;
 
     function renderProducts() {
-      let matchingCards: HTMLElement[] = [];
+      const matchingCards: HTMLElement[] = [];
       productCards.forEach((card) => {
         const el = card as HTMLElement;
         const name = el.dataset.name || '';
@@ -1382,15 +1382,17 @@ const jsonLdSchema = {
       });
     });
 
-    document.getElementById('wa-order-form')?.addEventListener('submit', (e) => {
+    const orderForm = document.getElementById('wa-order-form') as HTMLFormElement | null;
+    orderForm?.addEventListener('submit', (e) => {
       e.preventDefault();
+      const lokasi = orderForm.dataset.lokasi || 'wilayah terkait';
       const nama = (document.getElementById('form-nama') as HTMLInputElement).value;
       const alamat = (document.getElementById('form-alamat') as HTMLInputElement).value;
       const tgl = (document.getElementById('form-tanggal') as HTMLInputElement).value;
       const bayar = (document.getElementById('form-pembayaran') as HTMLSelectElement).value;
       const komoditas = (document.getElementById('form-komoditas') as HTMLTextAreaElement).value;
-      const message = `Halo CV Green Fresh Cipanas, pesan sayur untuk wilayah terkait:\n\n*Usaha:* ${nama}\n*Alamat:* ${alamat}\n*Tgl Kirim:* ${tgl}\n*Bayar:* ${bayar}\n\n*Pesanan:*\n${komoditas}`;
-      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank');
+      const message = `Halo CV Green Fresh Cipanas, pesan sayur untuk wilayah ${lokasi}:\n\n*Usaha:* ${nama}\n*Alamat:* ${alamat}\n*Tgl Kirim:* ${tgl}\n*Bayar:* ${bayar}\n\n*Pesanan:*\n${komoditas}`;
+      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
 
     const faqTriggers = document.querySelectorAll('.faq-trigger');
@@ -1416,5 +1418,4 @@ const jsonLdSchema = {
 
     renderProducts();
   </script>
-
 </Layout>

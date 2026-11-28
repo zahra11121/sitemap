@@ -1,31 +1,224 @@
 ---
 import '../styles/global.css';
 
+// Import data untuk sinkronisasi slug multi-bahasa
+import { articles as articlesId } from '../data/articles';
+import { articles as articlesJa } from '../data/articles-ja';
+import { articles as articlesEn } from '../data/articles-en';
+
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+  lang?: 'id' | 'ja' | 'en';
 }
 
+const pathname = Astro.url.pathname;
+const detectedLang: 'id' | 'ja' | 'en' =
+  pathname === '/ja' || pathname.startsWith('/ja/')
+    ? 'ja'
+    : pathname === '/en' || pathname.startsWith('/en/')
+    ? 'en'
+    : 'id';
+
 const {
-  title = "CV Green Fresh Cipanas",
-  description = "Penyedia produk pertanian, sayuran, jamur, dan bahan pangan segar berkualitas tinggi dari petani lokal Cipanas & Puncak.",
-  canonical
+  title,
+  description,
+  canonical,
+  lang = detectedLang,
 } = Astro.props;
 
-const navLinks = [
-  { href: '/#hero', label: 'Beranda' },
-  { href: '/#katalog', label: 'Katalog Produk' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'Tentang Kami' },
-  { href: '/wilayah', label: 'Wilayah' },
-  { href: '/syarat-ketentuan', label: 'Syarat & Ketentuan' },
-  { href: '/#faq', label: 'FAQ' },
+const prefix = lang === 'id' ? '' : `/${lang}`;
+const homeHref = lang === 'id' ? '/' : `${prefix}/`;
+
+// Hitung path tanpa prefix bahasa aktif
+const rawPathWithoutLang =
+  lang === 'id'
+    ? pathname
+    : pathname.replace(new RegExp(`^/${lang}(?=/|$)`), '') || '/';
+const cleanBasePath = rawPathWithoutLang.startsWith('/')
+  ? rawPathWithoutLang
+  : `/${rawPathWithoutLang}`;
+
+// ====================== SINKRONISASI SLUG MULTI-BAHASA ======================
+const getTranslatedPath = (targetLang: 'id' | 'ja' | 'en') => {
+  // Jika bukan halaman artikel blog, kembalikan path biasa
+  if (!cleanBasePath.includes('/blog/')) {
+    if (targetLang === 'id') return cleanBasePath;
+    return cleanBasePath === '/' ? `/${targetLang}/` : `/${targetLang}${cleanBasePath}`;
+  }
+
+  // Ambil slug dari URL saat ini
+  const currentSlug = cleanBasePath.split('/blog/')[1]?.replace(/\/$/, '');
+  
+  if (!currentSlug) {
+    return targetLang === 'id' ? '/blog' : `/${targetLang}/blog`;
+  }
+
+  // Tentukan data source berdasarkan bahasa saat ini
+  const currentData = lang === 'id' ? articlesId : lang === 'ja' ? articlesJa : articlesEn;
+  
+  // Cari indeks artikel yang sedang dibuka
+  const index = currentData.findIndex((a) => a.slug === currentSlug);
+  
+  if (index === -1) {
+    // Fallback jika artikel tidak ditemukan
+    return targetLang === 'id' ? '/blog' : `/${targetLang}/blog`;
+  }
+
+  // Ambil data target
+  const targetData = targetLang === 'id' ? articlesId : targetLang === 'ja' ? articlesJa : articlesEn;
+  const targetArticle = targetData[index];
+  
+  if (!targetArticle) {
+    return targetLang === 'id' ? '/blog' : `/${targetLang}/blog`;
+  }
+
+  const targetPrefix = targetLang === 'id' ? '' : `/${targetLang}`;
+  return `${targetPrefix}/blog/${targetArticle.slug}`;
+};
+
+const buildLangUrl = (targetLang: 'id' | 'ja' | 'en') => {
+  return getTranslatedPath(targetLang);
+};
+
+const langOptions: Array<{
+  code: 'id' | 'ja' | 'en';
+  ariaLabel: string;
+  href: string;
+}> = [
+  { code: 'id', ariaLabel: 'Bahasa Indonesia', href: buildLangUrl('id') },
+  { code: 'ja', ariaLabel: '日本語', href: buildLangUrl('ja') },
+  { code: 'en', ariaLabel: 'English', href: buildLangUrl('en') },
 ];
+
+const activeLangOption =
+  langOptions.find((opt) => opt.code === lang) ?? langOptions[0];
+
+const i18n = {
+  id: {
+    htmlLang: 'id',
+    defaultTitle: 'CV Green Fresh Cipanas',
+    defaultDescription:
+      'Penyedia produk pertanian, sayuran, jamur, dan bahan pangan segar berkualitas tinggi dari petani lokal Cipanas & Puncak.',
+    appTitle: 'Green Fresh',
+    brandSub: 'Cipanas Premium',
+    navAria: 'Navigasi utama',
+    langSwitcherAria: 'Pilih bahasa',
+    footerNavAria: 'Navigasi footer',
+    openMenu: 'Buka menu navigasi',
+    closeMenu: 'Tutup menu navigasi',
+    ctaShort: 'Pesan B2B',
+    ctaFull: 'Pesan B2B Sekarang',
+    headerLinks: [
+      { href: `${homeHref}#hero`, label: 'Beranda' },
+      { href: `${homeHref}#katalog`, label: 'Katalog' },
+      { href: `${prefix}/wilayah`, label: 'Wilayah' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'Blog' },
+    ],
+    footerLinks: [
+      { href: `${homeHref}#hero`, label: 'Beranda' },
+      { href: `${homeHref}#katalog`, label: 'Katalog Produk' },
+      { href: `${prefix}/wilayah`, label: 'Wilayah' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'Blog' },
+      { href: `${prefix}/about`, label: 'Tentang Kami' },
+      { href: `${prefix}/syarat-ketentuan`, label: 'Syarat & Ketentuan' },
+    ],
+    footerDesc:
+      'Pemasok Sayuran & Hasil Tani Segar Terpercaya untuk hotel, restoran, katering, dan supermarket.',
+    navHeading: 'Navigasi',
+    contactHeading: 'Kontak Resmi',
+    addressText: 'Kp. Kayumanis, Pacet, Cianjur, Jawa Barat',
+    rightsText: 'All rights reserved.',
+    footerBadge: 'Supplier Sayur B2B · Grade A · Termin 7 Hari',
+  },
+  ja: {
+    htmlLang: 'ja',
+    defaultTitle: 'CV Green Fresh Cipanas',
+    defaultDescription:
+      'チパナス＆プンチャックの地元農家から届ける、高品質な農産物・新鮮野菜・きのこ類・生鮮食材の供給パートナー。',
+    appTitle: 'Green Fresh',
+    brandSub: 'Cipanas Premium',
+    navAria: 'メインナビゲーション',
+    langSwitcherAria: '言語を選択',
+    footerNavAria: 'フッターナビゲーション',
+    openMenu: 'ナビゲーションメニューを開く',
+    closeMenu: 'ナビゲーションメニューを閉じる',
+    ctaShort: 'B2B注文',
+    ctaFull: '今すぐB2B注文する',
+    headerLinks: [
+      { href: `${homeHref}#hero`, label: 'ホーム' },
+      { href: `${homeHref}#katalog`, label: 'カタログ' },
+      { href: `${prefix}/wilayah`, label: '提供エリア' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'ブログ' },
+    ],
+    footerLinks: [
+      { href: `${homeHref}#hero`, label: 'ホーム' },
+      { href: `${homeHref}#katalog`, label: '商品カタログ' },
+      { href: `${prefix}/wilayah`, label: '提供エリア' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'ブログ' },
+      { href: `${prefix}/about`, label: '会社概要' },
+      { href: `${prefix}/syarat-ketentuan`, label: '利用規約' },
+    ],
+    footerDesc:
+      'ホテル、レストラン、ケータリング、スーパーマーケット向けの新鮮野菜・農産物サプライヤー。',
+    navHeading: 'ナビゲーション',
+    contactHeading: '公式連絡先',
+    addressText: 'Kp. Kayumanis, Pacet, Cianjur, Jawa Barat',
+    rightsText: 'All rights reserved.',
+    footerBadge: 'B2B野菜卸売 · Grade A · 7日支払サイト',
+  },
+  en: {
+    htmlLang: 'en',
+    defaultTitle: 'CV Green Fresh Cipanas',
+    defaultDescription:
+      'Quality agricultural produce, fresh vegetables, mushrooms, and fresh food ingredients from local Cipanas & Puncak farmers.',
+    appTitle: 'Green Fresh',
+    brandSub: 'Cipanas Premium',
+    navAria: 'Primary navigation',
+    langSwitcherAria: 'Select language',
+    footerNavAria: 'Footer navigation',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    ctaShort: 'Order B2B',
+    ctaFull: 'Order B2B Now',
+    headerLinks: [
+      { href: `${homeHref}#hero`, label: 'Home' },
+      { href: `${homeHref}#katalog`, label: 'Catalog' },
+      { href: `${prefix}/wilayah`, label: 'Areas' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'Blog' },
+    ],
+    footerLinks: [
+      { href: `${homeHref}#hero`, label: 'Home' },
+      { href: `${homeHref}#katalog`, label: 'Product Catalog' },
+      { href: `${prefix}/wilayah`, label: 'Service Areas' },
+      { href: `${homeHref}#faq`, label: 'FAQ' },
+      { href: `${prefix}/blog`, label: 'Blog' },
+      { href: `${prefix}/about`, label: 'About Us' },
+      { href: `${prefix}/syarat-ketentuan`, label: 'Terms & Conditions' },
+    ],
+    footerDesc:
+      'Trusted Fresh Vegetable & Produce Supplier for hotels, restaurants, catering, and supermarkets.',
+    navHeading: 'Navigation',
+    contactHeading: 'Official Contact',
+    addressText: 'Kp. Kayumanis, Pacet, Cianjur, Jawa Barat',
+    rightsText: 'All rights reserved.',
+    footerBadge: 'B2B Produce Supplier · Grade A · 7-Day Terms',
+  },
+}[lang];
+
+const resolvedTitle = title ?? i18n.defaultTitle;
+const resolvedDescription = description ?? i18n.defaultDescription;
+const orderFormHref = `${homeHref}#order-form`;
 ---
 
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang={i18n.htmlLang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,11 +227,11 @@ const navLinks = [
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Green Fresh" />
+    <meta name="apple-mobile-web-app-title" content={i18n.appTitle} />
     <meta name="theme-color" content="#064e3b" />
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
 
     {canonical && <link rel="canonical" href={canonical} />}
 
@@ -67,9 +260,9 @@ const navLinks = [
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-all duration-300 ease-in-out h-20 md:h-24"
       >
         <!-- BRAND / TEKS BRAND -->
-        <a href="/" class="flex items-center gap-2 md:gap-3 shrink-0 group">
+        <a href={homeHref} class="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div class="relative flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl border border-white/20 shadow-inner group-hover:bg-white/20 transition-all">
-            <svg class="w-6 h-6 md:w-7 md:h-7 text-amber-300 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-6 h-6 md:w-7 md:h-7 text-amber-300 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
             </svg>
@@ -80,48 +273,144 @@ const navLinks = [
               Green<span class="text-amber-300">Fresh</span>
             </span>
             <span class="text-[9px] md:text-[10px] font-bold tracking-widest text-emerald-200/80 uppercase mt-0.5">
-              Cipanas Premium
+              {i18n.brandSub}
             </span>
           </div>
         </a>
 
-        <!-- NAV DESKTOP -->
-        <nav class="hidden md:flex items-center gap-0.5 lg:gap-1 font-semibold text-emerald-50 text-sm">
-          {navLinks.map((link) => (
+        <!-- NAV DESKTOP (4 Menu Utama + Blog) -->
+        <nav aria-label={i18n.navAria} class="hidden md:flex items-center gap-1 font-semibold text-emerald-50 text-sm">
+          {i18n.headerLinks.map((link) => (
             <a
               href={link.href}
-              class="px-2.5 lg:px-3 py-2 rounded-full bg-white/0 hover:bg-white/15 border border-transparent hover:border-white/30 text-emerald-50 hover:text-white transition-all duration-200 backdrop-blur-sm"
+              class="px-3.5 py-2 rounded-full bg-white/0 hover:bg-white/15 border border-transparent hover:border-white/30 text-emerald-50 hover:text-white transition-all duration-200 backdrop-blur-sm whitespace-nowrap"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <!-- AKSI KANAN -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- AKSI KANAN (Bendera Saja + Dropdown Lurus Vertikal) -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="relative inline-flex flex-col items-center" data-lang-dropdown>
+            <button
+              type="button"
+              data-lang-trigger
+              title={activeLangOption.ariaLabel}
+              aria-label={i18n.langSwitcherAria}
+              aria-expanded="false"
+              aria-haspopup="menu"
+              class="w-10 h-10 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl sm:rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 backdrop-blur-md shadow-md transition-all active:scale-95"
+            >
+              {activeLangOption.code === 'id' && (
+                <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/40 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="8" fill="#EF4444" />
+                  <rect y="8" width="24" height="8" fill="#FFFFFF" />
+                </svg>
+              )}
+              {activeLangOption.code === 'ja' && (
+                <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/40 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#FFFFFF" />
+                  <circle cx="12" cy="8" r="4.5" fill="#DC2626" />
+                </svg>
+              )}
+              {activeLangOption.code === 'en' && (
+                <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/40 shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#FFFFFF" />
+                  <rect y="0" width="24" height="2.28" fill="#DC2626" />
+                  <rect y="4.57" width="24" height="2.28" fill="#DC2626" />
+                  <rect y="9.14" width="24" height="2.28" fill="#DC2626" />
+                  <rect y="13.71" width="24" height="2.29" fill="#DC2626" />
+                  <rect width="10.5" height="9.14" fill="#1E40AF" />
+                  <circle cx="3.5" cy="3" r="0.7" fill="#FFFFFF" />
+                  <circle cx="7" cy="3" r="0.7" fill="#FFFFFF" />
+                  <circle cx="5.25" cy="4.6" r="0.7" fill="#FFFFFF" />
+                  <circle cx="3.5" cy="6.2" r="0.7" fill="#FFFFFF" />
+                  <circle cx="7" cy="6.2" r="0.7" fill="#FFFFFF" />
+                </svg>
+              )}
+            </button>
+
+            <div
+              data-lang-menu
+              role="menu"
+              aria-label={i18n.langSwitcherAria}
+              class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center gap-1.5 p-1.5 rounded-2xl bg-emerald-950/95 border border-white/20 backdrop-blur-xl shadow-2xl z-50"
+            >
+              {langOptions.map((opt) => {
+                const isActive = opt.code === lang;
+                return (
+                  <a
+                    href={opt.href}
+                    role="menuitem"
+                    data-lang-switch
+                    title={opt.ariaLabel}
+                    aria-label={opt.ariaLabel}
+                    aria-current={isActive ? 'page' : undefined}
+                    class={`w-10 h-8 inline-flex items-center justify-center rounded-xl transition-all ${
+                      isActive
+                        ? 'bg-white/20 ring-2 ring-amber-300 shadow-sm'
+                        : 'hover:bg-white/15 opacity-85 hover:opacity-100'
+                    }`}
+                  >
+                    {opt.code === 'id' && (
+                      <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/30 shadow-xs" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="8" fill="#EF4444" />
+                        <rect y="8" width="24" height="8" fill="#FFFFFF" />
+                      </svg>
+                    )}
+                    {opt.code === 'ja' && (
+                      <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/30 shadow-xs" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="16" fill="#FFFFFF" />
+                        <circle cx="12" cy="8" r="4.5" fill="#DC2626" />
+                      </svg>
+                    )}
+                    {opt.code === 'en' && (
+                      <svg class="w-6 h-4 rounded-[3px] overflow-hidden ring-1 ring-white/30 shadow-xs" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="16" fill="#FFFFFF" />
+                        <rect y="0" width="24" height="2.28" fill="#DC2626" />
+                        <rect y="4.57" width="24" height="2.28" fill="#DC2626" />
+                        <rect y="9.14" width="24" height="2.28" fill="#DC2626" />
+                        <rect y="13.71" width="24" height="2.29" fill="#DC2626" />
+                        <rect width="10.5" height="9.14" fill="#1E40AF" />
+                        <circle cx="3.5" cy="3" r="0.7" fill="#FFFFFF" />
+                        <circle cx="7" cy="3" r="0.7" fill="#FFFFFF" />
+                        <circle cx="5.25" cy="4.6" r="0.7" fill="#FFFFFF" />
+                        <circle cx="3.5" cy="6.2" r="0.7" fill="#FFFFFF" />
+                        <circle cx="7" cy="6.2" r="0.7" fill="#FFFFFF" />
+                      </svg>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
           <a
-            href="/#order-form"
+            href={orderFormHref}
             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-emerald-950 font-extrabold hover:from-amber-300 hover:to-yellow-200 active:scale-95 transition-all duration-200 shadow-lg shadow-amber-500/40 ring-2 ring-white/30 text-xs md:text-sm whitespace-nowrap"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-            Pesan B2B
+            {i18n.ctaShort}
           </a>
 
           <!-- Hamburger -->
           <button
             id="mobile-menu-toggle"
             type="button"
-            aria-label="Buka menu navigasi"
+            aria-label={i18n.openMenu}
+            data-label-open={i18n.openMenu}
+            data-label-close={i18n.closeMenu}
             aria-expanded="false"
             aria-controls="mobile-menu"
             class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/15 text-white border border-white/40 backdrop-blur-md active:scale-95 hover:bg-white/25 transition-all"
           >
-            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -133,8 +422,8 @@ const navLinks = [
         id="mobile-menu"
         class="md:hidden hidden border-t border-white/20 drawer-gradient shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto"
       >
-        <nav class="px-3 py-3 flex flex-col text-emerald-50 text-sm font-semibold">
-          {navLinks.map((link) => (
+        <nav aria-label={i18n.navAria} class="px-3 py-3 flex flex-col text-emerald-50 text-sm font-semibold">
+          {i18n.headerLinks.map((link) => (
             <a
               href={link.href}
               class="px-3 py-3 rounded-xl hover:bg-white/15 hover:text-white border border-transparent hover:border-white/20 transition-all"
@@ -143,10 +432,10 @@ const navLinks = [
             </a>
           ))}
           <a
-            href="/#order-form"
+            href={orderFormHref}
             class="mt-2 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-emerald-950 text-center font-extrabold hover:from-amber-300 hover:to-yellow-200 active:scale-95 transition-all shadow-lg shadow-amber-500/40 ring-2 ring-white/30"
           >
-            Pesan B2B Sekarang
+            {i18n.ctaFull}
           </a>
         </nav>
       </div>
@@ -170,22 +459,22 @@ const navLinks = [
                 Green<span class="text-emerald-400">Fresh</span>
               </span>
               <span class="text-[9px] font-bold tracking-widest text-slate-500 uppercase mt-1">
-                Cipanas Premium
+                {i18n.brandSub}
               </span>
             </div>
             <div class="border-l border-slate-700 pl-3 ml-1">
               <p class="font-bold text-white text-base">CV Green Fresh Cipanas</p>
               <p class="mt-1 text-xs text-slate-400 leading-relaxed">
-                Pemasok Sayuran & Hasil Tani Segar Terpercaya untuk hotel, restoran, katering, dan supermarket.
+                {i18n.footerDesc}
               </p>
             </div>
           </div>
 
-          <!-- Navigasi Utama (Grid 2 Kolom) -->
-          <nav class="md:col-span-4" aria-label="Footer navigation">
-            <h3 class="text-white font-extrabold text-xs uppercase tracking-widest mb-4">Navigasi</h3>
+          <!-- Navigasi Utama & Menu Tambahan (Grid 2 Kolom) -->
+          <nav class="md:col-span-4" aria-label={i18n.footerNavAria}>
+            <h3 class="text-white font-extrabold text-xs uppercase tracking-widest mb-4">{i18n.navHeading}</h3>
             <ul class="grid grid-cols-2 gap-y-2.5 gap-x-6 text-xs">
-              {navLinks.map((link) => (
+              {i18n.footerLinks.map((link) => (
                 <li>
                   <a href={link.href} class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
                     <span class="w-1 h-1 rounded-full bg-emerald-500"></span> {link.label}
@@ -197,18 +486,18 @@ const navLinks = [
 
           <!-- Kontak Resmi -->
           <div class="md:col-span-3">
-            <h3 class="text-white font-extrabold text-xs uppercase tracking-widest mb-4">Kontak Resmi</h3>
+            <h3 class="text-white font-extrabold text-xs uppercase tracking-widest mb-4">{i18n.contactHeading}</h3>
             <ul class="space-y-2.5 text-xs">
               <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <svg class="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                 </svg>
-                <span class="leading-relaxed">Kp. Kayumanis, Pacet, Cianjur, Jawa Barat</span>
+                <span class="leading-relaxed">{i18n.addressText}</span>
               </li>
               <li>
                 <a href="https://wa.me/6287780937884" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-emerald-400 transition-colors">
-                  <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                   </svg>
                   0877-8093-7884
@@ -216,7 +505,7 @@ const navLinks = [
               </li>
               <li>
                 <a href="mailto:cs@greenfresh.co.id" class="inline-flex items-center gap-2 hover:text-emerald-400 transition-colors">
-                  <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                   </svg>
                   cs@greenfresh.co.id
@@ -226,15 +515,14 @@ const navLinks = [
           </div>
         </div>
 
-        <!-- BOTTOM COPYRIGHT BAR (Tautan Jasa Web Disisipkan di Sini) -->
+        <!-- BOTTOM COPYRIGHT BAR -->
         <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p class="text-xs text-slate-500 text-center sm:text-left">
-            © {new Date().getFullYear()} CV Green Fresh Cipanas. All rights reserved.
+            © {new Date().getFullYear()} CV Green Fresh Cipanas. {i18n.rightsText}
           </p>
           <div class="flex items-center gap-3 text-[11px] text-slate-500">
-            <span>Supplier Sayur B2B · Grade A · Termin 7 Hari</span>
+            <span>{i18n.footerBadge}</span>
             <span class="text-slate-700">•</span>
-          
           </div>
         </div>
 
@@ -243,6 +531,45 @@ const navLinks = [
 
     <!-- ===================== SCRIPTS ===================== -->
     <script>
+      // ---------- 0. Language Dropdown + Preserve Hash ----------
+      const langDropdown = document.querySelector('[data-lang-dropdown]');
+      const langTrigger = langDropdown?.querySelector('[data-lang-trigger]') as HTMLButtonElement | null;
+      const langMenu = langDropdown?.querySelector('[data-lang-menu]') as HTMLElement | null;
+
+      const setLangDropdown = (open: boolean) => {
+        if (!langTrigger || !langMenu) return;
+        langMenu.classList.toggle('hidden', !open);
+        langTrigger.setAttribute('aria-expanded', String(open));
+      };
+
+      langTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !langMenu?.classList.contains('hidden');
+        setLangDropdown(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!langDropdown?.contains(e.target as Node)) {
+          setLangDropdown(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setLangDropdown(false);
+      });
+
+      document.querySelectorAll('a[data-lang-switch]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          setLangDropdown(false);
+          if (!window.location.hash) return;
+          const anchor = el as HTMLAnchorElement;
+          const url = new URL(anchor.href, window.location.origin);
+          url.hash = window.location.hash;
+          e.preventDefault();
+          window.location.assign(url.toString());
+        });
+      });
+
       // ---------- 1. Mobile Menu Toggle ----------
       const toggle = document.getElementById('mobile-menu-toggle');
       const menu = document.getElementById('mobile-menu');
@@ -255,7 +582,9 @@ const navLinks = [
         iconOpen?.classList.toggle('hidden', isOpen);
         iconClose?.classList.toggle('hidden', !isOpen);
         toggle.setAttribute('aria-expanded', String(isOpen));
-        toggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        const labelOpen = toggle.dataset.labelOpen || 'Buka menu navigasi';
+        const labelClose = toggle.dataset.labelClose || 'Tutup menu navigasi';
+        toggle.setAttribute('aria-label', isOpen ? labelClose : labelOpen);
       };
 
       toggle?.addEventListener('click', () => {
@@ -263,7 +592,7 @@ const navLinks = [
         setMenuState(!isOpen);
       });
 
-      menu?.querySelectorAll('a').forEach((a) => {
+      menu?.querySelectorAll('a:not([data-lang-switch])').forEach((a) => {
         a.addEventListener('click', () => setMenuState(false));
       });
 

@@ -1,0 +1,1386 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import kotaData from '../../../data/gabungan.json';
+
+// Import Seluruh 64 Gambar Produk
+import Asparagus_7 from '../../../assets/products/Asparagus_7.jpg';
+import Bawang_Bombay_9 from '../../../assets/products/Bawang_Bombay_9.jpg';
+import Bawang_Daun_3 from '../../../assets/products/Bawang_Daun_3.jpg';
+import Bawang_Merah_4 from '../../../assets/products/Bawang_Merah_4.jpg';
+import Bawang_Putih_10 from '../../../assets/products/Bawang_Putih_10.jpg';
+import Bayam_Hijau_6 from '../../../assets/products/Bayam_Hijau_6.jpg';
+import Bengkuang_8 from '../../../assets/products/Bengkuang_8.jpg';
+import Bit_1 from '../../../assets/products/Bit_1.jpg';
+import Brokoli_2 from '../../../assets/products/Brokoli_2.jpg';
+import Buncis_2 from '../../../assets/products/Buncis_2.jpg';
+import Bunga_Kol_3 from '../../../assets/products/Bunga_Kol_3.jpg';
+import Cabai_Hijau_5 from '../../../assets/products/Cabai_Hijau_5.jpg';
+import Cabai_Merah_4 from '../../../assets/products/Cabai_Merah_4.jpg';
+import Daun_Kelor_10 from '../../../assets/products/Daun_Kelor_10.jpg';
+import Daun_Ketumbar_1 from '../../../assets/products/Daun_Ketumbar_1.jpg';
+import Daun_Pepaya_5 from '../../../assets/products/Daun_Pepaya_5.jpg';
+import Daun_Singkong_5 from '../../../assets/products/Daun_Singkong_5.jpg';
+import Jagung_1 from '../../../assets/products/Jagung_1.jpg';
+import Jahe_1 from '../../../assets/products/Jahe_1.jpg';
+import Jamur_Enoki_3 from '../../../assets/products/Jamur_Enoki_3.jpg';
+import Jamur_Enoki_6 from '../../../assets/products/Jamur_Enoki_6.jpg';
+import Jamur_Kancing_5 from '../../../assets/products/Jamur_Kancing_5.jpg';
+import Jamur_Kancing_6 from '../../../assets/products/Jamur_Kancing_6.jpg';
+import Jamur_Kancing_9 from '../../../assets/products/Jamur_Kancing_9.jpg';
+import Jamur_Kuping_4 from '../../../assets/products/Jamur_Kuping_4.jpg';
+import Jamur_Shiitake_3 from '../../../assets/products/Jamur_Shiitake_3.jpg';
+import Jamur_Tiram_7 from '../../../assets/products/Jamur_Tiram_7.jpg';
+import Jantung_Pisang_9 from '../../../assets/products/Jantung_Pisang_9.jpg';
+import Kacang_Hijau_8 from '../../../assets/products/Kacang_Hijau_8.jpg';
+import Kacang_Kapri_2 from '../../../assets/products/Kacang_Kapri_2.jpg';
+import Kacang_Panjang_10 from '../../../assets/products/Kacang_Panjang_10.jpg';
+import Kacang_Tanah_1 from '../../../assets/products/Kacang_Tanah_1.jpg';
+import Kacang_Tanah_2 from '../../../assets/products/Kacang_Tanah_2.jpg';
+import Kale_1 from '../../../assets/products/Kale_1.jpg';
+import Kangkung_2 from '../../../assets/products/Kangkung_2.jpg';
+import Kecombrang_9 from '../../../assets/products/Kecombrang_9.jpg';
+import Kemangi_8 from '../../../assets/products/Kemangi_8.jpg';
+import Kentang_2 from '../../../assets/products/Kentang_2.jpg';
+import Labu_Madu_3 from '../../../assets/products/Labu_Madu_3.jpg';
+import Labu_Madu_5 from '../../../assets/products/Labu_Madu_5.jpg';
+import Labu_Siam_4 from '../../../assets/products/Labu_Siam_4.jpg';
+import Lobak_9 from '../../../assets/products/Lobak_9.jpg';
+import Melinjo_1 from '../../../assets/products/Melinjo_1.jpg';
+import Okra_1 from '../../../assets/products/Okra_1.jpg';
+import Pakcoy_10 from '../../../assets/products/Pakcoy_10.jpg';
+import Paprika_2 from '../../../assets/products/Paprika_2.jpg';
+import Paprika_6 from '../../../assets/products/Paprika_6.jpg';
+import Pare_1 from '../../../assets/products/Pare_1.jpg';
+import Pare_7 from '../../../assets/products/Pare_7.jpg';
+import Petai_1 from '../../../assets/products/Petai_1.jpg';
+import Rebung_6 from '../../../assets/products/Rebung_6.jpg';
+import Sawi_Caisim_7 from '../../../assets/products/Sawi_Caisim_7.jpg';
+import Sawi_Putih_4 from '../../../assets/products/Sawi_Putih_4.jpg';
+import Selada_3 from '../../../assets/products/Selada_3.jpg';
+import Seledri_5 from '../../../assets/products/Seledri_5.jpg';
+import Serai_10 from '../../../assets/products/Serai_10.jpg';
+import Singkong_8 from '../../../assets/products/Singkong_8.jpg';
+import Talas_2 from '../../../assets/products/Talas_2.jpg';
+import Terung_Belanda_6 from '../../../assets/products/Terung_Belanda_6.jpg';
+import Terung_Ungu_1 from '../../../assets/products/Terung_Ungu_1.jpg';
+import Timun_1 from '../../../assets/products/Timun_1.jpg';
+import Tomat_10 from '../../../assets/products/Tomat_10.jpg';
+import Ubi_Cilembu_4 from '../../../assets/products/Ubi_Cilembu_4.jpg';
+import Wortel_10 from '../../../assets/products/Wortel_10.jpg';
+
+export async function getStaticPaths() {
+  return kotaData.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const namaLokasi = item.lokasi.charAt(0).toUpperCase() + item.lokasi.slice(1);
+
+function getHash(str: string) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return Math.abs(hash);
+}
+const hash = getHash(item.id);
+const currentIndex = kotaData.findIndex((k) => k.id === item.id);
+const kotaLain = [
+  kotaData[(currentIndex + 1) % kotaData.length],
+  kotaData[(currentIndex + 2) % kotaData.length],
+  kotaData[(currentIndex + 3) % kotaData.length],
+  kotaData[(currentIndex + 4) % kotaData.length],
+].filter((k) => k.id !== item.id);
+
+// ====================== GENERATOR SPIN-TEXT ======================
+function buildSpinVariations<T>(
+  _hashSeed: number,
+  arrayA: string[],
+  arrayB: string[],
+  arrayC: string[],
+  formatter: (a: string, b: string, c: string) => T
+): T[] {
+  const result: T[] = [];
+  for (let i = 0; i < arrayA.length; i++) {
+    for (let j = 0; j < arrayB.length; j++) {
+      for (let k = 0; k < arrayC.length; k++) {
+        result.push(formatter(arrayA[i], arrayB[j], arrayC[k]));
+      }
+    }
+  }
+  return result;
+}
+
+// 1. GENERATOR TITLES (Bahasa Jepang)
+const tKeyword = [
+  "業務用野菜卸売・サプライヤー",
+  "新鮮野菜ディストリビューター",
+];
+
+const tWilayah = [
+  `${namaLokasi}エリア対応`,
+  `${namaLokasi}向け産地直送`,
+  `${namaLokasi}法人向け定期配送`
+];
+
+const tSuffix = [
+  "| CV Green Fresh Cipanas",
+  "| Aグレード品質保証",
+  "| チパナス高原農園直送"
+];
+
+const titles = buildSpinVariations(hash, tKeyword, tWilayah, tSuffix, (a, b, c) => `${b} ${a} ${c}`);
+
+// 2. GENERATOR DESCRIPTIONS (Bahasa Jepang)
+const dIntro = [
+  `CV Green Fresh Cipanasは、${namaLokasi}エリアのホテル・レストラン・病院・社員食堂向けにAグレードの新鮮野菜を供給する業務用サプライヤーです。`,
+  `${namaLokasi}で信頼できる業務用野菜の仕入れ先をお探しですか？Green Freshではチパナス高原の契約農園から`,
+  `${namaLokasi}の飲食店・宿泊施設向けにコールドチェーン管理された新鮮野菜の定期配送を提供しております。`,
+  `CV Green Freshは${namaLokasi}地域における業務用青果ディストリビューターとして、`,
+  `${namaLokasi}の飲食業界・医療施設・工場給食向けに64品目以上の厳選野菜を毎日お届けします。`,
+];
+const dMid = [
+  "厳格な品質管理（QC）を経たファーストハンド選別品を安定供給いたします。",
+  "最小注文金額 Rp 1,500,000、法人向け掛け払い（末締め7日サイト/TOP 7）にも対応しております。",
+  "専用配送車両による早朝定期便で、仕込み時間前に確実にお届けします。",
+  "品質基準に満たない場合は100%返品・交換保証付きで安心してご利用いただけます。",
+  "厨房の仕様に合わせたカット・サイズ選別のカスタマイズ要望にも柔軟に対応可能です。",
+];
+const dOutro = [
+  " 卸売価格のお見積りは公式WhatsApp（0877-8093-7884）までお気軽にお問い合わせください。",
+  " 毎朝収穫されたばかりのみずみずしい野菜を貴店の厨房まで直送いたします。",
+  " まずはトライアル発注（お試し納品）からお気軽にご相談ください。",
+  " 正式な請求書（インボイス・Faktur Pajak）の発行にも対応しております。",
+  " プロのシェフやホテル購買担当者様から選ばれているB2B青果パートナーです。",
+];
+const descriptions = buildSpinVariations(hash, dIntro, dMid, dOutro, (a, b, c) => `${a}${b}${c}`);
+
+// 3. GENERATOR ABOUT TEXTS (Bahasa Jepang)
+const aStart = [
+  `<strong>${namaLokasi}</strong>エリアの商業施設・飲食業界向けに、<strong>CV Green Fresh Cipanas</strong>はプロ仕様の青果サプライチェーンを提供しています。`,
+  `<strong>${namaLokasi}</strong>地域の<strong>業務用野菜ディストリビューター</strong>として、日々の安定した食材調達を強力にサポートいたします。`,
+  `<strong>${namaLokasi}</strong>で信頼される<strong>青果サプライヤー</strong>として、徹底した品質管理と正確な納期遵守をお約束します。`,
+  `プンチャック・チパナス高原の契約農家ネットワークを活かし、<strong>${namaLokasi}</strong>へ採れたての新鮮野菜を直接お届けします。`,
+  `<strong>${namaLokasi}</strong>のホテル・レストラン・病院・工場給食の厳しい衛生・品質基準に応えるB2B専門の野菜卸売業者です。`,
+];
+const aBody = [
+  " 五つ星ホテル、カフェ、日本食・洋食レストラン、病院、工場向けケータリングまで幅広い業態に毎日納品しています。",
+  " 葉物野菜、きのこ類、根菜類、香辛料・ハーブなど64品目以上を出荷前に厳格なQC選別にかけています。",
+  " プロの料理人や栄養士が求めるAグレード基準をクリアした最高品質の食材のみを取り扱っています。",
+  " 早朝出発の専用配送便により、店舗の仕込み開始前に鮮度を保ったまま確実にお届けします。",
+  " 万が一品質に不備があった場合は100%返品・交換保証を設けており、貴社のブランド価値を守ります。",
+];
+const aEnd = [
+  ` ${namaLokasi}での安定的な野菜仕入れは、ぜひCV Green Fresh Cipanasにお任せください。`,
+  ` 鮮度・価格の透明性・配送の確実性で、${namaLokasi}のビジネスパートナー様の成功を支えます。`,
+  ` ${namaLokasi}エリア専用の卸売価格表（カタログ）はWhatsAppよりすぐにご案内可能です。`,
+  ` 法人向け掛け払い（TOP 7日）や正式な税務書類の発行にも迅速に対応いたします。`,
+  ` CV Green Fresh Cipanasは、${namaLokasi}の厨房を支える最も信頼できる青果パートナーです。`,
+];
+const aboutTexts = buildSpinVariations(hash, aStart, aBody, aEnd, (a, b, c) => `${a}${b}${c}`);
+
+const selectedTitle = titles[hash % titles.length];
+const selectedDescription = descriptions[hash % descriptions.length];
+
+// HERO BADGES & TEXTS
+const heroBadges = [
+  `${namaLokasi}エリア B2B青果供給センター`,
+  `${namaLokasi}向け業務用新鮮野菜ディストリビューター`,
+  `${namaLokasi} 毎日定期配送パートナー`,
+  `チパナス高原農園から${namaLokasi}へ直送`,
+  `${namaLokasi}法人・飲食店向け野菜卸売`,
+];
+const selectedHeroBadge = heroBadges[(hash + 1) % heroBadges.length];
+const selectedAbout = aboutTexts[hash % aboutTexts.length];
+
+// SECTION TAMBAHAN UNIK 1 (Logistik & Rute Lokal)
+const logisticNotes = [
+  `${namaLokasi}への配送便は、チパナス集荷センターを早朝に出発し、温度管理された専用車両で葉物野菜やきのこ類の鮮度を保ったまま${namaLokasi}の各厨房へお届けします。`,
+  `CV Green Freshの統合配送ルートは${namaLokasi}の主要商業エリアを網羅しており、ホテルやレストランの営業準備前に確実な定時納品を実現しています。`,
+  `プンチャック・チパナス高原から${namaLokasi}のビジネス拠点まで一貫したコールドチェーン管理を徹底し、水分ロスや目減りを最小限に抑えます。`,
+  `${namaLokasi}の地理に精通した専属ドライバーが、清潔で安全な状態で商品を貴社の検品担当・シェフへ直接引き渡します。`,
+];
+const selectedLogisticNote = logisticNotes[hash % logisticNotes.length];
+
+// SECTION TAMBAHAN UNIK 2 (Segmen Horeka & Spesifikasi Dapur)
+const horekaNotes = [
+  `${namaLokasi}の五つ星ホテルやレストランのシェフが求めるサイズ指定・特別選別などの細かな仕様にも、チパナス現地のQCチームが直接連携して対応します。`,
+  `${namaLokasi}の病院、工場給食、社員食堂の運営企業様向けに、月間契約による価格安定化および公式請求書・税務インボイスの発行を完備しています。`,
+  `${namaLokasi}のカフェや専門店からも、ハーブ類・オーガニック野菜・彩り野菜のサイズ均一性と清潔さにおいて高い評価をいただいております。`,
+];
+const selectedHorekaNote = horekaNotes[(hash + 2) % horekaNotes.length];
+
+// HIGHLIGHT INFO BAR VARIANTS
+const highlightMinimalOrder = [
+  `Rp 1.500.000`,
+  `最小発注 Rp 150万`,
+  `MOV Rp 1.500.000`,
+];
+const highlightTermin = [
+  `7日サイト (TOP)`,
+  `掛け払い 7日間`,
+  `法人TOP 7日対応`,
+];
+const highlightQC = [
+  `Aグレード QC`,
+  `厳選Aランク品質`,
+  `100% 品質保証`,
+];
+const selectedMinOrder = highlightMinimalOrder[hash % highlightMinimalOrder.length];
+const selectedTermin = highlightTermin[(hash + 1) % highlightTermin.length];
+const selectedQC = highlightQC[(hash + 2) % highlightQC.length];
+
+// VISI & MISI VARIANTS
+const visionTexts = [
+  `${namaLokasi}のホテル・レストラン・食品産業から最も信頼される、トップクラスの業務用青果流通ネットワークを構築すること。`,
+  `${namaLokasi}のすべての飲食事業者・医療施設に対し、透明性が高く安定した効率的な生鮮食品サプライチェーンを提供すること。`,
+  `${namaLokasi}エリアの法人・工場向けに、プレミアム品質の野菜原料を安定供給するナンバーワン戦略パートナーになること。`,
+  `鮮度と定時配送を最優先に掲げ、${namaLokasi}における日々の業務用野菜調達の新たなスタンダードを築くこと。`,
+  `プンチャック高原の豊かな農作物を、${namaLokasi}のプロの厨房やホスピタリティ業界へ最短距離で結びつけること。`,
+];
+const selectedVision = visionTexts[hash % visionTexts.length];
+
+const visionHeaders = [
+  `${namaLokasi}エリアの企業ビジョン`,
+  `${namaLokasi}における事業方針`,
+  `${namaLokasi}向け品質コミットメント`,
+];
+const selectedVisionHeader = visionHeaders[(hash + 3) % visionHeaders.length];
+
+const missionTexts = [
+  [
+    `チパナス高原から${namaLokasi}へAグレードの新鮮野菜を毎日直送します。`,
+    `定時配送スケジュールを徹底し、貴社厨房の仕込み効率を最大化します。`,
+    `迅速なカスタマー対応と、万が一の際の100%返品・交換保証を提供します。`,
+  ],
+  [
+    `柔軟なB2B供給体制により、長期的なビジネスパートナーシップを築きます。`,
+    `競争力のある卸売価格と法人向け7日間サイト（TOP 7）決済を提供します。`,
+    `年間を通じて64品目以上の豊富な野菜を安定的に在庫・供給します。`,
+  ],
+  [
+    `${namaLokasi}への出荷前に、ファーストハンドの厳格な品質管理（QC）を実施します。`,
+    `安定した卸売価格の維持により、飲食店様の原価率（FLコスト）管理を支援します。`,
+    `生鮮食品専用の清潔な配送車両で、安全かつ誠実にお届けします。`,
+  ],
+];
+const selectedMissions = missionTexts[(hash + 1) % missionTexts.length];
+
+const missionFooters = [
+  `生鮮野菜専用の物流車両ネットワークで配送いたします。`,
+  `チパナス集荷センターから直接統合配送いたします。`,
+  `${namaLokasi}エリア専用の定期配送便を運行しています。`,
+];
+const selectedMissionFooter = missionFooters[(hash + 2) % missionFooters.length];
+
+// KATALOG SECTION HEADERS
+const catalogSubtitles = [
+  `取扱商品カタログ`,
+  `業務用野菜ラインナップ`,
+  `B2B取扱品目一覧`,
+  `産地直送フレッシュカタログ`,
+];
+const catalogTitles = [
+  `常時在庫・新鮮野菜ラインナップ`,
+  `厳選Aグレード業務用野菜一覧`,
+  `${namaLokasi}向け厨房食材フルカタログ`,
+  `${namaLokasi} 毎日入荷の定番野菜リスト`,
+];
+const catalogDescs = [
+  `ご希望の野菜の「追加」ボタンをクリックすると、下の注文フォームに自動で入力されます。`,
+  `カテゴリー検索やキーワード検索で必要な食材を選び、注文リストを作成できます。`,
+  `厨房で必要な品目を選択し、WhatsApp注文フォームへお進みください。`,
+];
+const selectedCatalogSub = catalogSubtitles[hash % catalogSubtitles.length];
+const selectedCatalogTitle = catalogTitles[(hash + 1) % catalogTitles.length];
+const selectedCatalogDesc = catalogDescs[(hash + 2) % catalogDescs.length];
+
+// ORDER FORM HEADERS
+const orderFormSubtitles = [
+  `${namaLokasi}専用 発注フォーム`,
+  `${namaLokasi} ダイレクト注文`,
+  `${namaLokasi} B2B仕入れ窓口`,
+];
+const orderFormTitles = [
+  `WhatsApp 簡単発注フォーム`,
+  `業務用野菜 オンライン注文`,
+  `${namaLokasi}向け 配送予約フォーム`,
+];
+const orderFormDescs = [
+  `${namaLokasi}エリアへの新鮮野菜の配送をご希望の方は、下記フォームより送信してください。`,
+  `必要な品目と数量（Kg/パック）をご入力いただくと、公式WhatsAppへ直接送信されます。`,
+  `担当者より折り返し最新の卸売単価とお見積りをご案内いたします。`,
+];
+const selectedOrderSub = orderFormSubtitles[hash % orderFormSubtitles.length];
+const selectedOrderTitle = orderFormTitles[(hash + 1) % orderFormTitles.length];
+const selectedOrderDesc = orderFormDescs[(hash + 2) % orderFormDescs.length];
+
+// FAQ SECTION HEADERS
+const faqTitles = [
+  `${namaLokasi}エリアでのご利用に関するよくある質問`,
+  `${namaLokasi}向け B2B野菜仕入れ FAQ`,
+  `配送・お支払い・品質保証に関するご案内（${namaLokasi}）`,
+];
+const faqDescs = [
+  `${namaLokasi}への毎日配送、最小注文金額、支払いサイト、返品保証についてまとめました。`,
+  `初めてお取引いただく法人・飲食店様向けのよくあるご質問と回答です。`,
+  `スムーズな食材調達のためのガイドラインをご確認ください。`,
+];
+const selectedFaqTitle = faqTitles[hash % faqTitles.length];
+const selectedFaqDesc = faqDescs[(hash + 1) % faqDescs.length];
+
+const companyData = {
+  name: "CV Green Fresh Cipanas",
+  address: "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani, Kec. Pacet, Kab. Cianjur, Jawa Barat",
+  phone: "087780937884",
+  waNumber: "6287780937884",
+  email: "cs@greenfresh.co.id",
+  npwp: "93.038.709.7-406.000",
+  bank: { name: "BCA", branch: "KCP Cipanas", accountName: "Green Fresh Cipanas", accountNumber: "1978400999" },
+};
+
+const products: { name: string; category: string; image: ImageMetadata }[] = [
+  { name: 'アスパラガス (Asparagus)', category: 'プレミアム野菜', image: Asparagus_7 },
+  { name: '玉ねぎ (Bawang Bombay)', category: '香味野菜・スパイス', image: Bawang_Bombay_9 },
+  { name: '青ねぎ・わけぎ (Bawang Daun)', category: '香味野菜・スパイス', image: Bawang_Daun_3 },
+  { name: '赤玉ねぎ・シャロット (Bawang Merah)', category: '香味野菜・スパイス', image: Bawang_Merah_4 },
+  { name: 'にんにく (Bawang Putih)', category: '香味野菜・スパイス', image: Bawang_Putih_10 },
+  { name: 'ほうれん草 (Bayam Hijau)', category: '葉物野菜', image: Bayam_Hijau_6 },
+  { name: 'クズイモ・ヒカマ (Bengkuang)', category: '根菜類', image: Bengkuang_8 },
+  { name: 'ビーツ (Buah Bit)', category: '根菜類', image: Bit_1 },
+  { name: 'ブロッコリー (Brokoli)', category: '葉物野菜', image: Brokoli_2 },
+  { name: 'いんげん豆 (Buncis)', category: '豆類', image: Buncis_2 },
+  { name: 'カリフラワー (Bunga Kol)', category: '葉物野菜', image: Bunga_Kol_3 },
+  { name: '青唐辛子 (Cabai Hijau)', category: '香味野菜・スパイス', image: Cabai_Hijau_5 },
+  { name: '赤唐辛子 (Cabai Merah)', category: '香味野菜・スパイス', image: Cabai_Merah_4 },
+  { name: 'モリンガの葉 (Daun Kelor)', category: '葉物野菜', image: Daun_Kelor_10 },
+  { name: 'パクチー・コリアンダー (Daun Ketumbar)', category: '香味野菜・スパイス', image: Daun_Ketumbar_1 },
+  { name: 'パパイヤの葉 (Daun Pepaya)', category: '葉物野菜', image: Daun_Pepaya_5 },
+  { name: 'キャッサバの葉 (Daun Singkong)', category: '葉物野菜', image: Daun_Singkong_5 },
+  { name: 'スイートコーン (Jagung Manis)', category: '穀物・豆類', image: Jagung_1 },
+  { name: '生姜 (Jahe Segar)', category: '香味野菜・スパイス', image: Jahe_1 },
+  { name: 'えのき茸 3 (Jamur Enoki)', category: 'きのこ類', image: Jamur_Enoki_3 },
+  { name: 'えのき茸 6 (Jamur Enoki)', category: 'きのこ類', image: Jamur_Enoki_6 },
+  { name: 'マッシュルーム 5 (Jamur Kancing)', category: 'きのこ類', image: Jamur_Kancing_5 },
+  { name: 'マッシュルーム 6 (Jamur Kancing)', category: 'きのこ類', image: Jamur_Kancing_6 },
+  { name: 'マッシュルーム 9 (Jamur Kancing)', category: 'きのこ類', image: Jamur_Kancing_9 },
+  { name: 'きくらげ (Jamur Kuping)', category: 'きのこ類', image: Jamur_Kuping_4 },
+  { name: 'しいたけ (Jamur Shiitake)', category: 'きのこ類', image: Jamur_Shiitake_3 },
+  { name: 'ひらたけ (Jamur Tiram)', category: 'きのこ類', image: Jamur_Tiram_7 },
+  { name: 'バナナの花 (Jantung Pisang)', category: '伝統野菜', image: Jantung_Pisang_9 },
+  { name: '緑豆 (Kacang Hijau)', category: '豆類', image: Kacang_Hijau_8 },
+  { name: 'さやえんどう (Kacang Kapri)', category: '豆類', image: Kacang_Kapri_2 },
+  { name: 'ささげ・長インゲン (Kacang Panjang)', category: '豆類', image: Kacang_Panjang_10 },
+  { name: '落花生 1 (Kacang Tanah)', category: '豆類', image: Kacang_Tanah_1 },
+  { name: '落花生 2 (Kacang Tanah)', category: '豆類', image: Kacang_Tanah_2 },
+  { name: 'フレッシュケール (Kale Fresh)', category: 'プレミアム野菜', image: Kale_1 },
+  { name: '空芯菜 (Kangkung)', category: '葉物野菜', image: Kangkung_2 },
+  { name: 'トーチジンジャー (Kecombrang)', category: '香味野菜・スパイス', image: Kecombrang_9 },
+  { name: 'レモンバジル (Kemangi)', category: '香味野菜・スパイス', image: Kemangi_8 },
+  { name: 'ディエン産じゃがいも (Kentang Dieng)', category: '根菜類', image: Kentang_2 },
+  { name: 'バターナッツかぼちゃ 3 (Labu Madu)', category: '瓜・かぼちゃ類', image: Labu_Madu_3 },
+  { name: 'バターナッツかぼちゃ 5 (Labu Madu)', category: '瓜・かぼちゃ類', image: Labu_Madu_5 },
+  { name: 'ハヤトウリ (Labu Siam)', category: '瓜・かぼちゃ類', image: Labu_Siam_4 },
+  { name: '白大根 (Lobak Putih)', category: '根菜類', image: Lobak_9 },
+  { name: 'メリンジョ (Melinjo)', category: '伝統野菜', image: Melinjo_1 },
+  { name: 'オクラ (Okra Hijau)', category: 'プレミアム野菜', image: Okra_1 },
+  { name: 'チンゲン菜 (Pakcoy Fresh)', category: '葉物野菜', image: Pakcoy_10 },
+  { name: 'グリーンパプリカ (Paprika Hijau)', category: 'プレミアム野菜', image: Paprika_2 },
+  { name: 'レッドパプリカ (Paprika Merah)', category: 'プレミアム野菜', image: Paprika_6 },
+  { name: 'ゴーヤ 1 (Pare)', category: '伝統野菜', image: Pare_1 },
+  { name: 'ゴーヤ 7 (Pare)', category: '伝統野菜', image: Pare_7 },
+  { name: 'ペタイ豆 (Petai Segar)', category: '香味野菜・スパイス', image: Petai_1 },
+  { name: 'たけのこ (Rebung Bambu)', category: '伝統野菜', image: Rebung_6 },
+  { name: '小松菜・サイシン (Sawi Caisim)', category: '葉物野菜', image: Sawi_Caisim_7 },
+  { name: '白菜 (Sawi Putih)', category: '葉物野菜', image: Sawi_Putih_4 },
+  { name: 'リーフレタス (Selada Keriting)', category: '葉物野菜', image: Selada_3 },
+  { name: 'セロリ (Seledri)', category: '香味野菜・スパイス', image: Seledri_5 },
+  { name: 'レモングラス (Serai Wangi)', category: '香味野菜・スパイス', image: Serai_10 },
+  { name: 'キャッサバ芋 (Singkong)', category: '根菜類', image: Singkong_8 },
+  { name: 'ボゴール産タロイモ (Talas Bogor)', category: '根菜類', image: Talas_2 },
+  { name: 'タマリロ・木立ちトマト (Terung Belanda)', category: '果菜類', image: Terung_Belanda_6 },
+  { name: 'なす (Terung Ungu)', category: '果菜類', image: Terung_Ungu_1 },
+  { name: 'きゅうり (Timun Segar)', category: '瓜・かぼちゃ類', image: Timun_1 },
+  { name: '赤トマト (Tomat Merah)', category: '果菜類', image: Tomat_10 },
+  { name: 'チレンブ産さつまいも (Ubi Cilembu)', category: '根菜類', image: Ubi_Cilembu_4 },
+  { name: 'にんじん (Wortel Manis)', category: '根菜類', image: Wortel_10 },
+];
+
+const categories = ['すべて', ...new Set(products.map(p => p.category))];
+
+const siteUrl = "https://greenfresh.co.id";
+const idPageUrl = `${siteUrl}/wilayah/${item.id}/`;
+const pageUrl = `${siteUrl}/ja/wilayah/${item.id}/`;
+const enPageUrl = `${siteUrl}/en/wilayah/${item.id}/`;
+
+const formattedPhone = companyData?.waNumber
+  ? `+${companyData.waNumber.replace(/\D/g, "")}`
+  : "+628123456789";
+
+const altTemplates = [
+  (p: string, c: string) => `${p}（${c}）Aグレード — ${namaLokasi}向け業務用野菜卸売 | CV Green Fresh Cipanas`,
+  (p: string, c: string) => `${namaLokasi}エリア ${p}（${c}）の法人仕入れ — チパナス高原農園直送`,
+  (p: string, c: string) => `ホテル・レストラン向け新鮮${p}ディストリビューター ${namaLokasi} — Aグレード品質`,
+];
+const buildProductAlt = (p: { name: string; category: string }) =>
+  altTemplates[(hash + p.name.length) % altTemplates.length](p.name, p.category);
+
+const descTemplates = [
+  (p: string, c: string) => `${namaLokasi}の業務用野菜サプライヤー CV Green Fresh Cipanas が提供するAグレードの${p}（${c}）。チパナス・プンチャック高原の契約農園から直送され、厳格なQC選別を経てホテル・レストラン・病院・工場給食へお届けします。`,
+  (p: string, c: string) => `${namaLokasi}エリア向け厳選${p}の定期配送。${c}カテゴリーのAグレード品質保証付きで、飲食店・宿泊施設の仕入れに最適です。`,
+  (p: string, c: string) => `${namaLokasi}地域への${p}（Aグレード）B2B供給。プンチャック・チパナス高原収穫の新鮮な${c}を100%返品保証付きでお届けします。`,
+];
+const buildProductDescription = (p: { name: string; category: string }) =>
+  descTemplates[(hash + p.name.length) % descTemplates.length](p.name, p.category);
+
+const faqs = [
+  {
+    q: `CV Green Freshは${namaLokasi}への毎日の野菜配送に対応していますか？`,
+    a: `はい、${namaLokasi}エリアのホテル、レストラン、病院、社員食堂・工場給食向けに、毎朝定時スケジュールでAグレードの新鮮野菜を定期配送しております。`,
+  },
+  {
+    q: `${namaLokasi}エリアでのB2B取引の最小注文金額（MOV）はいくらですか？`,
+    a: `${namaLokasi}への配送における最小注文金額は Rp 1,500,000 です。ご登録いただいた法人・店舗様には7日間サイト（TOP 7）の掛け払いにも対応しております。`,
+  },
+  {
+    q: `倉庫から${namaLokasi}までの配送スケジュールはどのようになっていますか？`,
+    a: `チパナスの集荷センターから専用配送車両にて毎日運行しており、${namaLokasi}の貴社店舗・施設の営業時間前に確実にお届けいたします。`,
+  },
+  {
+    q: `${namaLokasi}で受け取った商品の鮮度に問題があった場合、返品保証はありますか？`,
+    a: `はい、Aグレードの品質基準を満たしていない商品については100%返品・交換保証を行っております。商品到着後24時間以内にご連絡ください。`,
+  },
+  {
+    q: `${namaLokasi}向けに常時発注可能な野菜の品目数はどれくらいですか？`,
+    a: `葉物野菜、きのこ類、根菜類、香味野菜・スパイス、豆類、果菜類など、Aグレード基準の${products.length}品目以上を常時取り揃えております。`,
+  },
+  {
+    q: `CV Green Freshの支払い方法にはどのような種類がありますか？`,
+    a: `公式法人口座（BCA 1978400999 / 名義：Green Fresh Cipanas）への都度銀行振込、または法人契約による7日間サイト（TOP 7）をご利用いただけます。`,
+  },
+  {
+    q: `${namaLokasi}の新規取引先でもトライアル発注（お試し注文）は可能ですか？`,
+    a: `はい、可能です。${namaLokasi}の新規B2Bお客様向けに、最小注文金額 Rp 1,500,000（初回は現金または当日振込）にてトライアル納品を承っております。`,
+  },
+  {
+    q: `${namaLokasi}での仕入れ取引において、公式な請求書や税務書類は発行されますか？`,
+    a: `はい、すべてのB2B取引において公式の納品書・請求書（インボイス）を発行しており、ご希望の法人様には税務インボイス（Faktur Pajak）の発行も対応しております。`,
+  },
+];
+
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      "name": companyData.name,
+      "url": siteUrl,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteUrl}/logo.png`,
+        "width": 512,
+        "height": 512,
+      },
+      "image": `${siteUrl}/og-image.jpg`,
+      "telephone": formattedPhone,
+      "email": companyData.email,
+      "taxID": companyData.npwp,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani",
+        "addressLocality": "Pacet",
+        "addressRegion": "Jawa Barat",
+        "postalCode": "43253",
+        "addressCountry": "ID",
+      },
+      "sameAs": [
+        `https://wa.me/${companyData.waNumber}`,
+        "https://www.google.com/maps/place/CV+Green+Fresh+Cipanas",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "url": siteUrl,
+      "name": "CV Green Fresh Cipanas",
+      "inLanguage": "ja-JP",
+      "publisher": { "@id": `${siteUrl}/#organization` },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${siteUrl}/?s={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": `${siteUrl}/ja/` },
+        { "@type": "ListItem", "position": 2, "name": "配送対応エリア", "item": `${siteUrl}/ja/wilayah` },
+        { "@type": "ListItem", "position": 3, "name": `${namaLokasi} 業務用野菜卸売`, "item": pageUrl },
+      ],
+    },
+    {
+      "@type": ["LocalBusiness", "WholesaleStore"],
+      "@id": `${pageUrl}#localbusiness`,
+      "name": companyData.name,
+      "image": `${siteUrl}/og-image.jpg`,
+      "logo": `${siteUrl}/logo.png`,
+      "url": pageUrl,
+      "telephone": formattedPhone,
+      "email": companyData.email,
+      "taxID": companyData.npwp,
+      "priceRange": "Rp",
+      "currenciesAccepted": "IDR",
+      "paymentAccepted": "現金, 銀行振込, 掛け払い 7日サイト (TOP)",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "07:00",
+          "closes": "17:00",
+        },
+      ],
+      "description": `${namaLokasi}のホテル・レストラン・病院・工場向けAグレード新鮮野菜の業務用サプライヤー＆ディストリビューター。100%返品保証、7日サイト対応、毎日定期配送。`,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani",
+        "addressLocality": "Pacet",
+        "addressRegion": "Jawa Barat",
+        "postalCode": "43253",
+        "addressCountry": "ID",
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -6.7444817,
+        "longitude": 107.0236364,
+      },
+      "areaServed": [
+        { "@type": "City", "name": namaLokasi },
+        { "@type": "AdministrativeArea", "name": "Jawa Barat" },
+        { "@type": "Country", "name": "Indonesia" },
+      ],
+      "parentOrganization": { "@id": `${siteUrl}/#organization` },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": `${namaLokasi}向け新鮮野菜カタログ`,
+        "numberOfItems": products.length,
+        "itemListElement": products.map((p) => ({
+          "@type": "Offer",
+          "url": pageUrl,
+          "priceCurrency": "IDR",
+          "price": "0",
+          "priceValidUntil": "2030-12-31",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": { "@id": `${siteUrl}/#organization` },
+          "validFrom": "2025-01-01",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "IDR",
+            "valueAddedTaxIncluded": false,
+            "description": "B2B卸売価格 — 最新のお見積りは担当者までお問い合わせください",
+          },
+          "itemOffered": {
+            "@type": "Product",
+            "name": p.name,
+            "category": p.category,
+            "brand": { "@type": "Brand", "name": companyData.name },
+            "image": `${siteUrl}/og-image.jpg`,
+            "description": buildProductDescription(p),
+            "sku": `ja-${item.id}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+            "mpn": `JA-${item.id.toUpperCase()}`,
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "128",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "review": {
+              "@type": "Review",
+              "author": {
+                "@type": "Organization",
+                "name": `${namaLokasi} ホテル・レストラン購買部`
+              },
+              "datePublished": "2025-01-15",
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5",
+                "worstRating": "1"
+              },
+              "reviewBody": `CV Green Freshの${p.name}は品質が非常に安定しており、${namaLokasi}への配送も常に時間通りで助かっています。`
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": pageUrl,
+              "priceCurrency": "IDR",
+              "price": "0",
+              "priceValidUntil": "2030-12-31",
+              "validFrom": "2025-01-01",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "seller": { "@id": `${siteUrl}/#organization` },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "IDR",
+                "valueAddedTaxIncluded": false,
+                "description": "B2B卸売価格 — 最新のお見積りは担当者までお問い合わせください",
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "IDR",
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "ID",
+                  "addressRegion": "Jawa Barat",
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 0,
+                    "maxValue": 1,
+                    "unitCode": "DAY",
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 0,
+                    "maxValue": 1,
+                    "unitCode": "DAY",
+                  },
+                },
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "ID",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 1,
+                "returnFees": "https://schema.org/FreeReturn",
+                "returnMethod": "https://schema.org/ReturnByMail",
+                "description": "鮮度不良品の100%返品保証（受領後24時間以内に申請）。",
+              },
+            },
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      "url": pageUrl,
+      "name": selectedTitle,
+      "description": selectedDescription,
+      "inLanguage": "ja-JP",
+      "isPartOf": { "@id": `${siteUrl}/#website` },
+      "about": { "@id": `${pageUrl}#localbusiness` },
+      "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": `${siteUrl}/og-image.jpg` },
+      "datePublished": "2025-01-01",
+      "dateModified": new Date().toISOString().split("T")[0],
+      "mainEntity": { "@id": `${pageUrl}#faq` },
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      "name": `${namaLokasi}におけるB2B新鮮野菜の定期供給`,
+      "serviceType": "業務用野菜サプライヤー (B2B)",
+      "provider": { "@id": `${pageUrl}#localbusiness` },
+      "areaServed": { "@type": "City", "name": namaLokasi },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "ホテル, レストラン, 病院, 工場給食・ケータリング",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={selectedTitle}
+  description={selectedDescription}
+  canonical={pageUrl}
+>
+  <!-- ================= KUMPULAN META, SCHEMA & CANONICAL DI DALAM <HEAD> ================= -->
+  <Fragment slot="head">
+    <!-- Canonical & Robots -->
+    <link rel="canonical" href={pageUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+
+    <!-- Basic SEO -->
+    <meta name="author" content="CV Green Fresh Cipanas" />
+    <meta name="publisher" content="CV Green Fresh Cipanas" />
+    <meta name="copyright" content="CV Green Fresh Cipanas" />
+    <meta name="theme-color" content="#064e3b" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="language" content="Japanese" />
+    <meta name="rating" content="general" />
+    <meta name="distribution" content="global" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Keywords -->
+    <meta name="keywords" content={`業務用野菜 ${namaLokasi}, 野菜卸売 ${namaLokasi}, ホテル 野菜仕入れ ${namaLokasi}, レストラン 青果サプライヤー ${namaLokasi}, 病院 給食 野菜 ${namaLokasi}, インドネシア 野菜ディストリビューター, Aグレード野菜, B2B青果卸, CV Green Fresh Cipanas`} />
+
+    <!-- Geo SEO -->
+    <meta name="geo.region" content="ID-JB" />
+    <meta name="geo.placename" content={namaLokasi} />
+    <meta name="geo.position" content="-6.7444817;107.0236364" />
+    <meta name="ICBM" content="-6.7444817, 107.0236364" />
+    <meta name="DC.title" content={`${namaLokasi} 業務用野菜サプライヤー`} />
+    <meta name="DC.subject" content="業務用野菜卸売, 新鮮野菜ディストリビューター, B2B" />
+    <meta name="DC.coverage" content={namaLokasi} />
+    <meta name="DC.language" content="ja" />
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="id-ID" href={idPageUrl} />
+    <link rel="alternate" hreflang="ja-JP" href={pageUrl} />
+    <link rel="alternate" hreflang="en-US" href={enPageUrl} />
+    <link rel="alternate" hreflang="x-default" href={idPageUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CV Green Fresh Cipanas" />
+    <meta property="og:title" content={selectedTitle} />
+    <meta property="og:description" content={selectedDescription} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${namaLokasi} 業務用野菜サプライヤー — CV Green Fresh Cipanas`} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={selectedTitle} />
+    <meta name="twitter:description" content={selectedDescription} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta name="twitter:image:alt" content={`${namaLokasi} 業務用野菜卸売`} />
+
+    <!-- Performance hint -->
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://wa.me" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <link rel="dns-prefetch" href="https://wa.me" />
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
+  </Fragment>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="hero" class="relative pt-20 pb-28 md:pt-48 md:pb-40 bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white overflow-hidden transition-all duration-300">
+    <div class="absolute inset-0 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs md:text-sm font-extrabold uppercase tracking-widest mb-6 backdrop-blur-md shadow-lg transition-all duration-300 hover:scale-105">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>{selectedHeroBadge}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl lg:text-6xl font-extrabold tracking-tight leading-snug md:leading-tight text-white mb-6">
+        {selectedTitle}
+      </h1>
+
+      <p class="text-emerald-100/90 text-sm sm:text-lg leading-relaxed max-w-3xl mx-auto font-light mb-10" set:html={selectedAbout}></p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-5 mt-8">
+        <a href="#order-form" class="px-8 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-xl transition-all duration-300 hover:scale-105 hover:bg-emerald-300 text-center">
+          {namaLokasi}向け発注フォーム
+        </a>
+        <a href="#katalog" class="px-8 py-4 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 text-center">
+          取扱カタログを見る ({products.length}品目)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT INFO BAR -->
+  <section class="py-6 md:py-8 bg-emerald-900 text-white border-y border-emerald-800 shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedMinOrder}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">最小注文金額 (MOV)</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedTermin}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">お支払いサイト</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">BCA銀行</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">公式法人口座</div>
+        </div>
+        <div class="p-4 bg-white/5 rounded-2xl border border-white/10 transition-all duration-300 hover:scale-105">
+          <div class="text-emerald-300 font-extrabold text-base md:text-xl">{selectedQC}</div>
+          <div class="text-[10px] md:text-xs text-emerald-100/70 uppercase tracking-wider mt-1 font-medium">ファーストハンド選別</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISI & MISI KORPORAT ================= -->
+  <section class="py-12 md:py-20 bg-gradient-to-b from-white via-slate-50/50 to-emerald-50/20 border-b border-slate-200/80 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-100/40 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span>B2Bサービスへの取り組み</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          <span class="text-emerald-700">{namaLokasi}</span>におけるビジョンとミッション
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 font-normal leading-relaxed max-w-2xl mx-auto">
+          毎日の生鮮食材の品質と安定したサプライチェーンを維持するための、私たちの運営指針と約束です。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-600/30 flex-shrink-0">
+                👁️
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-extrabold text-emerald-700 tracking-widest block mb-0.5">企業の方向性</span>
+                <h3 class="text-lg font-extrabold text-slate-900">{selectedVisionHeader}</h3>
+              </div>
+            </div>
+            <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
+              <p class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium italic">
+                「{selectedVision}」
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-100 flex-shrink-0"></span>
+            <span>食品の品質と毎日の安定供給を保証いたします。</span>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-xl p-6 sm:p-8 rounded-[2rem] border border-slate-200 shadow-lg shadow-slate-200/40 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 flex flex-col justify-between relative group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-teal-100/60 to-transparent rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center text-xl shadow-md shadow-teal-600/30 flex-shrink-0">
+                🎯
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-extrabold text-teal-700 tracking-widest block mb-0.5">行動指針</span>
+                <h3 class="text-lg font-extrabold text-slate-900">B2B運営ミッション</h3>
+              </div>
+            </div>
+            <ul class="space-y-2.5 bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 shadow-sm mt-3">
+              {selectedMissions.map((m) => (
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">✓</span>
+                  <span class="text-slate-700 font-medium text-xs sm:text-sm leading-snug">{m}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal-500 ring-4 ring-teal-100 flex-shrink-0"></span>
+            <span>{selectedMissionFooter}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION TAMBAHAN: LOGISTIK & HOREKA LOKAL ================= -->
+  <section class="py-14 md:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm">
+          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🚚 配送ルートと定時納品保証</span>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}への毎日定期配送</h3>
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedLogisticNote}</p>
+        </div>
+
+        <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-200/40 rounded-full blur-3xl"></div>
+          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🏨 業務用厨房の品質基準</span>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}のホレカ（Horeca）パートナー</h3>
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedHorekaNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KATALOG PRODUK INTERAKTIF ================= -->
+  <section id="katalog" class="py-20 md:py-32 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">{selectedCatalogSub}</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">{selectedCatalogTitle}</h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2">{selectedCatalogDesc}</p>
+      </div>
+
+      <div class="sticky top-4 md:top-24 z-30 mb-10 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-md border border-slate-200">
+        <div class="relative mb-3">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="野菜を検索（例：にんじん、しいたけ、唐辛子、wortel...）"
+            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 text-xs md:text-sm bg-slate-50 font-medium"
+            aria-label="野菜を検索"
+          />
+          <svg class="w-5 h-5 absolute left-3 top-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          {categories.map((cat, index) => (
+            <button
+              type="button"
+              class={`filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
+                index === 0
+                  ? 'bg-emerald-600 text-white shadow active-category scale-105'
+                  : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'
+              }`}
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
+        {products.map((prod, index) => (
+          <div
+            class={`product-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm transition-all duration-300 hover:shadow-xl hover:scale-[1.02] flex flex-col group ${index >= 8 ? 'hidden' : ''}`}
+            data-name={prod.name.toLowerCase()}
+            data-category={prod.category}
+          >
+            <div class="relative aspect-square bg-slate-100 overflow-hidden">
+              <Image
+                src={prod.image}
+                alt={buildProductAlt(prod)}
+                width={300}
+                height={300}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                decoding="async"
+                format="webp"
+                quality={80}
+              />
+              <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-emerald-100">
+                {prod.category}
+              </span>
+            </div>
+
+            <div class="p-4 md:p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-xs md:text-sm line-clamp-2 group-hover:text-emerald-600">
+                  {prod.name}
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-1">Aグレード品質保証</p>
+              </div>
+
+              <button
+                type="button"
+                data-product-name={prod.name}
+                class="add-to-form-btn mt-4 w-full py-2.5 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-xs text-center transition-all duration-300 hover:bg-emerald-600 hover:text-white active:scale-95 flex items-center justify-center gap-1.5 shadow-sm"
+                aria-label={`${prod.name}を注文フォームに追加`}
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>追加</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div id="load-more-container" class="text-center mt-14">
+        <button
+          id="load-more-btn"
+          type="button"
+          class="px-8 py-4 rounded-2xl bg-white border-2 border-emerald-600 text-emerald-700 font-extrabold text-sm transition-all duration-300 hover:scale-105 hover:bg-emerald-600 hover:text-white active:scale-95 shadow-md inline-flex items-center gap-2"
+        >
+          <span>さらに商品を表示する</span>
+        </button>
+        <p id="product-count-info" class="text-xs text-slate-500 mt-3 font-semibold">{products.length}品目中 8品目を表示中</p>
+      </div>
+
+      <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 mt-4">
+        <p class="text-slate-500 text-xs font-semibold">該当する商品が見つかりませんでした。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORM DIRECT ORDER WA ================= -->
+  <section id="order-form" class="relative z-20 transition-all duration-300 py-12 sm:py-16 md:py-20" style="background: linear-gradient(to bottom right, #f0fdf4, #ecfdf5, #f8fafc);">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-200/50 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="bg-white/90 backdrop-blur-2xl text-slate-900 p-6 sm:p-10 rounded-[2.5rem] border border-emerald-100 shadow-2xl shadow-emerald-950/5 relative transition-all duration-500 hover:border-emerald-300">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            {selectedOrderSub}
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight mt-2">{selectedOrderTitle}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4 font-light">{selectedOrderDesc}</p>
+        </div>
+
+        <form id="wa-order-form" class="space-y-5" data-lokasi={namaLokasi}>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">会社名 / ホテル・店舗名 *</label>
+              <input type="text" id="form-nama" required placeholder={`例：${namaLokasi} レストラン / ホテル名`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+            <div>
+              <label for="form-alamat" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{namaLokasi}内の配送先住所 *</label>
+              <input type="text" id="form-alamat" required placeholder={`${namaLokasi}の詳細住所をご入力ください`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="form-tanggal" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">配送希望日 *</label>
+              <input type="date" id="form-tanggal" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+            </div>
+            <div>
+              <label for="form-pembayaran" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">お支払い方法</label>
+              <select id="form-pembayaran" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-semibold focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all">
+                <option value="現金 / 当日銀行振込 (BCA 1978400999)" class="bg-white text-slate-900">現金 / 当日銀行振込 (BCA 1978400999)</option>
+                <option value="法人掛け払い 7日サイト (TOP 7)" class="bg-white text-slate-900">法人掛け払い 7日サイト (B2B TOP 7)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="form-komoditas" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">ご注文品目リスト (Kg / パック) *</label>
+            <textarea id="form-komoditas" rows="4" required placeholder="- にんじん (Wortel Manis): 50 Kg&#10;- じゃがいも (Kentang Dieng): 30 Kg" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm font-mono bg-slate-50/80 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 transition-all duration-300 hover:scale-[1.01] hover:from-emerald-500 hover:to-teal-500 cursor-pointer flex items-center justify-center gap-2">
+            <span>{namaLokasi}向け注文内容をWhatsAppで送信 ({companyData.phone})</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEGAL, REKENING & MAPS ================= -->
+  <section id="informasi-perusahaan" class="py-12 md:py-24 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div class="bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xl space-y-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-slate-200 text-slate-800 font-extrabold text-[10px] md:text-xs uppercase tracking-wider mb-2">法人情報・会社概要</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">{companyData.name}</h2>
+            <p class="text-xs text-slate-500 mt-1">納税者番号 (NPWP): <span class="font-mono font-bold text-slate-700">{companyData.npwp}</span></p>
+          </div>
+
+          <div class="border-t border-slate-100 pt-5 space-y-4 text-xs md:text-sm text-slate-600">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">📍</div>
+              <p><strong>集荷倉庫所在地:</strong> {companyData.address}</p>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">📞</div>
+              <p><strong>公式電話 / WhatsApp:</strong> <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
+            </div>
+          </div>
+
+          <div class="p-5 md:p-6 rounded-2xl bg-gradient-to-r from-emerald-950 to-emerald-900 text-white space-y-3 relative overflow-hidden shadow-lg">
+            <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-emerald-700/30 rounded-full blur-2xl"></div>
+            <p class="text-[10px] md:text-xs text-emerald-300 font-extrabold uppercase tracking-widest">公式お振込先口座</p>
+            <div class="flex justify-between items-center pt-1 relative z-10">
+              <div>
+                <p class="text-xs text-emerald-100 font-medium">{companyData.bank.name}銀行 — {companyData.bank.branch}支店</p>
+                <p class="text-xl md:text-3xl font-mono font-extrabold tracking-wider text-emerald-300 mt-1">{companyData.bank.accountNumber}</p>
+                <p class="text-xs text-emerald-100 mt-1">口座名義: <strong>{companyData.bank.accountName}</strong></p>
+              </div>
+              <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/20 text-xs font-black tracking-wider text-white backdrop-blur-md">
+                BCA
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
+          <div class="mb-4 px-2">
+            <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">集荷センター・農園アクセス</h3>
+            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — 西ジャワ州チアンジュール県パチェット</p>
+          </div>
+          <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sja!2sid!4v1792404928345!5m2!1sja!2sid"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title={`CV Green Fresh Cipanas 所在地 — ${namaLokasi}向け野菜サプライヤー`}
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ DINAMIS ================= -->
+  <section id="faq" class="py-12 md:py-24 bg-gradient-to-b from-emerald-50/50 via-teal-50/30 to-white border-t border-slate-200 pb-28 md:pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">サポート & FAQ</span>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+          {selectedFaqTitle}
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-2 max-w-2xl mx-auto">
+          {selectedFaqDesc}
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <div class="faq-item bg-white rounded-2xl border border-emerald-100 overflow-hidden shadow-sm hover:border-emerald-300 transition-all">
+            <button
+              type="button"
+              class="faq-trigger w-full px-5 py-4 text-left font-bold text-slate-900 text-xs md:text-sm flex justify-between items-center gap-3"
+              data-target={`faq-ans-${idx}`}
+              aria-expanded="false"
+              aria-controls={`faq-ans-${idx}`}
+            >
+              <span>{faq.q}</span>
+              <svg class="faq-icon w-5 h-5 text-emerald-600 flex-shrink-0 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div id={`faq-ans-${idx}`} class="faq-answer hidden px-5 pb-5 text-slate-600 text-xs md:text-sm leading-relaxed border-t border-slate-100 pt-3 bg-emerald-50/30">
+              <p>{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 text-center">
+        <a
+          href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`こんにちは、CV Green Fresh様。${namaLokasi}エリアへの業務用野菜の配送について相談したいです。`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs md:text-sm shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+          </svg>
+          <span>WhatsAppで担当者に問い合わせる</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION INTERNAL LINKING 4 KOTA ================= -->
+  <section id="area-layanan-lain" class="py-12 md:py-16 bg-slate-900 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-wider block mb-1">B2B配送ネットワーク</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          その他の対応エリア一覧
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        {kotaLain.map((k) => {
+          const namaKotaLain = k.lokasi.charAt(0).toUpperCase() + k.lokasi.slice(1);
+          return (
+            <a
+              href={`/ja/wilayah/${k.id}/`}
+              class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm"
+              title={`${namaKotaLain} 業務用野菜サプライヤー`}
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-emerald-400 text-sm">📍</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-200 group-hover:text-emerald-300 truncate">
+                  {namaKotaLain}
+                </span>
+              </div>
+              <span class="text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all text-xs font-bold">
+                →
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANDROID APP STYLE BOTTOM NAVIGATION BAR ================= -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-2xl"
+       style="width:100%; max-width:100vw; overflow-x:hidden;">
+    <div class="max-w-md mx-auto px-2 py-2.5 flex justify-between items-center gap-1">
+      <a href="#hero" class="flex flex-col items-center justify-center text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 truncate">ホーム</span>
+      </a>
+
+      <a href="#katalog" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 truncate">カタログ</span>
+      </a>
+
+      <a href="#order-form" class="flex flex-col items-center justify-center text-slate-500 hover:text-emerald-700 flex-1 min-w-0 py-1">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        <span class="text-[10px] font-bold mt-0.5 truncate">注文フォーム</span>
+      </a>
+
+      <a
+        href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`こんにちは、Green Fresh様。${namaLokasi}での野菜仕入れについて問い合わせです。`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-col items-center justify-center text-emerald-600 font-extrabold flex-1 min-w-0 py-1"
+      >
+        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center -mt-3 shadow-lg shrink-0">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold mt-0.5 truncate">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <script>
+    const searchInput = document.getElementById('search-input') as HTMLInputElement;
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    const emptyState = document.getElementById('empty-state');
+    const loadMoreBtn = document.getElementById('load-more-btn');
+    const loadMoreContainer = document.getElementById('load-more-container');
+    const countInfo = document.getElementById('product-count-info');
+
+    let currentCategory = 'すべて';
+    let currentSearch = '';
+    let visibleLimit = 8;
+
+    function renderProducts() {
+      const matchingCards: HTMLElement[] = [];
+      productCards.forEach((card) => {
+        const el = card as HTMLElement;
+        const name = el.dataset.name || '';
+        const category = el.dataset.category || '';
+        const matchesCategory = currentCategory === 'すべて' || category === currentCategory;
+        const matchesSearch = name.includes(currentSearch.toLowerCase());
+        if (matchesCategory && matchesSearch) {
+          matchingCards.push(el);
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      if (emptyState) emptyState.style.display = matchingCards.length === 0 ? 'block' : 'none';
+      const totalMatching = matchingCards.length;
+      matchingCards.forEach((el, index) => {
+        if (index < visibleLimit) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      if (loadMoreContainer) loadMoreContainer.style.display = visibleLimit >= totalMatching || totalMatching === 0 ? 'none' : 'block';
+      if (countInfo) countInfo.innerText = `${totalMatching}品目中 ${Math.min(visibleLimit, totalMatching)}品目を表示中`;
+    }
+
+    loadMoreBtn?.addEventListener('click', () => { visibleLimit += 8; renderProducts(); });
+    searchInput?.addEventListener('input', (e) => { currentSearch = (e.target as HTMLInputElement).value; visibleLimit = 8; renderProducts(); });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-emerald-600', 'text-white', 'shadow', 'active-category', 'scale-105');
+          b.classList.add('bg-slate-100', 'text-slate-600');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-600');
+        btn.classList.add('bg-emerald-600', 'text-white', 'shadow', 'active-category', 'scale-105');
+        currentCategory = (btn as HTMLElement).dataset.category || 'すべて';
+        visibleLimit = 8;
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll('.add-to-form-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pName = (btn as HTMLElement).dataset.productName;
+        const komoditasTextarea = document.getElementById('form-komoditas') as HTMLTextAreaElement;
+        if (komoditasTextarea && pName && !komoditasTextarea.value.includes(pName)) {
+          komoditasTextarea.value += (komoditasTextarea.value ? '\n' : '') + `- ${pName}: ... Kg`;
+          document.getElementById('order-form')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    const orderForm = document.getElementById('wa-order-form') as HTMLFormElement | null;
+    orderForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lokasi = orderForm.dataset.lokasi || '指定エリア';
+      const nama = (document.getElementById('form-nama') as HTMLInputElement).value;
+      const alamat = (document.getElementById('form-alamat') as HTMLInputElement).value;
+      const tgl = (document.getElementById('form-tanggal') as HTMLInputElement).value;
+      const bayar = (document.getElementById('form-pembayaran') as HTMLSelectElement).value;
+      const komoditas = (document.getElementById('form-komoditas') as HTMLTextAreaElement).value;
+      const message = `こんにちは、CV Green Fresh Cipanas様。${lokasi}エリアへの野菜配送を注文します：\n\n*会社・店舗名:* ${nama}\n*配送先住所:* ${alamat}\n*配送希望日:* ${tgl}\n*お支払い方法:* ${bayar}\n\n*ご注文内容:*\n${komoditas}`;
+      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
+    faqTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const targetId = (trigger as HTMLElement).dataset.target;
+        const targetAns = document.getElementById(targetId || '');
+        const icon = trigger.querySelector('.faq-icon');
+        if (!targetAns) return;
+
+        const isHidden = targetAns.classList.contains('hidden');
+        document.querySelectorAll('.faq-answer').forEach((ans) => ans.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach((ic) => ic.classList.remove('rotate-180'));
+        document.querySelectorAll('.faq-trigger').forEach((tr) => tr.setAttribute('aria-expanded', 'false'));
+
+        if (isHidden) {
+          targetAns.classList.remove('hidden');
+          icon?.classList.add('rotate-180');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    renderProducts();
+  </script>
+</Layout>
