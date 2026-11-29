@@ -15,9 +15,9 @@ const { article } = Astro.props as { article: Article };
 const { slug, title, excerpt, category, author, date, readTime, image, content, stats, diagram } = article;
 
 const siteUrl = 'https://greenfresh.co.id';
-const pageUrl = `${siteUrl}/blog/${slug}`;
-const jaUrl = `${siteUrl}/ja/blog/${slug}`;
-const enUrl = `${siteUrl}/en/blog/${slug}`;
+const pageUrl = `${siteUrl}/blog/${slug}/`;
+const jaUrl = `${siteUrl}/ja/blog/${slug}/`;
+const enUrl = `${siteUrl}/en/blog/${slug}/`;
 const formattedPhone = '+6287780937884';
 
 // prev / next / related
