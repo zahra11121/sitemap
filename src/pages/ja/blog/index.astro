@@ -5,7 +5,7 @@ import { articles } from '../../../data/articles-ja';
 
 // ====================== SEO CONFIG ======================
 const siteUrl = 'https://greenfresh.co.id';
-const pageUrl = `${siteUrl}/ja/blog`;
+const pageUrl = `${siteUrl}/ja/blog/`;
 const formattedPhone = '+6287780937884';
 const pageTitle = '農業ブログ・記事一覧 — CV Green Fresh Cipanas';
 const pageDescription =
@@ -112,10 +112,10 @@ const formatDate = (d: string) =>
 
 <Layout title={pageTitle} description={pageDescription} canonical={pageUrl} lang="ja">
   <Fragment slot="head">
-    <link rel="alternate" hreflang="id" href={`${siteUrl}/blog`} />
-    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/blog`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/blog`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/blog`} />
+    <link rel="alternate" hreflang="id" href={`${siteUrl}/blog/`} />
+    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/blog/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/blog/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/blog/`} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="CV Green Fresh Cipanas" />
     <meta name="theme-color" content="#064e3b" />
