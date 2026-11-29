@@ -209,7 +209,7 @@ const testimonials = [
 
 // ====================== SEO CONFIG ======================
 const siteUrl = "https://greenfresh.co.id";
-const pageUrl = `${siteUrl}/ja`;
+const pageUrl = `${siteUrl}/ja/`;
 const formattedPhone = `+${companyData.waNumber.replace(/\D/g, "")}`;
 
 const pageTitle = "CV Green Fresh Cipanas — プレミアム野菜・農産物サプライヤー";
@@ -254,7 +254,7 @@ const jsonLdSchema = {
       "@id": `${siteUrl}/#website`,
       "url": siteUrl,
       "name": "CV Green Fresh Cipanas",
-      "inLanguage": "ja-JP",
+      "inLanguage": "ja",
       "publisher": { "@id": `${siteUrl}/#organization` },
       "potentialAction": {
         "@type": "SearchAction",
@@ -450,31 +450,31 @@ const jsonLdSchema = {
     },
     {
       "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
+      "@id": `${pageUrl}#webpage`,
       "url": pageUrl,
       "name": pageTitle,
       "description": pageDescription,
-      "inLanguage": "ja-JP",
+      "inLanguage": "ja",
       "isPartOf": { "@id": `${siteUrl}/#website` },
       "about": { "@id": `${siteUrl}/#store` },
       "primaryImageOfPage": { "@type": "ImageObject", "url": `${siteUrl}/og-image.jpg` },
       "datePublished": "2025-01-01",
       "dateModified": new Date().toISOString().split("T")[0],
-      "breadcrumb": { "@id": `${pageUrl}/#breadcrumb` }
+      "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": `${pageUrl}/#breadcrumb`,
+      "@id": `${pageUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "ホーム", "item": pageUrl },
-        { "@type": "ListItem", "position": 2, "name": "商品カタログ", "item": `${pageUrl}/#katalog` },
-        { "@type": "ListItem", "position": 3, "name": "会社概要", "item": `${pageUrl}/#tentang-kami` },
-        { "@type": "ListItem", "position": 4, "name": "よくある質問", "item": `${pageUrl}/#faq` }
+        { "@type": "ListItem", "position": 2, "name": "商品カタログ", "item": `${pageUrl}#katalog` },
+        { "@type": "ListItem", "position": 3, "name": "会社概要", "item": `${pageUrl}#tentang-kami` },
+        { "@type": "ListItem", "position": 4, "name": "よくある質問", "item": `${pageUrl}#faq` }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": `${pageUrl}/#faq`,
+      "@id": `${pageUrl}#faq`,
       "mainEntity": faqs.map((f) => ({
         "@type": "Question",
         "name": f.q,
@@ -486,7 +486,7 @@ const jsonLdSchema = {
     },
     {
       "@type": "Service",
-      "@id": `${pageUrl}/#service`,
+      "@id": `${pageUrl}#service`,
       "name": "B2B新鮮野菜供給サービス",
       "serviceType": "B2B野菜・農産物サプライヤー",
       "provider": { "@id": `${siteUrl}/#store` },
@@ -504,6 +504,7 @@ const jsonLdSchema = {
   title={pageTitle}
   description={pageDescription}
   canonical={pageUrl}
+  lang="ja"
 >
   <!-- ================= SEO HEAD ================= -->
   <Fragment slot="head">
@@ -533,8 +534,10 @@ const jsonLdSchema = {
     <meta name="DC.coverage" content="Jawa Barat, Indonesia" />
     <meta name="DC.language" content="ja" />
 
-    <link rel="alternate" hreflang="id-ID" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="ja-JP" href={pageUrl} />
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="id" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/`} />
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
 
     <meta property="og:type" content="website" />
@@ -543,6 +546,8 @@ const jsonLdSchema = {
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1275,3 +1280,4 @@ const jsonLdSchema = {
     renderProducts();
   </script>
 </Layout>
+```[cite: 5]
