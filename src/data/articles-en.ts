@@ -48,17 +48,17 @@ export const articles: Article[] = [
     readTime: 7,
     image: Wortel_10,
     stats: [
-      { label: 'Ideal diameter', value: '2–3 cm' },
-      { label: 'Storage temp', value: '0–4°C' },
-      { label: 'Beta-carotene', value: '±8.3 mg/100g' },
-      { label: 'Humidity', value: '90–95%' },
+      { label: 'Ideal diameter', value: '2â€“3 cm' },
+      { label: 'Storage temp', value: '0â€“4Â°C' },
+      { label: 'Beta-carotene', value: 'Â±8.3 mg/100g' },
+      { label: 'Humidity', value: '90â€“95%' },
     ],
     diagram: {
       title: 'Grade A Carrot Sorting Flow',
       steps: [
         { title: 'Morning harvest', desc: 'Harvested before the sun gets harsh to preserve moisture.' },
         { title: 'Wash & sort', desc: 'Manual sorting: remove cracked, pale, or bent roots.' },
-        { title: 'Pre-cooling', desc: 'Temperature lowered to 4°C within 2 hours of harvest.' },
+        { title: 'Pre-cooling', desc: 'Temperature lowered to 4Â°C within 2 hours of harvest.' },
         { title: 'Packing', desc: 'Packed in ventilated crates for proper air circulation.' },
         { title: 'Delivery', desc: 'Delivered same day in refrigerated vehicles.' },
       ],
@@ -67,22 +67,22 @@ export const articles: Article[] = [
 Carrots are one of the most frequently ordered commodities by restaurants, hotels, and caterers. However, not all carrots are worthy of a professional kitchen. Differences in quality can affect taste, texture, and plating consistency. This article summarizes the criteria our QC team uses when sorting carrots before delivery to B2B partners, from color, texture, and size to chiller storage tips. We have compiled this guide based on years of experience supplying hotel and restaurant kitchens in Greater Jakarta, so every point is truly practical in the field, not just theory.
 
 ## Deep, Even Orange Color
-Grade A carrots have a bright orange color that is even from root to tip. Pale color usually indicates low beta-carotene content and likely early harvest. For restaurants, consistent color makes plating easier and gives guests a fresh impression on the plate. Deep orange color is also an indicator that the carrot was grown in soil with sufficient sunlight exposure and harvested at optimal age, usually 70–80 days after planting, depending on variety.
+Grade A carrots have a bright orange color that is even from root to tip. Pale color usually indicates low beta-carotene content and likely early harvest. For restaurants, consistent color makes plating easier and gives guests a fresh impression on the plate. Deep orange color is also an indicator that the carrot was grown in soil with sufficient sunlight exposure and harvested at optimal age, usually 70â€“80 days after planting, depending on variety.
 
 ## Firm Texture That Snaps, Not Bends
 Hold the carrot and press gently. Fresh carrots feel hard and firm. If it feels soft or bends easily, moisture content has dropped or it has been stored too long. Carrots like this should not be used for menus that highlight texture, such as salads or sticks. In a simple test, Grade A carrots will "snap" with a crisp sound when bent, while old carrots will bend without breaking because their fibers have lost natural elasticity.
 
 ## Uniform Size
-For restaurant needs, uniform size (usually 2–3 cm diameter) simplifies cutting and produces more consistent yield. Uniform size also makes portioning per plate easier, especially for fine dining menus that require precision. For mass catering, uniform size enables the use of automatic cutting machines, making production much faster and more consistent between batches.
+For restaurant needs, uniform size (usually 2â€“3 cm diameter) simplifies cutting and produces more consistent yield. Uniform size also makes portioning per plate easier, especially for fine dining menus that require precision. For mass catering, uniform size enables the use of automatic cutting machines, making production much faster and more consistent between batches.
 
 ## Free from Cracks and Damage
-Cracks on the carrot surface open the way for bacteria and accelerate spoilage. Avoid carrots with scratches or holes from pests. Manual sorting remains the most accurate way to detect small defects, because sorting machines often miss fine cracks that only become visible after several days of storage. Thin cracks that are invisible at first can cause rot within 3–5 days.
+Cracks on the carrot surface open the way for bacteria and accelerate spoilage. Avoid carrots with scratches or holes from pests. Manual sorting remains the most accurate way to detect small defects, because sorting machines often miss fine cracks that only become visible after several days of storage. Thin cracks that are invisible at first can cause rot within 3â€“5 days.
 
 ## Fresh Green Tops (If Still Attached)
 Leaves that are still green and upright indicate freshly harvested carrots. If the leaves are wilted or yellowing, the carrot has been stored for a long time and freshness has declined. For long-distance shipping, leaves are usually already cut to reduce transpiration and extend shelf life, but the base of the leaf stem that is still fresh remains an important indicator.
 
 ## Storage Tips
-Store carrots in a chiller at 0–4°C with high humidity. Do not wash before storing because excess moisture triggers mold. For longer storage, carrots can be blanched and then frozen. For daily use, carrots should be stored in perforated plastic bags or ventilated containers so they can "breathe" and not sweat.
+Store carrots in a chiller at 0â€“4Â°C with high humidity. Do not wash before storing because excess moisture triggers mold. For longer storage, carrots can be blanched and then frozen. For daily use, carrots should be stored in perforated plastic bags or ventilated containers so they can "breathe" and not sweat.
 
 ## Conclusion
 Grade A carrots are not just about appearance, but a combination of color, texture, size, and freshness that directly impacts menu quality. By understanding the six criteria above, purchasing teams and chefs can select carrots truly worthy of a professional kitchen. CV Green Fresh Cipanas sorts carrots manually before delivery, ensuring only Grade A reaches your kitchen.
@@ -108,7 +108,7 @@ Grade A carrots are not just about appearance, but a combination of color, textu
       steps: [
         { title: 'Wash thoroughly', desc: 'Soak in salt water for 5 minutes to kill small caterpillars.' },
         { title: 'Boil water', desc: 'Water + 1% salt, high heat.' },
-        { title: 'Blanch 2–3 minutes', desc: 'No longer, to keep the color green.' },
+        { title: 'Blanch 2â€“3 minutes', desc: 'No longer, to keep the color green.' },
         { title: 'Ice bath', desc: 'Soak in ice water for 2 minutes to stop the cooking process.' },
         { title: 'Drain', desc: 'Ready to cook or store in the chiller.' },
       ],
@@ -123,10 +123,10 @@ Broccoli is rich in vitamin C, soluble fiber, folate, and vitamin K. The sulfora
 Broccoli retains its bright green color after blanching, so plating looks fresh. Its texture is crisp and easy to pair with any protein, from chicken, fish, to beef. Additionally, broccoli is easy to turn into vegetarian menus that still look premium. For star-rated hotels, broccoli is often a safe choice for buffet menus because it holds up well in chafing dishes without drastically losing texture.
 
 ## Proper Cooking Method
-Blanch for 2–3 minutes in boiling salted water, then immediately into an ice bath. This method preserves color and crispness without losing nutrients. Avoid boiling too long because broccoli will lose color and become mushy. For stir-frying, use high heat and short time, add a little water at the end so the broccoli cooks evenly without burning.
+Blanch for 2â€“3 minutes in boiling salted water, then immediately into an ice bath. This method preserves color and crispness without losing nutrients. Avoid boiling too long because broccoli will lose color and become mushy. For stir-frying, use high heat and short time, add a little water at the end so the broccoli cooks evenly without burning.
 
 ## Storage
-Broccoli yellows quickly if stored uncovered. Wrap in perforated plastic in the chiller at 0–4°C and use within 3–4 days. Do not wash before storing because excess moisture triggers mold. If broccoli starts to yellow, it should be immediately processed into cream soup, where the yellow color is less noticeable.
+Broccoli yellows quickly if stored uncovered. Wrap in perforated plastic in the chiller at 0â€“4Â°C and use within 3â€“4 days. Do not wash before storing because excess moisture triggers mold. If broccoli starts to yellow, it should be immediately processed into cream soup, where the yellow color is less noticeable.
 
 ## Popular Menus
 Broccoli often appears in cream soup, garlic stir-fry, and vegetable steak. For hotel buffets, steamed broccoli with cheese sauce or olive oil is a safe choice loved by many guests. For fine dining menus, broccoli can be roasted with parmesan and almond slices to give a more complex texture and savory flavor.
@@ -145,16 +145,16 @@ Broccoli is a versatile commodity with high value in professional kitchens. With
     readTime: 8,
     image: Selada_3,
     stats: [
-      { label: 'Elevation', value: '1,100–1,500 m' },
-      { label: 'Daily temp', value: '15–22°C' },
+      { label: 'Elevation', value: '1,100â€“1,500 m' },
+      { label: 'Daily temp', value: '15â€“22Â°C' },
       { label: 'Soil type', value: 'Volcanic' },
-      { label: 'Harvest–delivery', value: '< 12 hours' },
+      { label: 'Harvestâ€“delivery', value: '< 12 hours' },
     ],
     diagram: {
       title: 'Cipanas Vegetable Supply Chain',
       steps: [
-        { title: 'Dawn harvest', desc: '04:00–06:00, before the sun gets harsh.' },
-        { title: 'Pre-cooling', desc: 'Temperature lowered to 4–8°C within 1 hour.' },
+        { title: 'Dawn harvest', desc: '04:00â€“06:00, before the sun gets harsh.' },
+        { title: 'Pre-cooling', desc: 'Temperature lowered to 4â€“8Â°C within 1 hour.' },
         { title: 'Sorting & packing', desc: 'Separated by grade, packed in ventilated containers.' },
         { title: 'Delivery', desc: 'Refrigerated vehicles to Greater Jakarta.' },
         { title: 'Arrival at kitchen', desc: 'Still chilled, ready to cook.' },
@@ -164,13 +164,13 @@ Broccoli is a versatile commodity with high value in professional kitchens. With
 Cipanas and Puncak are known as highland vegetable centers in West Java. Many chefs insist on using vegetables from here. There are scientific and agronomic reasons behind why Cipanas vegetables taste different. This article discusses five main factors that make Cipanas vegetables fresher and tastier, and how a short supply chain maintains that quality all the way to professional kitchens.
 
 ## Ideal Temperature for Leafy Vegetables
-An elevation of 1,100–1,500 meters with temperatures of 15–22°C slows the ripening process, so leafy vegetables grow slowly and stay crisp. This natural cool temperature prevents vegetables from bolting quickly and keeps texture firm. By comparison, vegetables grown in lowlands at 28–32°C tend to grow fast but have soft texture and wilt more quickly after harvest.
+An elevation of 1,100â€“1,500 meters with temperatures of 15â€“22Â°C slows the ripening process, so leafy vegetables grow slowly and stay crisp. This natural cool temperature prevents vegetables from bolting quickly and keeps texture firm. By comparison, vegetables grown in lowlands at 28â€“32Â°C tend to grow fast but have soft texture and wilt more quickly after harvest.
 
 ## Fertile Volcanic Soil
 Volcanic soil rich in minerals produces vegetables with more intense flavor. Carrots and lettuce from Cipanas are known to be naturally sweeter. Mineral content such as potassium and magnesium helps form vegetable flavor and color. Volcanic soil also has good drainage, so vegetable roots do not rot easily even during the rainy season.
 
 ## Short Harvest-to-Delivery Distance
-Because they are harvested in the morning and delivered the same day, Cipanas vegetables arrive in the kitchen in the freshest condition. The short time from harvest to delivery preserves moisture content and reduces shrinkage. Vegetables shipped from off-island or large storage warehouses usually have gone through 2–3 days before reaching the kitchen, so freshness is drastically reduced.
+Because they are harvested in the morning and delivered the same day, Cipanas vegetables arrive in the kitchen in the freshest condition. The short time from harvest to delivery preserves moisture content and reduces shrinkage. Vegetables shipped from off-island or large storage warehouses usually have gone through 2â€“3 days before reaching the kitchen, so freshness is drastically reduced.
 
 ## Mountain Water for Irrigation
 Irrigation from mountain springs keeps vegetable moisture optimal and clean. Clean water also reduces the risk of bacterial contamination on leafy vegetables. Natural minerals in mountain water also contribute to the "sweeter and fresher" taste compared to vegetables irrigated from drilled wells.
@@ -192,8 +192,8 @@ The combination of climate, soil, water, and farmer knowledge makes Cipanas vege
     readTime: 9,
     image: Bawang_Merah_4,
     stats: [
-      { label: 'Leafy veg yield', value: '70–80%' },
-      { label: 'Safe buffer', value: '10–15%' },
+      { label: 'Leafy veg yield', value: '70â€“80%' },
+      { label: 'Safe buffer', value: '10â€“15%' },
       { label: 'Waste target', value: '<5%' },
       { label: 'Order cycle', value: '2 days' },
     ],
@@ -201,7 +201,7 @@ The combination of climate, soil, water, and farmer knowledge makes Cipanas vege
       title: 'Factory Catering Stock Flow',
       steps: [
         { title: 'Menu forecast', desc: 'Calculate portions from weekly production schedule.' },
-        { title: 'Yield conversion', desc: 'Convert net weight ? gross weight (÷ 0.75).' },
+        { title: 'Yield conversion', desc: 'Convert net weight ? gross weight (Ã· 0.75).' },
         { title: 'Order from supplier', desc: 'Daily orders, perishables on 2-day cycle.' },
         { title: 'Receive & QC', desc: 'Check temperature, weight, and physical condition on arrival.' },
         { title: 'FIFO', desc: 'Label dates, use oldest stock first.' },
@@ -211,22 +211,22 @@ The combination of climate, soil, water, and farmer knowledge makes Cipanas vege
 Factory catering demands volume consistency and schedule. Miscalculating stock can mean menus don't go according to plan, waste piles up, and costs swell. Here are strategies that have proven to help our partners reduce risk and keep margins healthy even while serving thousands of portions every day.
 
 ## Calculate Yield, Not Gross Weight
-Leafy vegetables shrink 20–30% after cleaning. Use realistic yield figures when ordering. If a menu needs 10 kg of cleaned spinach, order 13–14 kg of uncleaned spinach. This figure must go into the stock planning system to avoid shortages. For commodities like carrots and potatoes, yield is higher (85–90%), while for spinach and water spinach it can be as low as 65–70% because many parts are discarded.
+Leafy vegetables shrink 20â€“30% after cleaning. Use realistic yield figures when ordering. If a menu needs 10 kg of cleaned spinach, order 13â€“14 kg of uncleaned spinach. This figure must go into the stock planning system to avoid shortages. For commodities like carrots and potatoes, yield is higher (85â€“90%), while for spinach and water spinach it can be as low as 65â€“70% because many parts are discarded.
 
 ## Use the FIFO System
 First In First Out is mandatory. Label receipt dates and arrange by arrival. Warehouse staff must be disciplined in taking the oldest stock first, not the easiest to reach. Without FIFO, old vegetables will keep piling up in the back and only be discovered when already spoiled. A simple weekly evaluation can reveal waste patterns that are not visible.
 
 ## Order Perishables on a 2-Day Cycle
-Green leafy vegetables like water spinach and spinach spoil fastest. Order in small quantities and often. For large catering, daily delivery is safer even if it slightly adds logistics costs. For more durable commodities (carrots, potatoes, chayote), the ordering cycle can be 3–5 days.
+Green leafy vegetables like water spinach and spinach spoil fastest. Order in small quantities and often. For large catering, daily delivery is safer even if it slightly adds logistics costs. For more durable commodities (carrots, potatoes, chayote), the ordering cycle can be 3â€“5 days.
 
 ## Leverage 7-Day Payment Terms for Cash Flow
 B2B payment terms help catering maintain cash flow while still getting daily supply. This is especially important during order spikes that require more working capital. With reasonable terms, catering can allocate funds to other ingredients without having to withhold payment to suppliers.
 
-## Prepare a 10–15% Buffer
+## Prepare a 10â€“15% Buffer
 Always keep a reserve for sudden order spikes or harvest cancellations. This buffer should preferably be durable commodities, such as carrots, potatoes, or chayote, so they don't spoil quickly if unused. Leafy vegetable buffers should not exceed 5% because of high waste risk.
 
 ## Weekly Evaluation
-Record commodities that are often left over, then adjust order quantities the following week. This simple data gradually forms a very accurate pattern. With disciplined recording, many caterers have succeeded in reducing waste from 15% to below 5% within 2–3 months.
+Record commodities that are often left over, then adjust order quantities the following week. This simple data gradually forms a very accurate pattern. With disciplined recording, many caterers have succeeded in reducing waste from 15% to below 5% within 2â€“3 months.
 
 ## Conclusion
 Managing vegetable stock is not about feeling, but about systems. The combination of yield calculation, FIFO, buffer, and weekly evaluation will make catering operations much more stable and profitable. With this strategy, factory catering can reduce waste to below 5% and maintain client satisfaction.
@@ -242,18 +242,18 @@ Managing vegetable stock is not about feeling, but about systems. The combinatio
     readTime: 7,
     image: Pakcoy_10,
     stats: [
-      { label: 'Leafy vegetables', value: '0–2°C' },
-      { label: 'Root vegetables', value: '4–8°C' },
-      { label: 'Mushrooms', value: '2–4°C' },
-      { label: 'Tomatoes', value: '10–12°C' },
+      { label: 'Leafy vegetables', value: '0â€“2Â°C' },
+      { label: 'Root vegetables', value: '4â€“8Â°C' },
+      { label: 'Mushrooms', value: '2â€“4Â°C' },
+      { label: 'Tomatoes', value: '10â€“12Â°C' },
     ],
     diagram: {
       title: 'Ideal Chiller Zoning',
       steps: [
-        { title: 'Top Zone (0–2°C)', desc: 'Leafy vegetables: lettuce, spinach, water spinach, pakcoy.' },
-        { title: 'Middle Zone (2–4°C)', desc: 'Mushrooms, broccoli, cauliflower, corn.' },
-        { title: 'Bottom Zone (4–8°C)', desc: 'Roots: carrots, potatoes, onions, chayote.' },
-        { title: 'Special Zone (10–12°C)', desc: 'Tomatoes, eggplant, paprika — away from leaves.' },
+        { title: 'Top Zone (0â€“2Â°C)', desc: 'Leafy vegetables: lettuce, spinach, water spinach, pakcoy.' },
+        { title: 'Middle Zone (2â€“4Â°C)', desc: 'Mushrooms, broccoli, cauliflower, corn.' },
+        { title: 'Bottom Zone (4â€“8Â°C)', desc: 'Roots: carrots, potatoes, onions, chayote.' },
+        { title: 'Special Zone (10â€“12Â°C)', desc: 'Tomatoes, eggplant, paprika â€” away from leaves.' },
         { title: 'Ethylene area', desc: 'Separate apples & tomatoes from leafy vegetables.' },
       ],
     },
@@ -261,7 +261,7 @@ Managing vegetable stock is not about feeling, but about systems. The combinatio
 Improper storage can make Grade A vegetables spoil within 24 hours. Yet vegetable costs in professional kitchens are not small. Here is a practical guide that can be directly applied, from ideal temperature per vegetable type, ethylene separation, to disciplined daily rotation.
 
 ## Ideal Temperature per Type
-Leafy vegetables are best stored at 0–2°C with 95% humidity. Root vegetables like potatoes and carrots are better at 4–8°C and must be kept away from excess moisture. Mushrooms should be stored at 2–4°C in paper bags. Tomatoes should not be stored too cold; 10–12°C is more ideal. Storing tomatoes in the chiller too cold causes their texture to become mealy and taste bland.
+Leafy vegetables are best stored at 0â€“2Â°C with 95% humidity. Root vegetables like potatoes and carrots are better at 4â€“8Â°C and must be kept away from excess moisture. Mushrooms should be stored at 2â€“4Â°C in paper bags. Tomatoes should not be stored too cold; 10â€“12Â°C is more ideal. Storing tomatoes in the chiller too cold causes their texture to become mealy and taste bland.
 
 ## Separate Ethylene
 Tomatoes and apples produce ethylene which accelerates the ripening of other vegetables. Store separately. Leafy vegetables exposed to ethylene will quickly yellow and wilt. Besides tomatoes and apples, avocados, bananas, and melons also produce fairly high amounts of ethylene and must be kept away from leafy vegetables.
@@ -273,7 +273,7 @@ Excess moisture triggers mold. Wash when about to use. If you must wash, dry tho
 Air circulation is important for leafy vegetables. Do not close tightly. Perforated plastic or ventilated containers are the best choice. Leafy vegetables stored in tightly closed plastic will "sweat," and this moisture is what triggers mold growth and spoilage within hours.
 
 ## Daily Rotation
-Check stock every morning and move anything starting to wilt to the priority use area. The responsible staff must record findings for evaluation. This simple daily rotation can extend average shelf life by 1–2 days per commodity, which has a big impact on monthly waste.
+Check stock every morning and move anything starting to wilt to the priority use area. The responsible staff must record findings for evaluation. This simple daily rotation can extend average shelf life by 1â€“2 days per commodity, which has a big impact on monthly waste.
 
 ## Date Labeling
 Attach receipt date labels on every container. This helps with FIFO implementation and makes stock audits easier. For large kitchens with many staff, date labels are a "universal language" that cannot be ignored. Without labels, FIFO will only be theory.
@@ -295,7 +295,7 @@ Proper storage can extend vegetable shelf life up to 2x longer. With proper temp
       { label: 'Protein', value: '3.3 g/100g' },
       { label: 'Calories', value: '33 kcal/100g' },
       { label: 'Fiber', value: '2.3 g/100g' },
-      { label: 'Cost/portion', value: '±40% of meat' },
+      { label: 'Cost/portion', value: 'Â±40% of meat' },
     ],
     diagram: {
       title: 'Turning Oyster Mushrooms into "Mock Meat"',
@@ -311,7 +311,7 @@ Proper storage can extend vegetable shelf life up to 2x longer. With proper temp
 Demand for vegetarian menus in hotels and restaurants continues to rise. Oyster mushrooms are the answer for chefs who want plant-based menus with texture, without expensive ingredient costs. This article discusses why oyster mushrooms are suitable for vegetarian menus, their nutritional content, techniques to process them to resemble meat, and proper storage tips.
 
 ## Meat-Like Texture
-Oyster mushrooms can be shredded and sautéed to resemble chicken texture. Many restaurants use them for "mock meat" menus. With the right seasoning, guests often don't realize the dish is completely plant-based. The main key is squeezing out water before marinating, then roasting or sautéing over high heat so the texture is chewy, not mushy.
+Oyster mushrooms can be shredded and sautÃ©ed to resemble chicken texture. Many restaurants use them for "mock meat" menus. With the right seasoning, guests often don't realize the dish is completely plant-based. The main key is squeezing out water before marinating, then roasting or sautÃ©ing over high heat so the texture is chewy, not mushy.
 
 ## Affordable Price
 Compared to meat, oyster mushrooms are much cheaper per portion, making menu margins healthier. This is important because vegetarian menus are often considered expensive by guests. With low ingredient costs but still premium plating, restaurants can offer vegetarian menus at competitive prices without sacrificing margins.
@@ -326,7 +326,7 @@ Crispy oyster mushrooms, oyster mushroom stir-fry with oyster sauce, stuffed mus
 Store in paper bags in the chiller, use within 3 days. Do not wash before cooking because mushrooms absorb water and their texture changes. For longer storage, mushrooms can be briefly blanched and then frozen, although the texture will be slightly different after thawing.
 
 ## Cooking Tips
-Cook over high heat and not too long so the mushrooms don't become watery. Add a little salt at the end so the texture stays chewy. To get a more "meaty" texture, mushrooms can be marinated with soy sauce and spices for 15–30 minutes before cooking.
+Cook over high heat and not too long so the mushrooms don't become watery. Add a little salt at the end so the texture stays chewy. To get a more "meaty" texture, mushrooms can be marinated with soy sauce and spices for 15â€“30 minutes before cooking.
 
 ## Conclusion
 Oyster mushrooms are a big opportunity for restaurants wanting to develop classy vegetarian menus with low ingredient costs. With proper processing techniques, oyster mushrooms can become a signature menu that is profitable for business. Green Fresh Cipanas supplies fresh oyster mushrooms daily from partner farmers.
@@ -343,8 +343,8 @@ Oyster mushrooms are a big opportunity for restaurants wanting to develop classy
     image: Paprika_6,
     stats: [
       { label: 'Defect tolerance', value: '<2%' },
-      { label: 'Receiving temp', value: '<8°C' },
-      { label: 'Size uniformity', value: '±10%' },
+      { label: 'Receiving temp', value: '<8Â°C' },
+      { label: 'Size uniformity', value: 'Â±10%' },
       { label: 'Return guarantee', value: 'Yes' },
     ],
     diagram: {
@@ -354,7 +354,7 @@ Oyster mushrooms are a big opportunity for restaurants wanting to develop classy
         { title: '2. Defect-free', desc: 'No wounds, scratches, or pest marks.' },
         { title: '3. Standard color', desc: 'According to commodity specifications.' },
         { title: '4. Freshness', desc: 'Leaves upright, stems not wilted.' },
-        { title: '5. Chilled temperature', desc: 'Arrives in condition <8°C.' },
+        { title: '5. Chilled temperature', desc: 'Arrives in condition <8Â°C.' },
         { title: '6. QC documentation', desc: 'Batch, harvest date, QC team.' },
         { title: '7. Return guarantee', desc: 'Free returns for non-conforming goods.' },
       ],
@@ -375,7 +375,7 @@ Red paprika must be evenly red, not blotchy. Lettuce must be bright green. Incon
 Leaves upright, stems not wilted, and no signs of yellowing. For leafy vegetables, visual freshness is the first thing assessed. Leafy vegetables that are wilted even slightly will immediately be visible on the plate and reduce guests' perception of quality.
 
 ## Temperature on Receiving
-Vegetables must arrive in chilled condition, not room temperature. Delivery must use refrigerated vehicles or ice. Ideal temperature on receipt is below 8°C for leafy vegetables, and below 10°C for root vegetables.
+Vegetables must arrive in chilled condition, not room temperature. Delivery must use refrigerated vehicles or ice. Ideal temperature on receipt is below 8Â°C for leafy vegetables, and below 10Â°C for root vegetables.
 
 ## QC Documentation
 Professional suppliers include QC records and harvest dates. This documentation is important for hotel internal audits and traceability. If a problem occurs with a guest, the hotel can quickly trace the origin of the vegetable and the delivery batch.
@@ -397,7 +397,7 @@ Meeting hotel standards is not about one criterion, but a combination of the sev
     readTime: 7,
     image: Kangkung_2,
     stats: [
-      { label: 'Average waste', value: '15–25%' },
+      { label: 'Average waste', value: '15â€“25%' },
       { label: 'Realistic target', value: '<10%' },
       { label: 'Savings', value: 'Up to 40%' },
       { label: 'Evaluation time', value: 'Weekly' },
@@ -414,7 +414,7 @@ Meeting hotel standards is not about one criterion, but a combination of the sev
       ],
     },
     content: `
-Vegetable waste in restaurants can reach 30–40% if not managed. This figure is very large and directly erodes margins. Here is how to reduce it systematically, from receiving point to plating, based on our experience assisting restaurants and caterers who successfully cut waste by 40% in 3 months.
+Vegetable waste in restaurants can reach 30â€“40% if not managed. This figure is very large and directly erodes margins. Here is how to reduce it systematically, from receiving point to plating, based on our experience assisting restaurants and caterers who successfully cut waste by 40% in 3 months.
 
 ## Receive with Strict Inspection
 Reject or record vegetables that don't meet standards upon receiving. Don't let them enter stock. Once bad vegetables enter the warehouse, waste is almost certain. Create a simple checklist: temperature, color, texture, size, and smell. Receiving staff must have the authority to reject unsuitable goods without waiting for manager approval.
@@ -448,10 +448,10 @@ Reducing waste is not about reducing portions, but about operational discipline.
     readTime: 6,
     image: Tomat_10,
     stats: [
-      { label: 'Storage temp', value: '10–12°C' },
+      { label: 'Storage temp', value: '10â€“12Â°C' },
       { label: 'Water content (sauce)', value: 'Low' },
-      { label: 'Ideal Brix', value: '5–7°Bx' },
-      { label: 'Shelf life', value: '5–7 days' },
+      { label: 'Ideal Brix', value: '5â€“7Â°Bx' },
+      { label: 'Shelf life', value: '5â€“7 days' },
     ],
     diagram: {
       title: 'Tomato Ripeness Map',
@@ -476,7 +476,7 @@ Choose tomatoes that are still slightly firm, bright in color, and not too water
 Green tomatoes are suitable for pickling or stir-frying. Half ripe is ideal for salad. Fully ripe for sauces and soups. Recognizing ripeness levels helps the kitchen order according to need. For restaurant needs, it's better to order half-ripe tomatoes and then "ripen" them in the kitchen according to daily needs.
 
 ## Storage
-Do not store tomatoes in the chiller below 10°C because it damages texture. Store at room temperature until ripe, then use. Tomatoes stored too cold become mealy and lose flavor. To slow ripening, store in a cool place (15–18°C) with good air circulation.
+Do not store tomatoes in the chiller below 10Â°C because it damages texture. Store at room temperature until ripe, then use. Tomatoes stored too cold become mealy and lose flavor. To slow ripening, store in a cool place (15â€“18Â°C) with good air circulation.
 
 ## Characteristics of Fresh Tomatoes
 Shiny skin, not wrinkled, and weight feels solid when held. The distinctive aroma of the tomato stem also indicates fresh tomatoes. Avoid tomatoes with brown spots, cracks, or soft parts, because they are usually already starting to rot from the inside.
@@ -495,7 +495,7 @@ Choosing the right tomatoes for sauce and salad is not about preference, but abo
     readTime: 6,
     image: Kale_1,
     stats: [
-      { label: 'Vitamin K', value: '±700 µg/100g' },
+      { label: 'Vitamin K', value: 'Â±700 Âµg/100g' },
       { label: 'Vitamin C', value: '120 mg/100g' },
       { label: 'Fiber', value: '4.1 g/100g' },
       { label: 'Calories', value: '49 kcal/100g' },
@@ -505,9 +505,9 @@ Choosing the right tomatoes for sauce and salad is not about preference, but abo
       steps: [
         { title: 'Wash & dry', desc: 'Use a salad spinner, don\'t leave wet.' },
         { title: 'Remove stems', desc: 'Thick stems are bitter, remove or use for soup.' },
-        { title: 'Massage', desc: 'Olive oil + salt, rub for 1–2 minutes.' },
+        { title: 'Massage', desc: 'Olive oil + salt, rub for 1â€“2 minutes.' },
         { title: 'Rest 5 minutes', desc: 'Fibers soften, bitterness reduces.' },
-        { title: 'Dressing', desc: 'Lemon, honey, mustard — ready to serve.' },
+        { title: 'Dressing', desc: 'Lemon, honey, mustard â€” ready to serve.' },
       ],
     },
     content: `
@@ -523,7 +523,7 @@ Choose dark green leaves, tightly curled, and stems not too thick. Avoid yellowi
 Kale chips (baked), kale salad with lemon dressing, green smoothies, and kale stir-fry with garlic. For premium menus, kale is often paired with quinoa or salmon. Kale chips can also be a healthy snack alternative sold at retail or served as an amuse-bouche in fine dining restaurants.
 
 ## Technique to Reduce Bitterness
-Massage kale leaves with olive oil and salt for 1–2 minutes before processing. Bitterness reduces, texture becomes softer. This technique is often used by chefs for raw kale salads. Massage helps break down coarse fibers and releases some bitter compounds, making kale more comfortable to consume raw.
+Massage kale leaves with olive oil and salt for 1â€“2 minutes before processing. Bitterness reduces, texture becomes softer. This technique is often used by chefs for raw kale salads. Massage helps break down coarse fibers and releases some bitter compounds, making kale more comfortable to consume raw.
 
 ## Storage
 Wrap in perforated plastic in the chiller, use within 4 days. Do not wash before storing to avoid moisture. Kale that has been separated from its stems usually wilts faster, so stems should be removed when about to be processed.
@@ -542,18 +542,18 @@ Kale is a premium vegetable that offers high nutritional value and preparation f
     readTime: 7,
     image: Cabai_Merah_4,
     stats: [
-      { label: 'Price fluctuation', value: '±200%' },
-      { label: 'Peak price', value: 'Dec–Feb' },
+      { label: 'Price fluctuation', value: 'Â±200%' },
+      { label: 'Peak price', value: 'Decâ€“Feb' },
       { label: 'Frozen shelf life', value: '6 months' },
       { label: 'Dried moisture', value: '<12%' },
     ],
     diagram: {
       title: 'Red Chili Price Cycle',
       steps: [
-        { title: 'Jan–Feb', desc: 'Rainy season, harvest drops, prices rise.' },
-        { title: 'Mar–May', desc: 'Main harvest, prices drop — time to stock.' },
-        { title: 'Jun–Aug', desc: 'Stable prices, normal supply.' },
-        { title: 'Sep–Nov', desc: 'Approaching year-end, prices start rising.' },
+        { title: 'Janâ€“Feb', desc: 'Rainy season, harvest drops, prices rise.' },
+        { title: 'Marâ€“May', desc: 'Main harvest, prices drop â€” time to stock.' },
+        { title: 'Junâ€“Aug', desc: 'Stable prices, normal supply.' },
+        { title: 'Sepâ€“Nov', desc: 'Approaching year-end, prices start rising.' },
         { title: 'Dec', desc: 'Peak holiday demand, high prices.' },
       ],
     },
@@ -570,10 +570,10 @@ When prices are low, buy more and dry or freeze for reserve. Frozen chili can st
 Menus that don't highlight fresh chili can use quality chili powder. This helps reduce dependence on fresh chili when prices soar. Chili powder with moisture content below 12% can be stored for up to 1 year in airtight containers, and the taste remains consistent.
 
 ## Monitor Seasonal Patterns
-Red chili prices usually rise during the rainy season (December–February) and religious holidays. Purchasing plans can be adjusted according to this pattern. By understanding seasonal cycles, kitchens can "stock up" when prices are cheap and reduce purchases when prices peak.
+Red chili prices usually rise during the rainy season (Decemberâ€“February) and religious holidays. Purchasing plans can be adjusted according to this pattern. By understanding seasonal cycles, kitchens can "stock up" when prices are cheap and reduce purchases when prices peak.
 
 ## Supply Contracts
-For large needs, short-term supply contracts with fixed prices can help. Contracts provide volume and price certainty for a certain period. Contracts usually last 1–3 months and are suitable for catering or restaurants with large volumes that need ingredient cost certainty.
+For large needs, short-term supply contracts with fixed prices can help. Contracts provide volume and price certainty for a certain period. Contracts usually last 1â€“3 months and are suitable for catering or restaurants with large volumes that need ingredient cost certainty.
 
 ## Conclusion
 Red chili supply stability is not about guessing prices, but about building systems. With the strategies above, professional kitchens can stay calm when the market fluctuates. Green Fresh Cipanas helps B2B partners keep red chili supply stable with a network of partner farmers.
@@ -599,7 +599,7 @@ Red chili supply stability is not about guessing prices, but about building syst
       steps: [
         { title: 'Prep', desc: 'Wash, cut, mince garlic.' },
         { title: 'Heat wok', desc: 'High heat, oil until lightly smoking.' },
-        { title: 'Sauté garlic', desc: '30 seconds, don\'t let it burn.' },
+        { title: 'SautÃ© garlic', desc: '30 seconds, don\'t let it burn.' },
         { title: 'Add pakcoy', desc: 'Stir quickly, only 2 minutes.' },
         { title: 'Seasoning & plating', desc: 'Oyster sauce, sesame oil, serve.' },
       ],
@@ -608,10 +608,10 @@ Red chili supply stability is not about guessing prices, but about building syst
 Pakcoy is a versatile vegetable that cooks quickly. Here is a restaurant-style garlic stir-fried pakcoy recipe that can be directly applied in professional kitchens. This article discusses ingredients, how to make, chef tips, menu variations, and plating techniques for consistent and appetizing results.
 
 ## Ingredients (2 portions)
-300 grams fresh pakcoy, 4 cloves minced garlic, 1 tbsp oyster sauce, ½ tsp salt, ½ tsp sugar, 1 tbsp sesame oil, and 100 ml water. These ingredients are simple and easy to find. For best results, choose pakcoy with thick stems and bright green leaves, because the texture is crispier after stir-frying.
+300 grams fresh pakcoy, 4 cloves minced garlic, 1 tbsp oyster sauce, Â½ tsp salt, Â½ tsp sugar, 1 tbsp sesame oil, and 100 ml water. These ingredients are simple and easy to find. For best results, choose pakcoy with thick stems and bright green leaves, because the texture is crispier after stir-frying.
 
 ## How to Make
-Wash pakcoy and cut as desired. Heat oil, sauté garlic until fragrant. Add pakcoy and stir quickly. Add oyster sauce, salt, sugar, and water. Cook for 2 minutes, not too long to keep it crispy. Remove and serve with sesame oil. For large portions, cook in small batches so the wok temperature stays high and pakcoy doesn't become watery.
+Wash pakcoy and cut as desired. Heat oil, sautÃ© garlic until fragrant. Add pakcoy and stir quickly. Add oyster sauce, salt, sugar, and water. Cook for 2 minutes, not too long to keep it crispy. Remove and serve with sesame oil. For large portions, cook in small batches so the wok temperature stays high and pakcoy doesn't become watery.
 
 ## Chef Tips
 Use high heat and short cooking time to maintain bright green color and crispy texture. Do not cover the wok while cooking because steam makes pakcoy mushy. If you want to add protein, add chicken or shrimp that has been marinated first, then add pakcoy at the end.
@@ -637,7 +637,7 @@ Garlic stir-fried pakcoy is a simple menu that can look premium with the right t
     image: Jahe_1,
     stats: [
       { label: 'Gingerol', value: 'High' },
-      { label: 'Shelf life', value: '3–4 weeks' },
+      { label: 'Shelf life', value: '3â€“4 weeks' },
       { label: 'Storage temp', value: 'Dry room temp' },
       { label: 'Aroma', value: 'Sharp' },
     ],
@@ -683,8 +683,8 @@ Ginger is a versatile ingredient with high value in professional kitchens, from 
     readTime: 6,
     image: Selada_3,
     stats: [
-      { label: 'Storage temp', value: '0–2°C' },
-      { label: 'Shelf life', value: '3–4 days' },
+      { label: 'Storage temp', value: '0â€“2Â°C' },
+      { label: 'Shelf life', value: '3â€“4 days' },
       { label: 'Calories', value: '15 kcal/100g' },
       { label: 'Water content', value: '95%' },
     ],
@@ -695,7 +695,7 @@ Ginger is a versatile ingredient with high value in professional kitchens, from 
         { title: 'Running water wash', desc: 'Cold running water, don\'t soak too long.' },
         { title: 'Ice water soak', desc: '5 minutes to restore crispness.' },
         { title: 'Spinner', desc: 'Dry with a salad spinner.' },
-        { title: 'Store', desc: 'Wrap in paper + perforated plastic, 0–2°C.' },
+        { title: 'Store', desc: 'Wrap in paper + perforated plastic, 0â€“2Â°C.' },
       ],
     },
     content: `
@@ -705,7 +705,7 @@ Curly lettuce often determines the quality of burgers and salads. Soft leaves ca
 Choose lettuce with bright green leaves and tightly curled. Stems should not be slimy, and there should be no brown spots on leaf edges. The weight should feel solid when held. Lettuce that is too light has usually lost moisture and will wilt quickly after use.
 
 ## Storage
-Wrap with kitchen paper and perforated plastic, store in the chiller at 0–2°C. Paper helps absorb excess moisture that triggers spoilage. For professional kitchens, lettuce should be stored in ventilated containers with a paper base that is changed daily.
+Wrap with kitchen paper and perforated plastic, store in the chiller at 0â€“2Â°C. Paper helps absorb excess moisture that triggers spoilage. For professional kitchens, lettuce should be stored in ventilated containers with a paper base that is changed daily.
 
 ## Washing Technique
 Wash with cold running water, then soak in ice water for 5 minutes to make leaves crispy. Dry with a salad spinner. Lettuce that is still wet will wilt quickly when stored. For best results, wash lettuce in small batches so the water stays cold and the washing process doesn't damage the leaves.
@@ -732,18 +732,18 @@ Curly lettuce is a small component with a big impact on the dining experience. W
     stats: [
       { label: 'Water content', value: 'Low' },
       { label: 'Starch content', value: 'High' },
-      { label: 'Fry temp 1', value: '160°C' },
-      { label: 'Fry temp 2', value: '190°C' },
+      { label: 'Fry temp 1', value: '160Â°C' },
+      { label: 'Fry temp 2', value: '190Â°C' },
     ],
     diagram: {
       title: 'Double Frying Dieng Potatoes',
       steps: [
-        { title: 'Cut', desc: '8–10 mm thickness, uniform.' },
+        { title: 'Cut', desc: '8â€“10 mm thickness, uniform.' },
         { title: 'Soak', desc: 'Cold water 30 minutes to remove surface starch.' },
-        { title: 'Blanch', desc: '80°C water for 3 minutes, then dry.' },
+        { title: 'Blanch', desc: '80Â°C water for 3 minutes, then dry.' },
         { title: 'Freeze', desc: 'Freeze 2 hours for optimal texture.' },
-        { title: 'Fry 1', desc: '160°C for 3 minutes (cook inside).' },
-        { title: 'Fry 2', desc: '190°C for 2 minutes (brown outside).' },
+        { title: 'Fry 1', desc: '160Â°C for 3 minutes (cook inside).' },
+        { title: 'Fry 2', desc: '190Â°C for 2 minutes (brown outside).' },
       ],
     },
     content: `
@@ -759,7 +759,7 @@ High starch content gives a floury texture inside and crispy outside. This textu
 No coloring needed, fries from Dieng potatoes are already naturally golden yellow. This color makes plating look more premium. Natural yellow color also indicates sufficient beta-carotene content, which is good for eye and skin health.
 
 ## How to Cook Perfect Fries
-Cut lengthwise and soak in cold water for 30 minutes. Blanch for 3 minutes in 80°C water. Dry and freeze for 2 hours. Fry twice: 160°C then 190°C. The double frying technique is the key to crispness. Make sure the oil is always clean and the temperature is stable, because temperature fluctuations can make fries greasy.
+Cut lengthwise and soak in cold water for 30 minutes. Blanch for 3 minutes in 80Â°C water. Dry and freeze for 2 hours. Fry twice: 160Â°C then 190Â°C. The double frying technique is the key to crispness. Make sure the oil is always clean and the temperature is stable, because temperature fluctuations can make fries greasy.
 
 ## Storage
 Store in a dark, cool, and ventilated place. Do not refrigerate because starch turns into sugar and fries will burn quickly. Potatoes exposed to light can also turn green and produce solanine, which is harmful to consume.
@@ -786,7 +786,7 @@ Dieng potatoes are the best choice for premium fries with crispy texture and nat
     diagram: {
       title: '4 Ways to Reduce Okra Sliminess',
       steps: [
-        { title: 'Roast', desc: 'Cut lengthwise, roast at 200°C for 15 minutes.' },
+        { title: 'Roast', desc: 'Cut lengthwise, roast at 200Â°C for 15 minutes.' },
         { title: 'High-heat stir-fry', desc: 'Don\'t stir too often, let it caramelize.' },
         { title: 'Add acid', desc: 'Vinegar or lemon suppresses sliminess.' },
         { title: 'Blanch whole', desc: 'Boil whole, cut after half-cooked.' },
@@ -824,9 +824,9 @@ Green okra is a premium vegetable that offers nutritional value and preparation 
     readTime: 6,
     image: Daun_Kelor_10,
     stats: [
-      { label: 'Vitamin A', value: '±4x carrots' },
-      { label: 'Calcium', value: '±4x milk' },
-      { label: 'Protein', value: '±9x yogurt' },
+      { label: 'Vitamin A', value: 'Â±4x carrots' },
+      { label: 'Calcium', value: 'Â±4x milk' },
+      { label: 'Protein', value: 'Â±9x yogurt' },
       { label: 'Iron', value: 'High' },
     ],
     diagram: {
@@ -834,9 +834,9 @@ Green okra is a premium vegetable that offers nutritional value and preparation 
       steps: [
         { title: 'Morning harvest', desc: 'Young leaves picked before the sun gets harsh.' },
         { title: 'Separate leaves', desc: 'From stems, wash under running water.' },
-        { title: 'Quick cook', desc: '2–3 minutes, don\'t overcook.' },
-        { title: 'Drying alternative', desc: 'Dry at <50°C, make into powder.' },
-        { title: 'Store', desc: 'Perforated plastic, 2–3 days in chiller.' },
+        { title: 'Quick cook', desc: '2â€“3 minutes, don\'t overcook.' },
+        { title: 'Drying alternative', desc: 'Dry at <50Â°C, make into powder.' },
+        { title: 'Store', desc: 'Perforated plastic, 2â€“3 days in chiller.' },
       ],
     },
     content: `
@@ -852,10 +852,10 @@ Small bright green leaves, stems easily broken, and no yellowing leaves. The dis
 Moringa clear soup, moringa stir-fry, crispy moringa, and green smoothies. Moringa leaves can also be dried and made into powder for food mixes. In healthy cafes, moringa is often used as the main ingredient for smoothie bowls or energy bars.
 
 ## Processing Tips
-Cook moringa briefly (2–3 minutes) to preserve nutrition and color. Young leaves are softer and less bitter. Avoid cooking too long because the leaves will break down. For soup, add moringa at the end of the cooking process so the texture stays soft and the color stays bright green.
+Cook moringa briefly (2â€“3 minutes) to preserve nutrition and color. Young leaves are softer and less bitter. Avoid cooking too long because the leaves will break down. For soup, add moringa at the end of the cooking process so the texture stays soft and the color stays bright green.
 
 ## Storage
-Store in perforated plastic in the chiller, use within 2–3 days. Can also be dried for reserve. Drying should be done at temperatures below 50°C to preserve vitamin content, then stored in an airtight container.
+Store in perforated plastic in the chiller, use within 2â€“3 days. Can also be dried for reserve. Drying should be done at temperatures below 50Â°C to preserve vitamin content, then stored in an airtight container.
 
 ## Conclusion
 Moringa leaves are a local superfood with high value and easy to process. With proper processing, moringa can become a healthy menu that is delicious and nutritious for all groups. Green Fresh Cipanas supplies fresh moringa leaves from partner gardens in the highlands.
@@ -873,7 +873,7 @@ Moringa leaves are a local superfood with high value and easy to process. With p
     stats: [
       { label: 'Calories', value: '47 kcal/100g' },
       { label: 'Fiber', value: '2.7 g/100g' },
-      { label: 'Cooking time', value: '3–5 minutes' },
+      { label: 'Cooking time', value: '3â€“5 minutes' },
       { label: 'Yield', value: '90%' },
     ],
     diagram: {
@@ -881,8 +881,8 @@ Moringa leaves are a local superfood with high value and easy to process. With p
       steps: [
         { title: 'Receive', desc: 'Check bright green color & crispy texture.' },
         { title: 'Wash', desc: 'Running water, cut ends.' },
-        { title: 'Cut', desc: '4–5 cm length, uniform for plating.' },
-        { title: 'Cook', desc: 'High heat, 3–5 minutes, don\'t overcook.' },
+        { title: 'Cut', desc: '4â€“5 cm length, uniform for plating.' },
+        { title: 'Cook', desc: 'High heat, 3â€“5 minutes, don\'t overcook.' },
         { title: 'Serve', desc: 'Immediately, don\'t leave long in bain-marie.' },
       ],
     },
@@ -902,7 +902,7 @@ Stir-fried long beans with tempeh, long bean lodeh, pecel, and crispy long beans
 Cut short and cook quickly over high heat to keep them crispy. Don't overcook so the color stays green. Adding a little baking soda when boiling can help maintain color. For mass catering, cook in small batches so the wok temperature stays high and results are consistent.
 
 ## Storage
-Store in perforated plastic bags in the chiller, use within 3–4 days. Long beans that have been cut should be cooked immediately, because the cut surface quickly loses moisture and becomes soft.
+Store in perforated plastic bags in the chiller, use within 3â€“4 days. Long beans that have been cut should be cooked immediately, because the cut surface quickly loses moisture and becomes soft.
 
 ## Conclusion
 Long beans are an economical vegetable with high nutrition suitable for daily catering and restaurant menus. With proper cooking techniques, long beans can look attractive and stay crispy on the plate. Grade A long beans from Cipanas are harvested young for optimal crispy texture.
@@ -919,40 +919,40 @@ Long beans are an economical vegetable with high nutrition suitable for daily ca
     image: Jagung_1,
     stats: [
       { label: 'Natural sugar', value: '6 g/100g' },
-      { label: 'Boiling time', value: '5–7 minutes' },
+      { label: 'Boiling time', value: '5â€“7 minutes' },
       { label: 'Calories', value: '86 kcal/100g' },
-      { label: 'Shelf life', value: '2–3 days' },
+      { label: 'Shelf life', value: '2â€“3 days' },
     ],
     diagram: {
       title: 'From Husk to Buffet Plate',
       steps: [
         { title: 'Select', desc: 'Green husk, moist silk, plump kernels.' },
         { title: 'Peel', desc: 'Leave some husk for boiling.' },
-        { title: 'Boil', desc: 'Water + sugar + salt, 5–7 minutes.' },
-        { title: 'Cut', desc: 'Cut 3–4 cm for buffet.' },
+        { title: 'Boil', desc: 'Water + sugar + salt, 5â€“7 minutes.' },
+        { title: 'Cut', desc: 'Cut 3â€“4 cm for buffet.' },
         { title: 'Serve', desc: 'With butter, herbs, or cheese sauce.' },
       ],
     },
     content: `
-Sweet corn is a versatile commodity for hotel breakfast menus, from buffet to à la carte. Its naturally sweet taste is loved by almost all guests. This article discusses fresh sweet corn characteristics, popular breakfast preparations, cooking tips, storage, and added value for hotels.
+Sweet corn is a versatile commodity for hotel breakfast menus, from buffet to Ã  la carte. Its naturally sweet taste is loved by almost all guests. This article discusses fresh sweet corn characteristics, popular breakfast preparations, cooking tips, storage, and added value for hotels.
 
 ## Fresh Sweet Corn Characteristics
 Fresh green husk, corn silk still moist, bright yellow and plump kernels, and no wrinkled kernels. Corn stored too long will lose its sweet taste. For hotels, corn should be selected with uniform cobs so plating looks neat.
 
 ## Popular Breakfast Preparations
-Boiled corn, grilled corn, corn with milk and cheese, creamy corn soup, and corn pancakes. For buffets, boiled corn cut into small pieces is easy to serve and loved by children. For à la carte, sweet corn can be used as a topping for omelets, salads, or premium chicken porridge.
+Boiled corn, grilled corn, corn with milk and cheese, creamy corn soup, and corn pancakes. For buffets, boiled corn cut into small pieces is easy to serve and loved by children. For Ã  la carte, sweet corn can be used as a topping for omelets, salads, or premium chicken porridge.
 
 ## Cooking Tips
-Boil corn with a little sugar and salt for 5–7 minutes for maximum sweetness. Don't overcook so the kernels don't become hard. After cooking, immediately remove and drain. For grilled corn, brush with butter and grill briefly so the smoky aroma comes out.
+Boil corn with a little sugar and salt for 5â€“7 minutes for maximum sweetness. Don't overcook so the kernels don't become hard. After cooking, immediately remove and drain. For grilled corn, brush with butter and grill briefly so the smoky aroma comes out.
 
 ## Storage
-Store with husk in the chiller, use within 2–3 days. Corn quickly loses its sweet taste after harvest because sugar turns into starch. For longer storage, corn can be blanched and then frozen, although the texture will change slightly.
+Store with husk in the chiller, use within 2â€“3 days. Corn quickly loses its sweet taste after harvest because sugar turns into starch. For longer storage, corn can be blanched and then frozen, although the texture will change slightly.
 
 ## Added Value for Hotels
 Sweet corn can be a signature breakfast menu that differentiates the hotel from competitors. Serving with butter and herbs gives a premium impression. For buffets, sweet corn can also be served as part of a live cooking station, where guests can choose their own toppings.
 
 ## Conclusion
-Sweet corn is a versatile commodity suitable for hotel breakfast menus, from buffet to à la carte. With proper selection and processing, sweet corn can become a menu loved by all groups. Green Fresh Cipanas supplies fresh sweet corn daily from highland gardens.
+Sweet corn is a versatile commodity suitable for hotel breakfast menus, from buffet to Ã  la carte. With proper selection and processing, sweet corn can become a menu loved by all groups. Green Fresh Cipanas supplies fresh sweet corn daily from highland gardens.
     `,
   },
   {
@@ -966,8 +966,8 @@ Sweet corn is a versatile commodity suitable for hotel breakfast menus, from buf
     image: Bayam_Hijau_6,
     stats: [
       { label: 'Cleaned yield', value: '70%' },
-      { label: 'Shelf life', value: '1–2 days' },
-      { label: 'Storage temp', value: '0–2°C' },
+      { label: 'Shelf life', value: '1â€“2 days' },
+      { label: 'Storage temp', value: '0â€“2Â°C' },
       { label: 'Ideal buffer', value: '10%' },
     ],
     diagram: {
@@ -975,8 +975,8 @@ Sweet corn is a versatile commodity suitable for hotel breakfast menus, from buf
       steps: [
         { title: 'Morning order', desc: 'Small quantity, same-day delivery.' },
         { title: 'Receive', desc: 'Check temperature & leaf condition on arrival.' },
-        { title: 'Store', desc: 'Chiller 0–2°C, perforated plastic.' },
-        { title: 'Use', desc: 'Within 24–48 hours, FIFO mandatory.' },
+        { title: 'Store', desc: 'Chiller 0â€“2Â°C, perforated plastic.' },
+        { title: 'Use', desc: 'Within 24â€“48 hours, FIFO mandatory.' },
         { title: 'Buffer', desc: 'Prepare 10% for order spikes.' },
       ],
     },
@@ -990,13 +990,13 @@ Bright green and upright leaves, stems not soft, no yellowing leaves, and roots 
 Spinach shrinks up to 30% after cleaning and wilts quickly at room temperature. This makes stock planning critical. A small mistake in storage can result in waste. For large catering, a 1 kg mistake can mean 10 portions of menu cannot be served.
 
 ## Supply Strategy
-Order daily in small quantities. Receive in chilled condition. Store in the chiller at 0–2°C with perforated plastic. Use within 24–48 hours. Prepare a 10% buffer for order spikes. For large kitchens, create a spinach receiving schedule in the morning so it can be directly used for the lunch menu.
+Order daily in small quantities. Receive in chilled condition. Store in the chiller at 0â€“2Â°C with perforated plastic. Use within 24â€“48 hours. Prepare a 10% buffer for order spikes. For large kitchens, create a spinach receiving schedule in the morning so it can be directly used for the lunch menu.
 
 ## Popular Preparations
 Spinach clear soup, garlic stir-fried spinach, creamy spinach, and spinach soup. Spinach can also be made into green smoothies for healthy menus. In modern cafes, spinach is often used as the main ingredient for green juice or smoothie bowls rich in nutrients.
 
 ## Cooking Tips
-Cook spinach briefly (2–3 minutes) to preserve color and nutrition. Don't cover the pot when cooking so the color stays green. For soup, add spinach at the end of the cooking process so the texture stays tender and doesn't break down.
+Cook spinach briefly (2â€“3 minutes) to preserve color and nutrition. Don't cover the pot when cooking so the color stays green. For soup, add spinach at the end of the cooking process so the texture stays tender and doesn't break down.
 
 ## Conclusion
 Green spinach is an important commodity with unique supply challenges. With the right supply strategy, professional kitchens can maintain spinach quality all the way to the guest's plate. Green Fresh Cipanas delivers green spinach daily from partner gardens, ensuring maximum freshness.
