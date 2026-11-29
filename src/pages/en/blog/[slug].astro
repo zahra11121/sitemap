@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import { articles, type Article } from '../../../data/articles';
+import { articles as articlesEn, type Article } from '../../../data/articles-en';
+import { articles as articlesId } from '../../../data/articles';
+import { articles as articlesJa } from '../../../data/articles-ja';
 
 // ====================== GET STATIC PATHS ======================
 export function getStaticPaths() {
-  return articles.map((article) => ({
+  return articlesEn.map((article) => ({
     params: { slug: article.slug },
     props: { article },
   }));
@@ -15,16 +17,20 @@ const { article } = Astro.props as { article: Article };
 const { slug, title, excerpt, category, author, date, readTime, image, content, stats, diagram } = article;
 
 const siteUrl = 'https://greenfresh.co.id';
-const idUrl = `${siteUrl}/blog/${slug}/`;
-const jaUrl = `${siteUrl}/ja/blog/${slug}/`;
-const pageUrl = `${siteUrl}/en/blog/${slug}/`;
 const formattedPhone = '+6287780937884';
 
-// prev / next / related
-const currentIndex = articles.findIndex((a) => a.slug === slug);
-const prevArticle = currentIndex > 0 ? articles[currentIndex - 1] : articles[articles.length - 1];
-const nextArticle = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : articles[0];
-const relatedArticles = articles
+// prev / next / related + cross-language slug sync
+const currentIndex = articlesEn.findIndex((a) => a.slug === slug);
+const idSlug = (currentIndex >= 0 ? articlesId[currentIndex]?.slug : undefined) ?? slug;
+const jaSlug = (currentIndex >= 0 ? articlesJa[currentIndex]?.slug : undefined) ?? slug;
+
+const pageUrl = `${siteUrl}/en/blog/${slug}/`;
+const idUrl = `${siteUrl}/blog/${idSlug}/`;
+const jaUrl = `${siteUrl}/ja/blog/${jaSlug}/`;
+
+const prevArticle = currentIndex > 0 ? articlesEn[currentIndex - 1] : articlesEn[articlesEn.length - 1];
+const nextArticle = currentIndex < articlesEn.length - 1 ? articlesEn[currentIndex + 1] : articlesEn[0];
+const relatedArticles = articlesEn
   .filter((a) => a.slug !== slug && a.category === category)
   .slice(0, 3);
 
@@ -123,7 +129,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl}>
+<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl} lang="en">
   <Fragment slot="head">
     <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="alternate" hreflang="ja" href={jaUrl} />

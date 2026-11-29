@@ -1,11 +1,13 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import { articles, type Article } from '../../../data/articles';
+import { articles as articlesJa, type Article } from '../../../data/articles-ja';
+import { articles as articlesId } from '../../../data/articles';
+import { articles as articlesEn } from '../../../data/articles-en';
 
 // ====================== GET STATIC PATHS ======================
 export function getStaticPaths() {
-  return articles.map((article) => ({
+  return articlesJa.map((article) => ({
     params: { slug: article.slug },
     props: { article },
   }));
@@ -15,23 +17,27 @@ const { article } = Astro.props as { article: Article };
 const { slug, title, excerpt, category, author, date, readTime, image, content, stats, diagram } = article;
 
 const siteUrl = 'https://greenfresh.co.id';
-const idUrl = `${siteUrl}/blog/${slug}/`;
-const pageUrl = `${siteUrl}/ja/blog/${slug}/`;
-const enUrl = `${siteUrl}/en/blog/${slug}/`;
 const formattedPhone = '+6287780937884';
 
-// prev / next / related
-const currentIndex = articles.findIndex((a) => a.slug === slug);
-const prevArticle = currentIndex > 0 ? articles[currentIndex - 1] : articles[articles.length - 1];
-const nextArticle = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : articles[0];
-const relatedArticles = articles
+// prev / next / related + 言語間スラッグ同期
+const currentIndex = articlesJa.findIndex((a) => a.slug === slug);
+const idSlug = (currentIndex >= 0 ? articlesId[currentIndex]?.slug : undefined) ?? slug;
+const enSlug = (currentIndex >= 0 ? articlesEn[currentIndex]?.slug : undefined) ?? slug;
+
+const pageUrl = `${siteUrl}/ja/blog/${slug}/`;
+const idUrl = `${siteUrl}/blog/${idSlug}/`;
+const enUrl = `${siteUrl}/en/blog/${enSlug}/`;
+
+const prevArticle = currentIndex > 0 ? articlesJa[currentIndex - 1] : articlesJa[articlesJa.length - 1];
+const nextArticle = currentIndex < articlesJa.length - 1 ? articlesJa[currentIndex + 1] : articlesJa[0];
+const relatedArticles = articlesJa
   .filter((a) => a.slug !== slug && a.category === category)
   .slice(0, 3);
 
 const formattedDate = new Date(date).toLocaleDateString('ja-JP', {
-  day: 'numeric',
-  month: 'long',
   year: 'numeric',
+  month: 'long',
+  day: 'numeric',
 });
 
 // ====================== コンテンツパーサー ======================
@@ -41,11 +47,12 @@ type Block =
   | { type: 'ul'; items: string[] };
 
 function slugify(text: string) {
-  return text
+  const base = text
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-');
+  return base || `section-${Math.abs(text.split('').reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7))}`;
 }
 
 const lines = content.trim().split('\n');
@@ -108,7 +115,7 @@ const jsonLd = {
       image: `${siteUrl}/og-image.jpg`,
       articleSection: category,
       inLanguage: 'ja',
-      wordCount: content.split(/\s+/).length,
+      wordCount: content.trim().split(/\s+/).length,
     },
     {
       '@type': 'BreadcrumbList',
@@ -123,7 +130,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl}>
+<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl} lang="ja">
   <Fragment slot="head">
     <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="alternate" hreflang="ja" href={pageUrl} />
@@ -132,7 +139,7 @@ const jsonLd = {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content={author} />
     <meta name="theme-color" content="#064e3b" />
-    <meta name="keywords" content={`${category}, 新鮮野菜, B2B野菜サプライヤー, CV Green Fresh Cipanas, ${title}`} />
+    <meta name="keywords" content={`${category}, 新鮮野菜, 業務野菜卸, CV Green Fresh Cipanas, ${title}`} />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="CV Green Fresh Cipanas" />
@@ -195,12 +202,12 @@ const jsonLd = {
         <span class="opacity-40">•</span>
         <time datetime={date}>{formattedDate}</time>
         <span class="opacity-40">•</span>
-        <span>読了目安 {readTime}分</span>
+        <span>読了目安 {readTime} 分</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ 記事スタッツ ============ -->
+  <!-- ============ 記事統計 ============ -->
   {stats && stats.length > 0 && (
     <section class="relative z-10 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 pb-12 md:pb-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -240,7 +247,7 @@ const jsonLd = {
             <div>
               <div class="text-xs md:text-sm font-extrabold text-slate-900 uppercase tracking-wider">目次</div>
               <div class="text-[10px] md:text-[11px] text-slate-500 font-semibold">
-                全{toc.length}セクション • クリックで移動
+                全 {toc.length} セクション • クリックで移動
               </div>
             </div>
           </div>
@@ -276,7 +283,7 @@ const jsonLd = {
     </div>
   )}
 
-  <!-- 本文 -->
+  <!-- コンテンツ -->
   <section class="relative bg-gradient-to-b from-white via-emerald-50/20 to-slate-50 py-8 md:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -380,30 +387,30 @@ const jsonLd = {
               <div class="mt-10 rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 p-6 md:p-8 text-white relative overflow-hidden">
                 <div class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-2xl"></div>
                 <div class="relative">
-                  <h3 class="text-lg md:text-xl font-extrabold">新鮮野菜の供給をご検討中ですか？</h3>
+                  <h3 class="text-lg md:text-xl font-extrabold">新鮮野菜の調達をご検討中ですか？</h3>
                   <p class="mt-2 text-xs md:text-sm text-emerald-100/80 leading-relaxed">
-                    CV Green Fresh Cipanasは、ホテル、レストラン、ケータリング、スーパーマーケット向けにGrade Aの新鮮野菜を供給しています（最低注文金額 Rp 1,500,000、7日サイト対応）。
+                    CV Green Fresh Cipanas はホテル・レストラン・ケータリング・スーパー向けに Grade A 野菜を供給しています。支払サイト7日、最低注文金額 Rp 1,500,000。
                   </p>
                   <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
                     <a
-                      href={`https://wa.me/6287780937884?text=${encodeURIComponent(`Green Fresh様、記事「${title}」を拝見し、野菜供給について相談したいです。`)}`}
+                      href={`https://wa.me/6287780937884?text=${encodeURIComponent(`こんにちは。Green Fresh の記事「${title}」を読み、野菜供給について相談したいです。`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs md:text-sm text-center hover:bg-emerald-300 active:scale-95 transition-all"
                     >
-                      WhatsAppで相談
+                      WhatsApp で相談
                     </a>
                     <a
                       href="/ja/#order-form"
                       class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-xs md:text-sm text-center backdrop-blur-md hover:bg-white/20 active:scale-95 transition-all"
                     >
-                      注文フォームへ
+                      注文フォーム
                     </a>
                   </div>
                 </div>
               </div>
 
-              <!-- 前後記事ナビ -->
+              <!-- 前後記事ナビゲーション -->
               <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a href={`/ja/blog/${prevArticle.slug}/`} class="group flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all">
                   <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center flex-shrink-0 transition-colors">
@@ -452,8 +459,8 @@ const jsonLd = {
                   <dd class="font-bold text-slate-800 text-right">{formattedDate}</dd>
                 </div>
                 <div class="flex justify-between gap-3">
-                  <dt class="text-slate-500">読了目安</dt>
-                  <dd class="font-bold text-slate-800 text-right">{readTime}分</dd>
+                  <dt class="text-slate-500">読了時間</dt>
+                  <dd class="font-bold text-slate-800 text-right">{readTime} 分</dd>
                 </div>
               </dl>
             </div>
@@ -493,16 +500,16 @@ const jsonLd = {
             <div class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 p-5 text-white relative overflow-hidden">
               <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl"></div>
               <div class="relative">
-                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">仕入れのご相談</div>
-                <h2 class="text-base font-extrabold leading-snug">チパナス直送のGrade A野菜</h2>
-                <p class="mt-1.5 text-[11px] text-emerald-100/70 leading-relaxed">7日サイト対応、最低注文金額 Rp 1,500,000。</p>
+                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">調達のご相談</div>
+                <h2 class="text-base font-extrabold leading-snug">チパナス産 Grade A 野菜を直送</h2>
+                <p class="mt-1.5 text-[11px] text-emerald-100/70 leading-relaxed">支払サイト7日、最低注文金額 Rp 1,500,000。</p>
                 <a
-                  href="https://wa.me/6287780937884?text=Green%20Fresh%E6%A7%98%E3%80%81%E9%87%8E%E8%8F%9C%E4%BE%9B%E7%B5%A6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82"
+                  href="https://wa.me/6287780937884?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%82Green%20Fresh%20%E3%81%AB%E9%87%8E%E8%8F%9C%E4%BE%9B%E7%B5%A6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="mt-3 block w-full px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs text-center hover:bg-emerald-300 active:scale-95 transition-all"
                 >
-                  WhatsAppで相談
+                  WhatsApp で相談
                 </a>
               </div>
             </div>
@@ -516,14 +523,13 @@ const jsonLd = {
     #article-body h2 { scroll-margin-top: 10rem; }
     #article-body p { text-wrap: pretty; }
 
-    /* active TOC highlight */
     .toc-link.is-active {
-      background-color: rgb(236 253 245); /* emerald-50 */
-      color: rgb(4 120 87); /* emerald-700 */
-      border-color: rgb(167 243 208); /* emerald-200 */
+      background-color: rgb(236 253 245);
+      color: rgb(4 120 87);
+      border-color: rgb(167 243 208);
     }
     .toc-link.is-active .toc-num {
-      background-color: rgb(5 150 105); /* emerald-600 */
+      background-color: rgb(5 150 105);
       color: white;
     }
   </style>
@@ -565,7 +571,7 @@ const jsonLd = {
       });
     }
 
-    // ---------- スムーズスクロール＆モバイルでパネル閉じる ----------
+    // ---------- スムーススクロール＆モバイルパネル閉じ ----------
     document.querySelectorAll('.toc-link').forEach((a) => {
       a.addEventListener('click', (e) => {
         const href = a.getAttribute('href');
@@ -586,7 +592,7 @@ const jsonLd = {
       });
     });
 
-    // ---------- スクロールスパイ（現在地ハイライト） ----------
+    // ---------- スクロールスパイ ----------
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
     const headings = tocLinks
       .map((link) => {
