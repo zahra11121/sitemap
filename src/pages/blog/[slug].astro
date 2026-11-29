@@ -92,7 +92,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'BlogPosting',
-      '@id': `${pageUrl}/#article`,
+      '@id': `${pageUrl}#article`,
       headline: title,
       description: excerpt,
       datePublished: date,
@@ -107,15 +107,15 @@ const jsonLd = {
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
       image: `${siteUrl}/og-image.jpg`,
       articleSection: category,
-      inLanguage: 'id-ID',
+      inLanguage: 'id',
       wordCount: content.split(/\s+/).length,
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `${pageUrl}/#breadcrumb`,
+      '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Beranda', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog/` },
         { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
       ],
     },
@@ -125,7 +125,6 @@ const jsonLd = {
 
 <Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl} lang="id">
   <Fragment slot="head">
-    <link rel="canonical" href={pageUrl} />
     <link rel="alternate" hreflang="id" href={pageUrl} />
     <link rel="alternate" hreflang="ja" href={jaUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
@@ -169,7 +168,7 @@ const jsonLd = {
       <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[10px] md:text-xs text-emerald-200/70 font-semibold mb-6 flex-wrap">
         <a href="/" class="hover:text-emerald-300 transition-colors">Beranda</a>
         <span class="opacity-50">/</span>
-        <a href="/blog" class="hover:text-emerald-300 transition-colors">Blog</a>
+        <a href="/blog/" class="hover:text-emerald-300 transition-colors">Blog</a>
         <span class="opacity-50">/</span>
         <span class="text-emerald-300 line-clamp-1">{title}</span>
       </nav>
@@ -408,7 +407,7 @@ const jsonLd = {
 
               <!-- prev/next -->
               <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a href={`/blog/${prevArticle.slug}`} class="group flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all">
+                <a href={`/blog/${prevArticle.slug}/`} class="group flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all">
                   <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center flex-shrink-0 transition-colors">
                     <svg class="w-4 h-4 text-slate-500 group-hover:text-emerald-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -419,7 +418,7 @@ const jsonLd = {
                     <div class="mt-0.5 text-xs md:text-sm font-extrabold text-slate-800 line-clamp-2 group-hover:text-emerald-700 transition-colors">{prevArticle.title}</div>
                   </div>
                 </a>
-                <a href={`/blog/${nextArticle.slug}`} class="group flex items-start justify-end gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all text-right">
+                <a href={`/blog/${nextArticle.slug}/`} class="group flex items-start justify-end gap-3 p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all text-right">
                   <div class="min-w-0">
                     <div class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Berikutnya</div>
                     <div class="mt-0.5 text-xs md:text-sm font-extrabold text-slate-800 line-clamp-2 group-hover:text-emerald-700 transition-colors">{nextArticle.title}</div>
@@ -467,7 +466,7 @@ const jsonLd = {
                 <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">Artikel Terkait</h2>
                 <div class="space-y-3">
                   {relatedArticles.map((rel) => (
-                    <a href={`/blog/${rel.slug}`} class="group flex gap-3 items-start">
+                    <a href={`/blog/${rel.slug}/`} class="group flex gap-3 items-start">
                       <div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0">
                         <Image
                           src={rel.image}
@@ -635,3 +634,5 @@ const jsonLd = {
     }
   </script>
 </Layout>
+```[cite: 6]
+
