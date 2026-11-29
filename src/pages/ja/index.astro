@@ -182,27 +182,27 @@ const faqs = [
 // Data Testimoni Mitra B2B / Horeca
 const testimonials = [
   {
-    name: "Hendra Wijaya 様",
-    role: "プンチャック地区ホテル 購買マネージャー",
-    initial: "HW",
+    name: "プンチャック地区ホテル 購買ご担当者様",
+    role: "ホテル事業・購買部門",
+    initial: "H1",
     text: "CV Green Fresh Cipanas からのGrade A野菜供給はいつも時間通りで安定しています。唐辛子やトマト、葉物野菜の鮮度が高く、毎日のホテル厨房業務に大変役立っています。"
   },
   {
-    name: "Deni Setiawan シェフ",
-    role: "スンダ＆シーフードレストラン 総料理長",
-    initial: "DS",
+    name: "レストラン厨房 総料理長様",
+    role: "レストラン・飲食事業",
+    initial: "R2",
     text: "高品質な生鮮食材の調達がスムーズになりました。価格も適正で朝一番に配送され、チパナスの地元農園から直接届くため安心してお勧めできます。"
   },
   {
-    name: "Siska Melina 様",
-    role: "ケータリング＆ウェディング事業 オーナー",
-    initial: "SM",
+    name: "ケータリング事業 運営ご担当者様",
+    role: "ケータリング・イベント事業",
+    initial: "C3",
     text: "B2B対応が非常にプロフェッショナルです。万が一の際も返品保証があり心強く、TOP 7 Days の支払い条件のおかげでケータリング事業の資金繰りもしやすくなりました。"
   },
   {
-    name: "Ridwan Kamil 様",
-    role: "病院 運営マネージャー",
-    initial: "RK",
+    name: "医療施設 給食管理ご担当者様",
+    role: "病院・栄養給食部門",
+    initial: "M4",
     text: "患者様の栄養管理に必要な野菜の衛生面と鮮度が常にしっかり保たれています。長期的に信頼できる有力なサプライヤーパートナーです。"
   }
 ];
@@ -651,7 +651,7 @@ const jsonLdSchema = {
             <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">企業プロフィール</span>
             <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">CV Green Fresh Cipanas について</h2>
           </div>
-          
+
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
             <strong>CV Green Fresh Cipanas</strong> は、西ジャワ州チアンジュール県パチェット地区を拠点とする農産物、新鮮野菜、きのこ類、根菜類、香辛料の供給・卸売企業です。
           </p>
@@ -733,6 +733,7 @@ const jsonLdSchema = {
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           {categories.map((cat, index) => (
             <button
+              type="button"
               class={`filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
                 index === 0
                   ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 active-category scale-105'
@@ -897,7 +898,7 @@ const jsonLdSchema = {
 
             <div class="flex items-center gap-3.5">
               <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">📞</div>
-              <p><strong>電話 / 公式WA:</strong> <a href={`https://wa.me/${companyData.waNumber}`} class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
+              <p><strong>電話 / 公式WA:</strong> <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">{companyData.phone}</a></p>
             </div>
           </div>
 
@@ -923,13 +924,13 @@ const jsonLdSchema = {
             <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — パチェット・チアンジュール新鮮野菜サプライヤー</p>
           </div>
           <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               title="CV Green Fresh Cipanas の地図 — パチェット・チアンジュール"
             ></iframe>
@@ -954,7 +955,7 @@ const jsonLdSchema = {
               <div>
                 <div class="flex text-amber-400 mb-4 gap-1">
                   {Array.from({ length: 5 }).map(() => (
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
                     </svg>
                   ))}
@@ -978,13 +979,13 @@ const jsonLdSchema = {
         </div>
 
         <div class="flex justify-center gap-3 mt-6">
-          <button id="slider-prev" aria-label="前のレビュー" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <button type="button" id="slider-prev" aria-label="前のレビュー" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
-          <button id="slider-next" aria-label="次のレビュー" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <button type="button" id="slider-next" aria-label="次のレビュー" class="p-2.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition-colors shadow-sm cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
           </button>
@@ -1113,7 +1114,7 @@ const jsonLdSchema = {
       }
 
       const totalMatching = matchingCards.length;
-      
+
       matchingCards.forEach((el, index) => {
         if (index < visibleLimit) {
           el.classList.remove('hidden');
@@ -1197,7 +1198,7 @@ const jsonLdSchema = {
                       `*ご希望品目（最低注文 Rp 150万）:*\n${komoditas}\n\n` +
                       `お見積もりのご案内をお願いいたします。よろしくお願いいたします。`;
 
-      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank');
+      window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
 
     const faqTriggers = document.querySelectorAll('.faq-trigger');
@@ -1280,4 +1281,3 @@ const jsonLdSchema = {
     renderProducts();
   </script>
 </Layout>
-```[cite: 5]
