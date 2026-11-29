@@ -1,7 +1,7 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
+import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import { articles, type Article } from '../../../data/articles-en';
+import { articles, type Article } from '../../data/articles';
 
 // ====================== GET STATIC PATHS ======================
 export function getStaticPaths() {
@@ -123,7 +123,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl} lang="en">
+<Layout title={`${title} — CV Green Fresh Cipanas`} description={excerpt} canonical={pageUrl}>
   <Fragment slot="head">
     <link rel="alternate" hreflang="id" href={idUrl} />
     <link rel="alternate" hreflang="ja" href={jaUrl} />
@@ -246,7 +246,7 @@ const jsonLd = {
           </div>
           <div class="flex items-center gap-2">
             <span class="hidden sm:inline text-[10px] md:text-xs font-bold text-emerald-700">
-              <span id="toc-active-label" class="text-slate-500 font-semibold">Select section</span>
+              <span id="toc-active-label" class="text-slate-500 font-semibold">Select a section</span>
             </span>
             <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
               <svg id="toc-chevron" class="w-4 h-4 text-slate-500 group-hover:text-emerald-700 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -309,7 +309,7 @@ const jsonLd = {
                     </svg>
                   </div>
                   <div>
-                    <div class="text-[10px] md:text-xs font-bold text-emerald-700 uppercase tracking-wider">Workflow Diagram</div>
+                    <div class="text-[10px] md:text-xs font-bold text-emerald-700 uppercase tracking-wider">Process Flow</div>
                     <h2 class="text-base md:text-lg font-extrabold text-slate-900 leading-tight">{diagram.title}</h2>
                   </div>
                 </div>
@@ -380,13 +380,13 @@ const jsonLd = {
               <div class="mt-10 rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 p-6 md:p-8 text-white relative overflow-hidden">
                 <div class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-2xl"></div>
                 <div class="relative">
-                  <h3 class="text-lg md:text-xl font-extrabold">Need Fresh Produce Supply?</h3>
+                  <h3 class="text-lg md:text-xl font-extrabold">Need Fresh Vegetable Supply?</h3>
                   <p class="mt-2 text-xs md:text-sm text-emerald-100/80 leading-relaxed">
-                    CV Green Fresh Cipanas supplies hotels, restaurants, caterers, and supermarkets with Grade A produce, 7-day payment terms, and a minimum order of Rp 1,500,000.
+                    CV Green Fresh Cipanas supplies hotels, restaurants, catering services, and supermarkets with Grade A vegetables, 7-day payment terms, and a minimum order of Rp 1,500,000.
                   </p>
                   <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
                     <a
-                      href={`https://wa.me/6287780937884?text=${encodeURIComponent(`Hello Green Fresh, I read "${title}" and would like to consult about fresh produce supply.`)}`}
+                      href={`https://wa.me/6287780937884?text=${encodeURIComponent(`Hello Green Fresh, I read the article "${title}" and would like to inquire about vegetable supply.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs md:text-sm text-center hover:bg-emerald-300 active:scale-95 transition-all"
@@ -448,7 +448,7 @@ const jsonLd = {
                   <dd class="font-bold text-slate-800 text-right">{author}</dd>
                 </div>
                 <div class="flex justify-between gap-3">
-                  <dt class="text-slate-500">Date</dt>
+                  <dt class="text-slate-500">Published</dt>
                   <dd class="font-bold text-slate-800 text-right">{formattedDate}</dd>
                 </div>
                 <div class="flex justify-between gap-3">
@@ -494,10 +494,10 @@ const jsonLd = {
               <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl"></div>
               <div class="relative">
                 <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">Need supply?</div>
-                <h2 class="text-base font-extrabold leading-snug">Grade A produce straight from Cipanas</h2>
+                <h2 class="text-base font-extrabold leading-snug">Grade A vegetables straight from Cipanas</h2>
                 <p class="mt-1.5 text-[11px] text-emerald-100/70 leading-relaxed">7-day payment terms, minimum order Rp 1,500,000.</p>
                 <a
-                  href="https://wa.me/6287780937884?text=Hello%20Green%20Fresh%2C%20I%20would%20like%20to%20consult%20about%20fresh%20produce%20supply."
+                  href="https://wa.me/6287780937884?text=Hello%20Green%20Fresh%2C%20I%20would%20like%20to%20consult%20about%20vegetable%20supply."
                   target="_blank"
                   rel="noopener noreferrer"
                   class="mt-3 block w-full px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs text-center hover:bg-emerald-300 active:scale-95 transition-all"
@@ -516,18 +516,20 @@ const jsonLd = {
     #article-body h2 { scroll-margin-top: 10rem; }
     #article-body p { text-wrap: pretty; }
 
+    /* active TOC highlight */
     .toc-link.is-active {
-      background-color: rgb(236 253 245);
-      color: rgb(4 120 87);
-      border-color: rgb(167 243 208);
+      background-color: rgb(236 253 245); /* emerald-50 */
+      color: rgb(4 120 87); /* emerald-700 */
+      border-color: rgb(167 243 208); /* emerald-200 */
     }
     .toc-link.is-active .toc-num {
-      background-color: rgb(5 150 105);
+      background-color: rgb(5 150 105); /* emerald-600 */
       color: white;
     }
   </style>
 
   <script>
+    // ---------- Reading progress bar ----------
     const progressEl = document.getElementById('reading-progress');
     const articleBody = document.getElementById('article-body');
     if (progressEl && articleBody) {
@@ -543,6 +545,7 @@ const jsonLd = {
       window.addEventListener('resize', updateProgress);
     }
 
+    // ---------- Toggle TOC panel ----------
     const tocToggle = document.getElementById('toc-toggle');
     const tocPanel = document.getElementById('toc-panel');
     const tocChevron = document.getElementById('toc-chevron');
@@ -562,6 +565,7 @@ const jsonLd = {
       });
     }
 
+    // ---------- Smooth scroll TOC + close panel after click (mobile) ----------
     document.querySelectorAll('.toc-link').forEach((a) => {
       a.addEventListener('click', (e) => {
         const href = a.getAttribute('href');
@@ -582,6 +586,7 @@ const jsonLd = {
       });
     });
 
+    // ---------- Scrollspy: highlight active TOC ----------
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
     const headings = tocLinks
       .map((link) => {
@@ -614,9 +619,9 @@ const jsonLd = {
           if (currentId) {
             const activeLink = tocLinks.find((l) => l.getAttribute('href') === `#${currentId}`);
             const txt = activeLink?.querySelector('span:last-child')?.textContent?.trim();
-            activeLabel.textContent = txt ? txt : 'Select section';
+            activeLabel.textContent = txt ? txt : 'Select a section';
           } else {
-            activeLabel.textContent = 'Select section';
+            activeLabel.textContent = 'Select a section';
           }
         }
       };
