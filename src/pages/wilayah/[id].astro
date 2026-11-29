@@ -449,7 +449,7 @@ const categories = ['Semua', ...new Set(products.map(p => p.category))];
 
 const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/wilayah/${item.id}/`;
-// Sesuaikan URL ini jika halaman versi bahasa Inggris kamu punya struktur path yang berbeda
+const jaPageUrl = `${siteUrl}/ja/wilayah/${item.id}/`;
 const enPageUrl = `${siteUrl}/en/wilayah/${item.id}/`;
 
 const formattedPhone = companyData?.waNumber
@@ -788,10 +788,10 @@ const jsonLdSchema = {
     <meta name="DC.language" content="id" />
 
     <!-- Hreflang -->
-    <link rel="alternate" hreflang="id-ID" href={`${siteUrl}/wilayah/${item.id}/`} />
-    <link rel="alternate" hreflang="ja-JP" href={pageUrl} />
-    <link rel="alternate" hreflang="en-US" href={enPageUrl} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/wilayah/${item.id}/`} />
+    <link rel="alternate" hreflang="id" href={pageUrl} />
+    <link rel="alternate" hreflang="ja" href={jaPageUrl} />
+    <link rel="alternate" hreflang="en" href={enPageUrl} />
+    <link rel="alternate" hreflang="x-default" href={pageUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -1419,3 +1419,4 @@ const jsonLdSchema = {
     renderProducts();
   </script>
 </Layout>
+```[cite: 7, 8]
