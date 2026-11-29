@@ -64,16 +64,16 @@ const companyData = {
   <!-- MAIN CONTENT SECTION WITH GALLERY IMAGE -->
   <section class="py-12 md:py-24 bg-gradient-to-b from-emerald-50/60 via-teal-50/40 to-white border-b border-emerald-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        
+
         <!-- Kolom Gambar Galeri dengan Efek Visual Menarik -->
         <div class="relative group">
           <div class="absolute -inset-2 bg-gradient-to-r from-emerald-600 to-teal-500 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition duration-500"></div>
           <div class="relative rounded-3xl overflow-hidden border border-emerald-200 shadow-2xl bg-white aspect-[4/3]">
-            <Image 
-              src={Brokoli_2} 
-              alt="Kebun dan Produk Segar CV Green Fresh Cipanas" 
+            <Image
+              src={Brokoli_2}
+              alt="Kebun dan Produk Segar CV Green Fresh Cipanas"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-6">
@@ -91,7 +91,7 @@ const companyData = {
             <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Sejarah & Komitmen</span>
             <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Mitra Terpercaya Pasokan Sayuran Hotel & Restoran</h2>
           </div>
-          
+
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
             <strong>CV Green Fresh Cipanas</strong> beroperasi di kawasan Pacet, Cianjur, Jawa Barat. Kami memfokuskan diri sebagai penyedia pasokan pangan B2B (Business-to-Business) untuk hotel, restoran, kafe, katering, dan supermarket yang mengutamakan standar kesegaran prima.
           </p>
@@ -120,7 +120,7 @@ const companyData = {
   <!-- VISI & MISI SECTION -->
   <section class="py-12 md:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">Landasan Kerja</span>
         <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Visi & Misi Perusahaan</h2>
@@ -174,7 +174,7 @@ const companyData = {
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        
+
         <!-- Informasi Alamat & Kontak Box -->
         <div class="bg-white p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xl flex flex-col justify-between space-y-6">
           <div>
@@ -197,7 +197,7 @@ const companyData = {
               <div>
                 <strong class="text-slate-900">Telepon / WhatsApp Admin:</strong>
                 <p class="mt-0.5">
-                  <a href={`https://wa.me/${companyData.waNumber}`} class="text-emerald-700 font-extrabold hover:underline">
+                  <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-extrabold hover:underline">
                     {companyData.phone}
                   </a>
                 </p>
@@ -225,18 +225,19 @@ const companyData = {
         <!-- Google Maps Embed Box -->
         <div class="bg-white p-4 md:p-6 rounded-3xl border border-slate-200 shadow-xl flex flex-col justify-between overflow-hidden">
           <div class="mb-3 px-2">
-            <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Peta Petunjuk Direction</h3>
+            <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">Peta Lokasi & Petunjuk Arah</h3>
             <p class="text-xs text-slate-500 font-medium">Sukatani, Pacet, Kabupaten Cianjur, Jawa Barat</p>
           </div>
           <div class="w-full h-80 md:h-[380px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.207870561313!2d107.0236364!3d-6.7444817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b3dec98fb5cf%3A0xa1a6070b0a2a9ef3!2sCV%20Green%20Fresh%20Cipanas%20-%20Supplier%20Sayur%20Mayur!5e0!3m2!1sid!2sid!4v1792404928345!5m2!1sid!2sid"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
+              title="Peta Lokasi CV Green Fresh Cipanas — Pacet, Cianjur"
             ></iframe>
           </div>
         </div>
@@ -256,7 +257,7 @@ const companyData = {
         <a href="/#order-form" class="px-8 py-3.5 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-xs md:text-sm shadow-xl hover:bg-emerald-300 active:scale-95 transition-all">
           Form Order Grosir
         </a>
-        <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" class="px-8 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white font-bold text-xs md:text-sm backdrop-blur-md hover:bg-white/20 active:scale-95 transition-all">
+        <a href={`https://wa.me/${companyData.waNumber}`} target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white font-bold text-xs md:text-sm backdrop-blur-md hover:bg-white/20 active:scale-95 transition-all">
           Hubungi WhatsApp Admin
         </a>
       </div>
@@ -264,3 +265,4 @@ const companyData = {
   </section>
 
 </Layout>
+```[cite: 6, 7]

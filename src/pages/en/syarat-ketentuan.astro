@@ -21,7 +21,7 @@ const companyData = {
 const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/en/syarat-ketentuan`;
 const pageTitle = "B2B Terms & Conditions — CV Green Fresh Cipanas";
-const pageDescription = "Official B2B terms and conditions for fresh vegetables and agricultural supply from CV Green Fresh Cipanas. Minimum order, 7-day payment terms, and return guarantee.";
+const pageDescription = "Official B2B terms and conditions for fresh agricultural produce and vegetable supply from CV Green Fresh Cipanas. Minimum order value, 7-day payment terms, and return guarantee.";
 
 // JSON-LD Schema (WebPage + BreadcrumbList)
 const jsonLdSchema = {
@@ -29,17 +29,17 @@ const jsonLdSchema = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
+      "@id": `${pageUrl}#webpage`,
       "url": pageUrl,
       "name": pageTitle,
       "description": pageDescription,
-      "inLanguage": "en-US",
+      "inLanguage": "en",
       "isPartOf": { "@id": `${siteUrl}/#website` },
-      "breadcrumb": { "@id": `${pageUrl}/#breadcrumb` }
+      "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": `${pageUrl}/#breadcrumb`,
+      "@id": `${pageUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/en/` },
         { "@type": "ListItem", "position": 2, "name": "Terms & Conditions", "item": pageUrl }
@@ -88,7 +88,7 @@ const jsonLdSchema = {
         B2B Partnership Terms & Conditions
       </h1>
       <p class="mt-3 text-xs sm:text-base text-emerald-100/80 max-w-2xl mx-auto leading-relaxed">
-        Official terms for agricultural commodity supply, ordering procedures, payment terms, and quality guarantee at CV Green Fresh Cipanas.
+        Official terms governing agricultural produce supply, order processing, payment terms, and service warranty from CV Green Fresh Cipanas.
       </p>
     </div>
   </section>
@@ -96,7 +96,7 @@ const jsonLdSchema = {
   <!-- CONTENT SECTION -->
   <section class="py-12 md:py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="bg-white p-6 md:p-12 rounded-3xl border border-slate-200 shadow-xl space-y-10 text-slate-700 text-sm md:text-base leading-relaxed">
 
         <!-- Info Legalitas Perusahaan -->
@@ -106,7 +106,7 @@ const jsonLdSchema = {
             <p class="text-xs text-slate-500 font-mono mt-0.5">NPWP: {companyData.npwp}</p>
           </div>
           <span class="px-3 py-1 bg-emerald-600 text-white font-bold text-[11px] rounded-full uppercase tracking-wider">
-            Official Partnership Terms
+            Official Partnership Document
           </span>
         </div>
 
@@ -114,12 +114,12 @@ const jsonLdSchema = {
         <div class="space-y-3">
           <h3 class="text-lg md:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">1</span>
-            Minimum Order Value (MOV) & Ordering Procedure
+            Minimum Order Value & Ordering Terms (MOV)
           </h3>
           <ul class="list-disc pl-6 space-y-2 text-slate-600">
             <li>The minimum order value per delivery (MOV) is <strong>Rp 1,500,000 (One Million Five Hundred Thousand Rupiah)</strong>.</li>
-            <li>Orders must be placed no later than <strong>H-1 (24 hours prior to delivery)</strong> by <strong>17:00 WIB</strong> via our WhatsApp Order Form or Customer Service.</li>
-            <li>Orders received after 17:00 WIB will be scheduled for delivery on <strong>H+2</strong>.</li>
+            <li>Orders must be placed no later than <strong>D-1 (24 hours prior to delivery)</strong> by 17:00 WIB via our WhatsApp Order Form or Customer Service desk.</li>
+            <li>Orders received after 17:00 WIB will be scheduled for D+2 delivery.</li>
           </ul>
         </div>
 
@@ -129,17 +129,17 @@ const jsonLdSchema = {
         <div class="space-y-3">
           <h3 class="text-lg md:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">2</span>
-            Payment System & Terms of Payment (TOP 7 Days)
+            Payment System & Terms (7-Day Net)
           </h3>
           <ul class="list-disc pl-6 space-y-2 text-slate-600">
             <li><strong>New Partners:</strong> The first 3 (three) transactions are settled via <em>Cash or Same-Day Bank Transfer (CBD/COD)</em> upon delivery.</li>
-            <li><strong>TOP 7 Days Facility:</strong> Available to verified corporate partners (Hotels, Restaurants, Supermarkets, Hospitals, Industrial Catering) after submitting business legal documents (NIB / NPWP).</li>
-            <li>Invoices are issued based on the delivery note (Surat Jalan) date and are due within <strong>7 (seven) calendar days</strong>.</li>
-            <li>All bank transfers <strong>must be sent to our official company account</strong>:
+            <li><strong>7-Day Net Facility:</strong> Available to verified corporate partners (Hotels, Restaurants, Supermarkets, Hospitals, Factory Catering) after submitting business registration documents (NIB / NPWP).</li>
+            <li>Invoices are issued according to the goods receipt / delivery note date and are due within 7 (seven) calendar days.</li>
+            <li>All bank transfers <strong>must be sent to the official company bank account</strong>:
               <div class="mt-2 p-4 rounded-xl bg-slate-900 text-white font-mono text-xs md:text-sm space-y-1">
                 <p class="text-emerald-400 font-bold">{companyData.bank.name} — {companyData.bank.branch}</p>
                 <p class="text-lg font-black">{companyData.bank.accountNumber}</p>
-                <p class="text-slate-300">a/n {companyData.bank.accountName}</p>
+                <p class="text-slate-300">Account Name: {companyData.bank.accountName}</p>
               </div>
             </li>
           </ul>
@@ -154,10 +154,10 @@ const jsonLdSchema = {
             Quality Standards & 100% Return Guarantee
           </h3>
           <ul class="list-disc pl-6 space-y-2 text-slate-600">
-            <li>All produce is harvested from Cipanas & Puncak farms and sorted under <strong>Grade A Quality Control (QC)</strong> standards.</li>
-            <li><strong>100% Return Guarantee:</strong> Claims for damaged, spoiled, or out-of-spec items must be submitted within <strong>24 hours after receiving the goods</strong>.</li>
-            <li>Claims must include clear photos or videos of the affected items along with the receiving invoice / delivery note (Nota / Surat Jalan).</li>
-            <li>Returned items will be replaced on the next daily delivery schedule or credited directly on the invoice.</li>
+            <li>Every item is harvested directly from Cipanas & Puncak farms and passes <em>Grade A Quality Control (QC)</em> sorting.</li>
+            <li><strong>100% Return Guarantee:</strong> Claims for damage, spoilage, or items not meeting agreed specifications may be submitted within <strong>24 hours of delivery</strong>.</li>
+            <li>Claims must include photo or video evidence of the affected items along with the receipt or delivery note.</li>
+            <li>Approved replacements will be sent on the next daily delivery schedule or credited directly against the invoice.</li>
           </ul>
         </div>
 
@@ -167,18 +167,18 @@ const jsonLdSchema = {
         <div class="space-y-3">
           <h3 class="text-lg md:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">4</span>
-            Delivery & Fleet Logistics
+            Delivery & Fleet Schedule
           </h3>
           <ul class="list-disc pl-6 space-y-2 text-slate-600">
-            <li>Deliveries are operated using refrigerated vehicles or dedicated produce transport fleets on a daily schedule.</li>
-            <li>Service coverage includes <strong>Greater Jakarta (Jabodetabek), Cianjur, Bogor, Sukabumi, and Greater Bandung</strong>.</li>
-            <li>Receiving partners are requested to provide a proper receiving area and assign an authorized PIC to inspect and sign upon arrival.</li>
+            <li>Deliveries use refrigerated or dedicated agricultural transport vehicles for daily produce distribution.</li>
+            <li>Service coverage includes Greater Jakarta (Jabodetabek), Cianjur, Bogor, Sukabumi, and Greater Bandung.</li>
+            <li>Receiving partners must provide an adequate <em>receiving</em> area and assign authorized staff to verify goods upon arrival.</li>
           </ul>
         </div>
 
         <!-- CTA Hubungi Admin -->
         <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 text-white text-center space-y-3">
-          <h4 class="font-extrabold text-base md:text-lg">Need Custom Partnership or Quotation Details?</h4>
+          <h4 class="font-extrabold text-base md:text-lg">Need More Information or a Custom Partnership Proposal?</h4>
           <p class="text-xs md:text-sm text-emerald-100/80">Our B2B admin team is ready to assist with document verification and wholesale pricing.</p>
           <a
             href={`https://wa.me/${companyData.waNumber}?text=Hello%20CV%20Green%20Fresh%20Cipanas,%20I%20would%20like%20to%20ask%20about%20B2B%20partnership%20terms.`}
@@ -195,3 +195,4 @@ const jsonLdSchema = {
     </div>
   </section>
 </Layout>
+```[cite: 6, 9]

@@ -112,7 +112,6 @@ const formatDate = (d: string) =>
 
 <Layout title={pageTitle} description={pageDescription} canonical={pageUrl} lang="en">
   <Fragment slot="head">
-    <link rel="canonical" href={pageUrl} />
     <link rel="alternate" hreflang="id" href={`${siteUrl}/blog`} />
     <link rel="alternate" hreflang="ja" href={`${siteUrl}/ja/blog`} />
     <link rel="alternate" hreflang="en" href={`${siteUrl}/en/blog`} />
@@ -160,7 +159,7 @@ const formatDate = (d: string) =>
       <div class="text-center max-w-3xl mx-auto">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] md:text-sm font-semibold mb-5 backdrop-blur-md">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          Produce & Agriculture Insights
+          Produce &amp; Agriculture Insights
         </span>
 
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
@@ -322,6 +321,7 @@ const formatDate = (d: string) =>
           <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
             {categories.map((cat, index) => (
               <button
+                type="button"
                 class={`blog-filter-btn group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-300 ${
                   index === 0
                     ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 scale-105'
@@ -417,6 +417,7 @@ const formatDate = (d: string) =>
         <p class="mt-1.5 text-sm text-slate-500">Try another keyword or select the "All" category.</p>
         <button
           id="reset-filter"
+          type="button"
           class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-sm hover:bg-emerald-500 active:scale-95 transition-all"
         >
           Reset Filter
