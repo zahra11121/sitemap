@@ -175,7 +175,7 @@ const faqs = [
   },
   {
     q: "納品時に破損や品質不良があった場合はどうなりますか？",
-    a: "CV Green Fresh Cipanas では **100%返品・交換保証** をご用意しています。商品状態の写真をご添附のうえ、納品後24時間以内にご連絡ください。"
+    a: "CV Green Fresh Cipanas では **100%返品・交換保証** をご用意しています。商品状態の写真をご添付のうえ、納品後24時間以内にご連絡ください。"
   }
 ];
 
@@ -212,11 +212,82 @@ const siteUrl = "https://greenfresh.co.id";
 const pageUrl = `${siteUrl}/ja/`;
 const formattedPhone = `+${companyData.waNumber.replace(/\D/g, "")}`;
 
-const pageTitle = "CV Green Fresh Cipanas — プレミアム野菜・農産物サプライヤー";
-const pageDescription = "チパナス＆プンチャック農園直送のGrade A新鮮野菜、きのこ類、根菜類、香辛料のサプライヤー・卸売。ホテル、レストラン、病院、スーパーマーケット、工場ケータリング向け。最低注文Rp 1.500.000、7日サイト、毎日配送。";
+const pageTitle = "CV Green Fresh Cipanas — 野菜卸・業務用野菜仕入れB2Bサプライヤー（Grade A新鮮野菜・青果卸）";
+const pageDescription = "チパナス＆プンチャック高原の契約農園から直送するAグレード（Grade A）新鮮野菜・旬の野菜・オーガニック有機野菜の野菜卸業者・仕入れパートナー。飲食店、レストラン、スーパー、ホテル、八百屋、工場ケータリング向けの業務用野菜配送に対応。キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガス等を毎日安定供給。最低注文Rp 1.500.000、7日間支払サイト（TOP）。";
+
+const seoKeywordsList = [
+  // 1. B2B・野菜卸・仕入れ・業務用配送
+  "野菜卸", "卸野菜", "野菜卸業者", "野菜卸会社", "野菜仲卸", "野菜仲卸業者",
+  "野菜仕入れ", "野菜の仕入れ", "仕入れ野菜", "野菜仕入れ業者", "青果仕入れ", "八百屋仕入れ",
+  "業務用野菜", "野菜業務用", "業務用野菜配送", "業務用野菜配達",
+  "飲食店野菜仕入れ", "レストラン野菜仕入れ", "スーパー野菜仕入れ",
+  "カット野菜業務用", "業務用カット野菜",
+  // 2. 新鮮・旬・有機・無農薬
+  "旬の野菜", "野菜旬", "旬野菜", "今旬の野菜",
+  "オーガニック野菜", "有機野菜", "有機野菜宅配", "オーガニック野菜仕入れ",
+  "無農薬野菜卸", "無農薬野菜仕入れ",
+  // 3. 主要農産物・業務用・仕入れ・旬
+  "サツマイモ", "さつまいも旬", "サツマイモ仕入れ", "チレンブさつまいも",
+  "かぼちゃ", "かぼちゃ旬",
+  "タマネギ", "玉ねぎ仕入れ", "玉ねぎ業務用", "業務用玉ねぎ",
+  "キャベツ", "春キャベツ", "キャベツ旬", "キャベツ業務用", "業務用キャベツ", "キャベツ仕入れ",
+  "ジャガイモ", "じゃがいも仕入れ", "じゃがいも業務用", "じゃがいも卸",
+  "ニンニク",
+  "トマト旬", "トマト卸", "ミニトマト業務用",
+  "アスパラ旬", "アスパラガス旬", "アスパラガス業務用",
+  "レタス仕入れ", "レタス業務用", "業務用レタス",
+  "ほうれん草業務用", "業務用ほうれん草", "小松菜仕入れ",
+  "Grade A野菜", "Aグレード野菜", "チパナス野菜供給", "プンチャック野菜供給", "CV Green Fresh Cipanas"
+];
 
 const buildProductDescription = (p: { name: string; category: string }) =>
-  `CV Green Fresh Cipanas の${p.category}カテゴリ「${p.name}（Grade A）」。チパナス〜プンチャック高原の農園から直送し、厳格なQCを実施。ホテル、レストラン、病院、スーパー、工場ケータリングに最適です。`;
+  `CV Green Fresh Cipanas の${p.category}カテゴリ「${p.name}（Grade A / Aグレード）」。野菜卸・業務用野菜仕入れ対応で、チパナス〜プンチャック高原の農園から旬の鮮度のまま直送し厳格なQCを実施。飲食店、レストラン、ホテル、スーパー、病院、工場ケータリングに最適です。`;
+
+const offerPriceSpecification = {
+  "@type": "PriceSpecification",
+  "priceCurrency": "IDR",
+  "valueAddedTaxIncluded": false,
+  "description": "B2B卸売価格（野菜卸・業務用仕入れ） — 最新見積もりは担当者までお問い合わせください"
+};
+
+const offerShippingDetails = {
+  "@type": "OfferShippingDetails",
+  "shippingRate": {
+    "@type": "MonetaryAmount",
+    "value": "0",
+    "currency": "IDR"
+  },
+  "shippingDestination": {
+    "@type": "DefinedRegion",
+    "addressCountry": "ID",
+    "addressRegion": "Jawa Barat"
+  },
+  "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 0,
+      "maxValue": 1,
+      "unitCode": "DAY"
+    },
+    "transitTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 0,
+      "maxValue": 1,
+      "unitCode": "DAY"
+    }
+  }
+};
+
+const offerReturnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  "applicableCountry": "ID",
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 1,
+  "returnMethod": "https://schema.org/ReturnByMail",
+  "returnFees": "https://schema.org/FreeReturn",
+  "description": "鮮度不良品に対する100%返品保証（納品後24時間以内の申告対象）。"
+};
 
 const jsonLdSchema = {
   "@context": "https://schema.org",
@@ -275,7 +346,7 @@ const jsonLdSchema = {
       "priceRange": "Rp",
       "currenciesAccepted": "IDR",
       "paymentAccepted": "現金, 銀行振込, 7日間支払サイト (TOP)",
-      "description": "チパナス＆プンチャックの地元農家から直送する新鮮野菜、きのこ類、根菜類、香辛料のB2Bサプライヤー。",
+      "description": "チパナス＆プンチャックの地元農家から直送する旬の新鮮野菜、有機・無農薬野菜、業務用野菜（キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガス・きのこ類・香辛料）の野菜卸・青果仕入れB2Bサプライヤー。",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani",
@@ -304,61 +375,20 @@ const jsonLdSchema = {
       "parentOrganization": { "@id": `${siteUrl}/#organization` },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "新鮮野菜・農産物カタログ",
+        "name": "業務用・新鮮野菜・青果卸カタログ",
         "numberOfItems": products.length,
         "itemListElement": products.map((p) => ({
           "@type": "Offer",
           "url": pageUrl,
           "priceCurrency": "IDR",
-          "price": "0",
           "priceValidUntil": "2030-12-31",
           "validFrom": "2025-01-01",
           "availability": "https://schema.org/InStock",
           "itemCondition": "https://schema.org/NewCondition",
           "seller": { "@id": `${siteUrl}/#organization` },
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "priceCurrency": "IDR",
-            "valueAddedTaxIncluded": false,
-            "description": "B2B卸売価格 — 最新見積もりは担当者までお問い合わせください"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0",
-              "currency": "IDR"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "ID",
-              "addressRegion": "Jawa Barat"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              }
-            }
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "ID",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 1,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn",
-            "description": "鮮度不良品に対する100%返品保証（納品後24時間以内の申告対象）。"
-          },
+          "priceSpecification": offerPriceSpecification,
+          "shippingDetails": offerShippingDetails,
+          "hasMerchantReturnPolicy": offerReturnPolicy,
           "itemOffered": {
             "@type": "Product",
             "name": p.name,
@@ -394,55 +424,14 @@ const jsonLdSchema = {
               "@type": "Offer",
               "url": pageUrl,
               "priceCurrency": "IDR",
-              "price": "0",
               "priceValidUntil": "2030-12-31",
               "validFrom": "2025-01-01",
               "availability": "https://schema.org/InStock",
               "itemCondition": "https://schema.org/NewCondition",
               "seller": { "@id": `${siteUrl}/#organization` },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "priceCurrency": "IDR",
-                "valueAddedTaxIncluded": false,
-                "description": "B2B卸売価格 — 最新見積もりは担当者までお問い合わせください"
-              },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": {
-                  "@type": "MonetaryAmount",
-                  "value": "0",
-                  "currency": "IDR"
-                },
-                "shippingDestination": {
-                  "@type": "DefinedRegion",
-                  "addressCountry": "ID",
-                  "addressRegion": "Jawa Barat"
-                },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 1,
-                    "unitCode": "DAY"
-                  },
-                  "transitTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 0,
-                    "maxValue": 1,
-                    "unitCode": "DAY"
-                  }
-                }
-              },
-              "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "ID",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                "merchantReturnDays": 1,
-                "returnMethod": "https://schema.org/ReturnByMail",
-                "returnFees": "https://schema.org/FreeReturn",
-                "description": "鮮度不良品に対する100%返品保証（納品後24時間以内の申告対象）。"
-              }
+              "priceSpecification": offerPriceSpecification,
+              "shippingDetails": offerShippingDetails,
+              "hasMerchantReturnPolicy": offerReturnPolicy
             }
           }
         }))
@@ -487,13 +476,13 @@ const jsonLdSchema = {
     {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
-      "name": "B2B新鮮野菜供給サービス",
-      "serviceType": "B2B野菜・農産物サプライヤー",
+      "name": "業務用野菜配送・B2B新鮮野菜仕入れサービス",
+      "serviceType": "野菜卸・仲卸・業務用野菜サプライヤー",
       "provider": { "@id": `${siteUrl}/#store` },
       "areaServed": { "@type": "AdministrativeArea", "name": "Jawa Barat" },
       "audience": {
         "@type": "BusinessAudience",
-        "audienceType": "ホテル, レストラン, 病院, スーパーマーケット, 工場ケータリング"
+        "audienceType": "飲食店, レストラン, ホテル, スーパーマーケット, 八百屋, 病院, 工場ケータリング"
       }
     }
   ]
@@ -523,14 +512,14 @@ const jsonLdSchema = {
     <meta name="distribution" content="global" />
     <meta name="revisit-after" content="7 days" />
 
-    <meta name="keywords" content="野菜サプライヤー, 新鮮野菜卸売, チパナス野菜供給, プンチャック野菜供給, きのこ卸売, 根菜卸売, 香辛料卸売, ホテル向け野菜, レストラン向け野菜, 病院向け野菜, 工場向け野菜, Grade A野菜, B2B野菜, CV Green Fresh Cipanas" />
+    <meta name="keywords" content={seoKeywordsList.join(", ")} />
 
     <meta name="geo.region" content="ID-JB" />
     <meta name="geo.placename" content="Pacet, Cianjur, Jawa Barat" />
     <meta name="geo.position" content="-6.7444817;107.0236364" />
     <meta name="ICBM" content="-6.7444817, 107.0236364" />
     <meta name="DC.title" content={pageTitle} />
-    <meta name="DC.subject" content="野菜サプライヤー, 新鮮野菜卸売, B2B" />
+    <meta name="DC.subject" content="野菜卸, 野菜仕入れ, 業務用野菜, 旬の野菜, 有機野菜, 青果仕入れ, B2B" />
     <meta name="DC.coverage" content="Jawa Barat, Indonesia" />
     <meta name="DC.language" content="ja" />
 
@@ -551,13 +540,13 @@ const jsonLdSchema = {
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CV Green Fresh Cipanas — プレミアム野菜・農産物サプライヤー" />
+    <meta property="og:image:alt" content="CV Green Fresh Cipanas — 野菜卸・業務用野菜仕入れB2Bサプライヤー" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
-    <meta name="twitter:image:alt" content="CV Green Fresh Cipanas — プレミアム野菜サプライヤー" />
+    <meta name="twitter:image:alt" content="CV Green Fresh Cipanas — 野菜卸・業務用野菜サプライヤー" />
 
     <link rel="preconnect" href="https://www.google.com" />
     <link rel="preconnect" href="https://wa.me" />
@@ -589,7 +578,7 @@ const jsonLdSchema = {
 
       <div class="inline-block">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] md:text-sm font-semibold mb-4 backdrop-blur-md shadow-lg">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> 最低注文 Rp 150万 • 7日間支払サイト (TOP)
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> 最低注文 Rp 1.500.000 • 7日間支払サイト (TOP)
         </span>
       </div>
 
@@ -598,7 +587,7 @@ const jsonLdSchema = {
       </h1>
 
       <p class="mt-3 text-xs sm:text-2xl text-emerald-100/80 max-w-3xl mx-auto font-light leading-relaxed">
-        チパナス産新鮮野菜＆農産物の主要サプライヤー。Grade Aの鮮度保証と <span class="font-semibold text-emerald-300">7日間B2B支払サイト</span>。
+        飲食店・レストラン・スーパー・ホテル向けの野菜卸・業務用野菜仕入れパートナー。旬の野菜から有機・無農薬対応まで Grade A の鮮度保証と <span class="font-semibold text-emerald-300">7日間B2B支払サイト</span>。
       </p>
 
       <div class="mt-6 md:mt-10 flex flex-row gap-3 justify-center items-center max-w-md mx-auto">
@@ -653,11 +642,11 @@ const jsonLdSchema = {
           </div>
 
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-            <strong>CV Green Fresh Cipanas</strong> は、西ジャワ州チアンジュール県パチェット地区を拠点とする農産物、新鮮野菜、きのこ類、根菜類、香辛料の供給・卸売企業です。
+            <strong>CV Green Fresh Cipanas</strong> は、西ジャワ州チアンジュール県パチェット地区を拠点とする<strong>野菜卸・青果仕入れ</strong>の専門会社です。飲食店・レストラン・スーパー・八百屋・ホテル・工場ケータリング向けに、業務用野菜の定期配送を行っています。
           </p>
 
           <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-            チパナスおよびプンチャック高原の信頼できる地元農家と密接に連携し、最適なタイミングで収穫された青果を<em>Grade A 品質管理（QC）</em>のもと選別して、お取引先へ安定供給しています。
+            チパナスおよびプンチャック高原の契約農家と密接に連携し、旬の野菜をはじめ、有機野菜（オーガニック野菜）・無農薬栽培野菜、キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガスなどを<em>Grade A 品質管理（QC）</em>のもと選別し、丸ごと青果から業務用カット野菜のご要望まで柔軟に対応しています。
           </p>
 
           <div class="pt-2 grid grid-cols-2 gap-4 border-t border-emerald-200/60">
@@ -679,7 +668,7 @@ const jsonLdSchema = {
               <h3 class="text-lg font-extrabold text-slate-900">ビジョン</h3>
             </div>
             <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
-              鮮度の品質、供給の安定性、そしてB2Bサービスの専門性において信頼される、インドネシア有数の農産物・野菜サプライヤーパートナーを目指します。
+              鮮度の品質、供給の安定性、そしてB2Bサービスの専門性において信頼される、インドネシア有数の野菜卸・青果サプライヤーパートナーを目指します。
             </p>
           </div>
 
@@ -691,11 +680,11 @@ const jsonLdSchema = {
             <ul class="space-y-2 text-slate-700 text-xs md:text-sm leading-relaxed">
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
-                <span>チパナス＆プンチャックの地元農家から直接仕入れる Grade A 品質の新鮮農産物の安定供給を徹底します。</span>
+                <span>チパナス＆プンチャックの地元農家から直接仕入れる Grade A 品質の旬の野菜・有機・無農薬野菜の安定供給を徹底します。</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
-                <span>ホテル、レストラン、スーパーマーケットの円滑な運営を支える、安定した効率的な配送スケジュールを提供します。</span>
+                <span>飲食店、レストラン、スーパーマーケット、ホテルの円滑な仕入れを支える、確実な業務用野菜配送スケジュールを提供します。</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-teal-600 font-extrabold">•</span>
@@ -712,8 +701,11 @@ const jsonLdSchema = {
   <section id="katalog" class="py-12 md:py-24 bg-gradient-to-b from-white via-amber-50/30 to-slate-50 pb-28 md:pb-24 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-6 md:mb-10">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs tracking-wider uppercase mb-2">商品カタログ</span>
-        <h2 class="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">新鮮青果ラインナップ</h2>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs tracking-wider uppercase mb-2">業務用・野菜卸カタログ</span>
+        <h2 class="text-2xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">新鮮青果・旬の野菜ラインナップ</h2>
+        <p class="text-xs md:text-sm text-slate-600 mt-2 max-w-2xl mx-auto">
+          キャベツ・玉ねぎ・じゃがいも・サツマイモ・かぼちゃ・トマト・レタス・ほうれん草・アスパラガスなど、業務用野菜の仕入れに対応しています。
+        </p>
       </div>
 
       <div class="sticky top-16 md:top-24 z-30 mb-8 bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-md border border-slate-200 transition-all">
@@ -721,7 +713,7 @@ const jsonLdSchema = {
           <input
             type="text"
             id="search-input"
-            placeholder="にんじん、きのこ、唐辛子などを検索..."
+            placeholder="キャベツ、玉ねぎ、じゃがいも、サツマイモ、トマトなどを検索..."
             class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 text-xs md:text-sm bg-slate-50 font-medium transition-all"
             aria-label="野菜商品を検索"
           />
@@ -757,7 +749,7 @@ const jsonLdSchema = {
             <div class="relative aspect-square bg-slate-100 overflow-hidden">
               <Image
                 src={item.image}
-                alt={`${item.name} Grade A — チパナス産新鮮野菜サプライヤー`}
+                alt={`${item.name} Grade A — 業務用野菜・野菜卸サプライヤー`}
                 width={300}
                 height={300}
                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
@@ -831,7 +823,7 @@ const jsonLdSchema = {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="form-nama" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">貴社名 / ご担当者名 *</label>
-              <input type="text" id="form-nama" required placeholder="ホテル / レストラン / ご担当者名" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
+              <input type="text" id="form-nama" required placeholder="例：PT. ○○ / 田中（飲食店・レストラン・ホテル）" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all font-medium" />
             </div>
             <div>
               <label for="form-alamat" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">納品先住所 *</label>
@@ -855,7 +847,7 @@ const jsonLdSchema = {
 
           <div>
             <label for="form-komoditas" class="block text-[11px] font-bold text-slate-700 uppercase mb-1">ご希望品目・数量（Kg/パック） *</label>
-            <textarea id="form-komoditas" rows="4" required placeholder="- にんじん: 50 Kg&#10;- じゃがいも: 30 Kg" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm font-mono focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all"></textarea>
+            <textarea id="form-komoditas" rows="4" required placeholder="- キャベツ（業務用）: 50 Kg&#10;- 玉ねぎ: 30 Kg&#10;- じゃがいも: 40 Kg" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs md:text-sm font-mono focus:ring-2 focus:ring-emerald-500 bg-slate-50 transition-all"></textarea>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-3">
@@ -921,7 +913,7 @@ const jsonLdSchema = {
         <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
           <div class="mb-4 px-2">
             <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">倉庫・農園の所在地</h3>
-            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — パチェット・チアンジュール新鮮野菜サプライヤー</p>
+            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — パチェット・チアンジュール野菜卸・新鮮野菜サプライヤー</p>
           </div>
           <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
             <iframe
@@ -945,7 +937,7 @@ const jsonLdSchema = {
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs tracking-wider uppercase mb-2">お取引先の声</span>
-        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">ホテル・レストラン・ケータリングからの信頼</h2>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">飲食店・ホテル・レストラン・スーパーからの信頼</h2>
       </div>
 
       <div class="relative">

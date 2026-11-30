@@ -115,132 +115,118 @@ function buildSpinVariations<T>(
   return result;
 }
 
-// ====================== タイトル生成 ======================
+// ====================== タイトル生成（バリエーション拡充） ======================
 const tKeyword = [
+  "野菜卸",
+  "野菜仕入れ",
+  "業務用野菜",
+  "旬の野菜",
+  "有機野菜・オーガニック野菜",
   "新鮮野菜サプライヤー",
-  "青果ディストリビューター",
+  "青果卸・業務用仕入れ",
 ];
 
 const tWilayah = [
-  `${namaLokasi}`,
-  `${namaLokasi}向け新鮮青果`,
-  `${namaLokasi}の法人向け卸`
+  `${namaLokasi}向け`,
+  `${namaLokasi}エリア`,
+  `${namaLokasi}の法人・飲食店向け`,
+  `${namaLokasi}の業務用・卸売`,
 ];
 
 const tSuffix = [
   "| CV Green Fresh Cipanas",
-  "| Grade A",
-  "| 農園直送"
+  "| Grade A 農園直送",
+  "| 7日サイト (TOP)",
+  "| 毎日安定供給",
 ];
 
-const titles = buildSpinVariations(hash, tKeyword, tWilayah, tSuffix, (a, b, c) => `${a} ${b} ${c}`);
+const titles = buildSpinVariations(hash, tKeyword, tWilayah, tSuffix, (a, b, c) => `${b}${a} ${c}`);
 
 // 2. ディスクリプション生成
 const dIntro = [
-  `CV Green Fresh Cipanasは${namaLokasi}エリアでGrade Aの新鮮野菜を供給するサプライヤー・卸業者です`,
-  `${namaLokasi}で実績ある青果サプライヤーをお探しですか？Green Freshは`,
-  `${namaLokasi}向けのコールドチェーン新鮮野菜供給パートナーとして、日常の仕入れを支えます`,
-  `CV Green Freshは${namaLokasi}エリア向けに毎日の青果配送サービスを提供しています`,
-  `${namaLokasi}エリアの業務用食材調達を支える青果供給体制を整えています`,
-  `プンチャック・チパナス高原の青果を${namaLokasi}エリアへ届ける主要ディストリビューター`,
-  `${namaLokasi}の商業キッチンやホテル・レストラン向け青果供給拠点`,
-  `${namaLokasi}で葉物野菜・根菜・きのこ・香辛料など64品目以上を扱うサプライヤー`,
-  `${namaLokasi}の飲食店・ホテル・病院向けの業務用食材サプライチェーン支援`,
-  `チパナス農園直送の新鮮青果を${namaLokasi}のビジネスへお届けする供給元`
+  `CV Green Fresh Cipanasは${namaLokasi}向けに野菜卸・業務用野菜仕入れ（キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガス）を行うB2Bサプライヤーです`,
+  `${namaLokasi}で野菜卸業者・野菜仕入れ先をお探しですか？旬の野菜や有機・オーガニック野菜をGrade A品質でお届けします`,
+  `${namaLokasi}の飲食店・レストラン・スーパー・八百屋・ホテル向け業務用野菜配送・青果仕入れパートナーです`,
+  `CV Green Fresh Cipanasは${namaLokasi}エリアへ野菜卸・業務用カット野菜・旬の野菜を毎日安定供給しています`,
+  `${namaLokasi}の業務用キッチン・ケータリング・病院向けの野菜仕入れと青果卸を担う供給拠点です`,
+  `チパナス＆プンチャック高原の旬の野菜・無農薬野菜・業務用野菜を${namaLokasi}へ直送する卸業者です`,
+  `${namaLokasi}でキャベツ・玉ねぎ・じゃがいも・サツマイモ・レタスなどの業務用野菜仕入れを支えるサプライヤー`,
+  `${namaLokasi}エリアの商業施設・飲食店・スーパー向け青果仕入れ・野菜卸サービスを提供しています`,
 ];
 const dMid = [
-  " — ホテル、レストラン、病院、工場ケータリング向け。",
-  " — 一次選別（QC）を徹底したB2B向け供給。",
-  " — 最低注文金額Rp 1,500,000、7日サイト（TOP 7）に対応。",
-  " — 毎日の定期配送便による安定した物流体制。",
-  " — 品質基準を満たさない場合の100%返品保証に対応。",
-  " — 日々の供給安定とわかりやすい卸売価格をサポート。",
-  " — 調理現場の仕様やサイズのご相談にも対応。",
-  " — プンチャック・チパナス地域の農家グループと連携した収穫品。",
-  " — 法人向け請求書の発行や窓口対応にも対応。",
-  " — 衛生管理に配慮した配送で青果の状態を維持。"
+  " — ホテル、レストラン、飲食店、スーパー、病院、工場ケータリング向け。",
+  " — Grade A品質選別と無農薬・有機野菜にも対応したB2B供給。",
+  " — 最低注文金額Rp 1.500.000、7日サイト（TOP 7）に対応。",
+  " — 毎日の業務用野菜配送・青果配達による安定した物流体制。",
+  " — 鮮度不良品に対する100%返品保証に対応。",
+  " — 日々の供給安定と法人向け卸売価格をサポート。",
 ];
 const dOutro = [
-  " 公式WhatsApp（0877-8093-7884）まで卸売見積もりをお問い合わせください。",
-  " 毎朝の厨房仕込みに合わせて新鮮な青果をお届けします。",
-  " 日々の食材調達のご相談はお気軽にご連絡ください。",
-  " 明確な取引条件による法人向け（B2B）供給に対応。",
-  " 定期配送便を活用したスムーズな発注が可能です。",
-  " 必要品目リストをお送りいただき、トライアル発注をご相談いただけます。",
-  " Grade A基準の仕入れで厨房コスト管理をサポート。",
-  " 早朝便での出荷によりシャキッとした食感と重量を保ちます。",
-  " 振込先はCV Green Fresh Cipanasの公式BCA口座です。",
-  " プロの料理人や飲食・宿泊施設の現場で選ばれています。"
+  " 公式WhatsApp（0877-8093-7884）まで野菜卸・仕入れ見積もりをお問い合わせください。",
+  " 毎朝の厨房仕込みに合わせて旬の野菜・新鮮青果をお届けします。",
+  " 野菜の仕入れ・業務用配送のご相談はお気軽にご連絡ください。",
+  " 明確な取引条件による法人向け（B2B）野菜卸・仕入れに対応。",
+  " 定期配送便を活用したスムーズな業務用発注が可能です。",
+  " 公式BCA口座（1978400999）による法人決済にも対応しています。",
 ];
 const descriptions = buildSpinVariations(hash, dIntro, dMid, dOutro, (a, b, c) => `${a}${b}${c}`);
 
 // 3. 概要テキスト生成
 const aStart = [
-  `<strong>${namaLokasi}</strong>のビジネスエリアにおいて、<strong>CV Green Fresh Cipanas</strong>は業務用食材の供給パートナーとして稼働しています。`,
-  `<strong>${namaLokasi}</strong>で青果を供給する卸業者として、日々の仕入れ継続を支えます。`,
-  `<strong>${namaLokasi}</strong>で頼られる青果サプライヤーであるためには、時間厳守と品質管理の徹底が欠かせません。`,
-  `<strong>${namaLokasi}</strong>への新鮮青果の安定供給は、プンチャック・チパナス高原の生産者ネットワークに支えられています。`,
-  `<strong>${namaLokasi}</strong>の飲食・宿泊現場の基準に応えるため、農園から厨房へつながる配送ルートを運用しています。`,
-  `<strong>${namaLokasi}</strong>の業務用キッチン向け青果仕入れは、<strong>CV Green Fresh Cipanas</strong>にお任せください。`,
-  `ホテル、病院、ケータリング施設向けに、<strong>${namaLokasi}</strong>へ選別された新鮮野菜をお届けしています。`,
-  `<strong>${namaLokasi}</strong>の青果流通において、自然のままの新鮮さを大切にしています。`,
-  `<strong>${namaLokasi}</strong>の食材供給先として、仕込み時間に間に合う納品の重要性を踏まえて対応しています。`,
-  `チパナス高原の収穫物を<strong>${namaLokasi}</strong>の調理現場へつなぎます。`
+  `<strong>${namaLokasi}</strong>のビジネスエリアにおいて、<strong>CV Green Fresh Cipanas</strong>は<strong>野菜卸</strong>・<strong>業務用野菜仕入れ</strong>のB2Bパートナーとして稼働しています。`,
+  `<strong>${namaLokasi}</strong>で<strong>野菜卸業者</strong>・<strong>青果仕入れ</strong>先をお探しなら、日々の<strong>野菜の仕入れ</strong>継続を支える<strong>CV Green Fresh Cipanas</strong>へ。`,
+  `<strong>${namaLokasi}</strong>で<strong>業務用野菜</strong>・<strong>旬の野菜</strong>をお届けする<strong>野菜卸会社</strong>として、時間厳守とQC選別を徹底しています。`,
+  `<strong>${namaLokasi}</strong>への<strong>野菜卸</strong>・<strong>野菜仕入れ</strong>供給は、チパナス＆プンチャック高原の生産者ネットワークに支えられています。`,
+  `<strong>${namaLokasi}</strong>の<strong>飲食店</strong>・<strong>レストラン</strong>・<strong>スーパー</strong>・<strong>八百屋</strong>の基準に応える<strong>業務用野菜配送</strong>を運用しています。`,
+  `<strong>${namaLokasi}</strong>の<strong>有機野菜</strong>・<strong>オーガニック野菜</strong>・<strong>無農薬野菜</strong>や<strong>業務用野菜</strong>の仕入れは<strong>CV Green Fresh Cipanas</strong>にお任せください。`,
 ];
 const aBody = [
-  " ホテル、カフェ、レストラン、病院、工場給食などの毎日の需要に安定した品質で対応します。",
-  " 葉物野菜、きのこ、根菜、香辛料などの各品目は、出荷前に一次QC選別を行っています。",
-  " Grade Aの基準は、プロの調理現場や医療・福祉施設の厨房基準を想定して整えています。",
-  " 毎日の配送便は早朝に出発し、厨房の仕込み開始に合わせた納品を目指します。",
-  " 新鮮さの基準を満たさない品目については100%返品保証で対応し、現場の安心を支えます。",
-  " 生産者グループとの直接連携により、卸売価格の安定化を図っています。",
-  " 低温管理（コールドチェーン）を意識した運用で、水分抜けや減量を抑えます。",
-  " 会社請求書などの書類対応も整え、法人経理の事務手続きをサポートします。",
-  " 登録法人向けには7日サイト（TOP 7）の支払い条件も用意し、資金繰りに配慮しています。",
-  " 64品目以上の青果を取り揃え、厨房で求められるサイズや用途に合わせた供給に対応します。"
+  " キャベツ、玉ねぎ、じゃがいも、サツマイモ、ニンニク、レタス、ほうれん草、小松菜、トマト、アスパラガスなど幅広い品目を扱います。",
+  " 業務用野菜、野菜卸、野菜仕入れ、青果仕入れの各品目は、出荷前にGrade Aの一次QC選別を行っています。",
+  " 旬の野菜、今旬の野菜、有機野菜・オーガニック野菜、無農薬野菜など、現場のメニューや仕入れ基準に合わせて供給します。",
+  " 毎日の業務用野菜配送・青果配達は早朝に出発し、厨房や店舗の仕込み開始に合わせた納品を目指します。",
+  " 鮮度基準を満たさない品目については100%返品保証で対応し、飲食店やホテルの安心を支えます。",
+  " 最低注文金額Rp 1.500.000と登録法人向け7日サイト（TOP 7）により、仕入れと資金繰りをサポートします。",
 ];
 const aEnd = [
-  ` ${namaLokasi}での業務用青果調達はCV Green Fresh Cipanasにご相談ください。`,
-  ` ${namaLokasi}において、鮮度・納品安定性・対応力を大切にしています。`,
-  ` ${namaLokasi}エリア向けの卸売価格表については本日お問い合わせください。`,
-  ` Grade Aの青果供給で、${namaLokasi}のキッチン運営をサポートします。`,
-  ` B2B仕入れの仕組みで、${namaLokasi}の厨房原価管理を効率化します。`,
-  ` ${namaLokasi}で日々の青果仕入れを任せていただける法人パートナー様をお待ちしています。`,
-  ` ${namaLokasi}の商業キッチンや医療・給食施設の運営を支えます。`,
-  ` WhatsAppでの直接注文に対応し、担当窓口がご案内します。`,
-  ` 葉の鮮度、根菜の歯ごたえ、清潔な取り扱いを徹底して${namaLokasi}へ届けます。`,
-  ` CV Green Fresh Cipanasは${namaLokasi}の青果サプライヤーとしてお役に立ちます。`
+  ` ${namaLokasi}での野菜卸・業務用野菜仕入れはCV Green Fresh Cipanasにご相談ください。`,
+  ` ${namaLokasi}において、野菜卸・旬の野菜・業務用配送の安定性を大切にしています。`,
+  ` ${namaLokasi}エリア向けの野菜卸・仕入れ見積もりについては本日お問い合わせください。`,
+  ` Grade Aの野菜卸・業務用野菜仕入れで、${namaLokasi}のキッチン・店舗運営をサポートします。`,
+  ` 法人B2B仕入れの仕組みで、${namaLokasi}の飲食店・ホテル・スーパーの原価管理を支えます。`,
+  ` CV Green Fresh Cipanasは${namaLokasi}の野菜卸・青果仕入れパートナーとしてお役に立ちます。`,
 ];
 const aboutTexts = buildSpinVariations(hash, aStart, aBody, aEnd, (a, b, c) => `${a}${b}${c}`);
 
 const selectedTitle = titles[hash % titles.length];
 const selectedDescription = descriptions[hash % descriptions.length];
 
-// ヒーローバッジ＆テキスト
+// ヒーローバッジ＆テキスト（バリエーション拡充）
 const heroBadges = [
-  `${namaLokasi}エリア向けB2B供給拠点`,
-  `${namaLokasi}の新鮮青果ディストリビューター`,
-  `${namaLokasi}のデイリー供給パートナー`,
-  `チパナス農園から${namaLokasi}へ供給`,
-  `${namaLokasi}向け定期配送サービス`,
+  `${namaLokasi}向け野菜卸・業務用野菜仕入れ`,
+  `${namaLokasi}の旬の野菜・青果仕入れ拠点`,
+  `${namaLokasi}のB2B野菜卸・業務用配送`,
+  `チパナス直送・${namaLokasi}向け野菜卸`,
+  `${namaLokasi}の飲食店・レストラン向け野菜仕入れ`,
+  `${namaLokasi}向け有機・無農薬・業務用野菜`,
 ];
 const selectedHeroBadge = heroBadges[(hash + 1) % heroBadges.length];
 const selectedAbout = aboutTexts[hash % aboutTexts.length];
 
 // 追加セクション1（物流・ルート）
 const logisticNotes = [
-  `${namaLokasi}向けの配送はチパナス農園拠点から早朝に出発し、保冷・低温管理を意識した車両で運ぶことで、葉物野菜やきんこの鮮度を保ったまま${namaLokasi}の厨房へ届けます。`,
-  `CV Green Freshの配送ルートは${namaLokasi}の主要エリアをカバーし、ホテルやレストランの仕込み時間帯に合わせた納品スケジュールを調整しています。`,
-  `プンチャック・チパナス高原から${namaLokasi}の商業エリアまでコールドチェーン管理を取り入れ、重量減を抑えながら野菜のシャキッとした状態を保ちます。`,
-  `${namaLokasi}の道路事情に慣れたドライバーが担当し、納品時は検収担当者やキッチンスタッフへ丁寧に引き渡します。`,
+  `${namaLokasi}向けの野菜卸・業務用野菜配送はチパナス拠点から早朝に出発し、鮮度を保ったまま${namaLokasi}の厨房や店舗へ届けます。`,
+  `CV Green Freshの業務用野菜配達ルートは${namaLokasi}の主要エリアをカバーし、飲食店・レストラン・ホテルの仕込み時間に合わせた納品を調整しています。`,
+  `チパナス・プンチャック高原から${namaLokasi}の商業エリアへ旬の野菜・青果を運び、重量減を抑えながら鮮度を維持します。`,
+  `${namaLokasi}のルートに慣れた配送体制で、キャベツ・玉ねぎ・じゃがいも・サツマイモなどの野菜仕入れを確実にお届けします。`,
 ];
 const selectedLogisticNote = logisticNotes[hash % logisticNotes.length];
 
 // 追加セクション2（HoReCa・厨房仕様）
 const horekaNotes = [
-  `${namaLokasi}のホテル厨房やレストラン向けのご希望サイズ・選別条件については、チパナスのQCチームと直接調整が可能です。`,
-  `${namaLokasi}の病院・工場ケータリング・社員食堂のご担当者様向けに、安定した価格提案と公式請求書の発行に対応しています。`,
-  `${namaLokasi}のカフェや飲食店様から、サイズ感や清潔さを評価いただき、日々の野菜・香味野菜の仕入れにご利用いただいています。`,
+  `${namaLokasi}の飲食店・レストラン・ホテル向け業務用野菜・カット野菜のご希望仕様は、チパナスのQCチームと直接調整が可能です。`,
+  `${namaLokasi}のスーパー・八百屋・病院・工場ケータリングのご担当者様向けに、安定した野菜卸価格と公式請求書の発行に対応しています。`,
+  `${namaLokasi}の飲食・宿泊施設様から、旬の野菜や有機・無農薬野菜の鮮度と安定供給を評価いただき、日々の野菜仕入れにご利用いただいています。`,
 ];
 const selectedHorekaNote = horekaNotes[(hash + 2) % horekaNotes.length];
 
@@ -257,8 +243,8 @@ const highlightTermin = [
 ];
 const highlightQC = [
   `Grade A QC`,
-  `Grade A 選別`,
-  `Grade A 品質`,
+  `旬の野菜・Grade A`,
+  `野菜卸・QC選別`,
 ];
 const selectedMinOrder = highlightMinimalOrder[hash % highlightMinimalOrder.length];
 const selectedTermin = highlightTermin[(hash + 1) % highlightTermin.length];
@@ -266,107 +252,129 @@ const selectedQC = highlightQC[(hash + 2) % highlightQC.length];
 
 // ビジョン＆ミッション
 const visionTexts = [
-  `${namaLokasi}において、ホテル・レストラン・食品ビジネスから信頼される青果サプライ・流通ネットワークを目指します。`,
-  `${namaLokasi}の飲食・医療・福祉ビジネス向けに、透明性が高く安定的で効率的な生鮮食材サプライチェーンを構築します。`,
-  `${namaLokasi}の法人向け厨房や施設へGrade Aの新鮮野菜を届けるパートナーとして貢献します。`,
-  `${namaLokasi}のデイリー青果供給において、鮮度と時間厳守を軸とした高い基準を築きます。`,
-  `プンチャック高原の収穫物を、${namaLokasi}のプロフェッショナルキッチンやHoReCa現場へ直接つなぎます。`,
+  `${namaLokasi}において、野菜卸・業務用野菜仕入れで飲食店・ホテル・レストラン・スーパーから信頼される青果サプライヤーを目指します。`,
+  `${namaLokasi}の飲食・小売・医療・福祉ビジネス向けに、旬の野菜と業務用野菜を安定供給する青果流通ネットワークを構築します。`,
+  `${namaLokasi}の法人向け厨房・八百屋・ケータリングへGrade Aの新鮮野菜・有機野菜を届ける野菜卸パートナーとして貢献します。`,
+  `${namaLokasi}のデイリー野菜仕入れ・青果仕入れにおいて、鮮度と納品安定性を軸とした高い基準を築きます。`,
+  `チパナス・プンチャックの収穫物を、${namaLokasi}の業務用キッチン・飲食店・スーパーへ直接つなぎます。`,
 ];
 const selectedVision = visionTexts[hash % visionTexts.length];
 
 const visionHeaders = [
-  `${namaLokasi}向け基本ビジョン`,
-  `${namaLokasi}における企業ビジョン`,
-  `${namaLokasi}へのビジョン方針`,
+  `${namaLokasi}向け野菜卸ビジョン`,
+  `${namaLokasi}における青果供給ビジョン`,
+  `${namaLokasi}へのB2Bビジョン方針`,
 ];
 const selectedVisionHeader = visionHeaders[(hash + 3) % visionHeaders.length];
 
 const missionTexts = [
   [
-    `チパナスから${namaLokasi}へGrade Aの新鮮な収穫品をお届けします。`,
-    `厨房運営の効率化につながる定期配送スケジュールを維持します。`,
+    `チパナスから${namaLokasi}へ旬の野菜・Grade Aの野菜卸品目をお届けします。`,
+    `飲食店・レストラン・スーパーの仕入れを支える定期配送スケジュールを維持します。`,
     `迅速な窓口対応と100%返品保証で安心をサポートします。`,
   ],
   [
-    `柔軟なB2B注文対応を通じて長期的な取引関係を築きます。`,
-    `7日サイト（TOP）を含む取引条件と卸売価格を提供します。`,
-    `年間を通じて幅広い青果品目の在庫確保に努めます。`,
+    `柔軟なB2B野菜仕入れ対応を通じて長期的な取引関係を築きます。`,
+    `7日サイト（TOP）を含む取引条件と法人向け野菜卸価格を提供します。`,
+    `キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草など幅広い在庫を確保します。`,
   ],
   [
-    `${namaLokasi}への出荷前に一次品質管理（QC）を徹底します。`,
-    `飲食パートナーの原価管理を支える安定した供給価格を目指します。`,
-    `青果配送に適した車両と体制で確実な納品を行います。`,
+    `${namaLokasi}への出荷前にGrade Aの一次品質管理（QC）を徹底します。`,
+    `飲食店・ホテル・ケータリングの原価管理を支える安定した野菜仕入れ価格を目指します。`,
+    `業務用野菜配送・青果配達に適した体制で確実な納品を行います。`,
   ],
   [
-    `公式窓口を通じたわかりやすい注文フローを提供します。`,
-    `チパナス農園からの鮮度を大切にし、保存料に頼らない品質を守ります。`,
-    `${namaLokasi}のパートナー様の資金繰りに配慮した支払い方法を用意します。`,
+    `公式WhatsAppを通じたわかりやすい野菜卸・仕入れ注文フローを提供します。`,
+    `旬の野菜や有機・無農薬野菜の鮮度を大切にし、日々の仕入れ品質を守ります。`,
+    `${namaLokasi}の法人パートナー様の資金繰りに配慮した支払い条件を用意します。`,
   ],
 ];
 const selectedMissions = missionTexts[(hash + 1) % missionTexts.length];
 
 const missionFooters = [
-  `青果配送専用の車両・体制でサポートします。`,
-  `チパナス農園拠点から一元管理で出荷します。`,
-  `${namaLokasi}エリア向けの定期ルートで配送します。`,
+  `業務用野菜配送・青果卸の体制でサポートします。`,
+  `チパナス拠点から野菜卸・仕入れを一元管理で出荷します。`,
+  `${namaLokasi}エリア向けの定期ルートで野菜を配送します。`,
 ];
 const selectedMissionFooter = missionFooters[(hash + 2) % missionFooters.length];
 
-// カタログセクション見出し
+// カタログセクション見出し（バリエーション拡充）
 const catalogSubtitles = [
-  `商品カタログ`,
-  `青果リスト`,
-  `B2B取扱品目`,
-  `農園フレッシュ一覧`,
+  `野菜卸・業務用カタログ`,
+  `旬の野菜・青果リスト`,
+  `野菜仕入れ・B2B品目`,
+  `業務用野菜・農園フレッシュ一覧`,
 ];
 const catalogTitles = [
-  `取扱新鮮青果リスト`,
-  `厳選Grade A野菜ラインナップ`,
-  `${namaLokasi}向け厨房食材カタログ`,
-  `${namaLokasi}向けデイリー青果在庫`,
+  `${namaLokasi}向け野菜卸・新鮮青果リスト`,
+  `${namaLokasi}の業務用野菜・旬の野菜ラインナップ`,
+  `${namaLokasi}向け野菜仕入れ・厨房食材カタログ`,
+  `${namaLokasi}向け青果仕入れ・デイリー在庫`,
 ];
 const catalogDescs = [
-  `品目を選んで「追加」を押すと、注文フォームに品目が反映されます。`,
-  `取扱中の新鮮野菜を探して、注文フォームへ追加できます。`,
-  `厨房に必要な品目を選んで注文フォームへお進みください。`,
+  `キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガスなどから選び「追加」を押すと注文フォームに反映されます。`,
+  `野菜卸・業務用野菜仕入れ向けの品目を探して、注文フォームへ追加できます。`,
+  `飲食店・レストラン・スーパー・ホテルに必要な品目を選んで注文フォームへお進みください。`,
 ];
 const selectedCatalogSub = catalogSubtitles[hash % catalogSubtitles.length];
 const selectedCatalogTitle = catalogTitles[(hash + 1) % catalogTitles.length];
 const selectedCatalogDesc = catalogDescs[(hash + 2) % catalogDescs.length];
 
-// 注文フォーム見出し
+// 注文フォーム見出し（バリエーション拡充）
 const orderFormSubtitles = [
-  `注文フォーム — ${namaLokasi}`,
-  `直接注文 — ${namaLokasi}`,
-  `B2B供給フォーム — ${namaLokasi}`,
+  `野菜卸・仕入れ注文 — ${namaLokasi}`,
+  `業務用野菜フォーム — ${namaLokasi}`,
+  `B2B青果仕入れフォーム — ${namaLokasi}`,
 ];
 const orderFormTitles = [
-  `WhatsApp注文フォーム`,
-  `青果注文のご相談・送信`,
-  `野菜注文フォーム（${namaLokasi}）`,
+  `WhatsApp野菜卸・仕入れ注文フォーム`,
+  `業務用野菜・青果仕入れのご相談`,
+  `${namaLokasi}向け野菜注文フォーム`,
 ];
 const orderFormDescs = [
-  `${namaLokasi}エリア向けの生鮮野菜注文をご入力いただけます。`,
-  `${namaLokasi}での厨房向け青果ニーズをご入力ください。`,
-  `下記項目をご入力のうえ、公式WhatsAppへ注文内容をお送りください。`,
+  `${namaLokasi}エリア向けの野菜卸・業務用野菜仕入れ注文をご入力いただけます。`,
+  `${namaLokasi}での飲食店・レストラン・スーパー向け野菜仕入れニーズをご入力ください。`,
+  `必要品目と数量をご入力のうえ、公式WhatsAppへ野菜卸・仕入れ注文をお送りください。`,
 ];
 const selectedOrderSub = orderFormSubtitles[hash % orderFormSubtitles.length];
 const selectedOrderTitle = orderFormTitles[(hash + 1) % orderFormTitles.length];
 const selectedOrderDesc = orderFormDescs[(hash + 2) % orderFormDescs.length];
 
-// FAQ見出し
+// FAQ見出し（バリエーション拡充）
 const faqTitles = [
-  `${namaLokasi}エリアのよくあるご質問`,
-  `${namaLokasi}向けサービス案内・FAQ`,
-  `${namaLokasi}の法人向け（B2B）よくある質問`,
+  `${namaLokasi}エリアの野菜卸・仕入れFAQ`,
+  `${namaLokasi}向け業務用野菜・青果案内`,
+  `${namaLokasi}の法人向け（B2B）野菜仕入れFAQ`,
 ];
 const faqDescs = [
-  `${namaLokasi}への新鮮野菜供給、最低注文金額、配送、お支払いに関するご案内です。`,
-  `${namaLokasi}での配送スケジュール、返品保証、支払い条件についてまとめています。`,
-  `${namaLokasi}での青果仕入れをご検討中の方向けの基本ガイドです。`,
+  `${namaLokasi}への野菜卸・業務用野菜配送、最低注文金額、7日サイト、お支払いに関するご案内です。`,
+  `${namaLokasi}での野菜仕入れスケジュール、返品保証、支払い条件についてまとめています。`,
+  `${namaLokasi}での野菜卸・青果仕入れをご検討中の飲食店・法人向けガイドです。`,
 ];
 const selectedFaqTitle = faqTitles[hash % faqTitles.length];
 const selectedFaqDesc = faqDescs[(hash + 1) % faqDescs.length];
+
+// ターゲットキーワード一覧（選択済みキーワードを整理）
+const targetKeywordsList = [
+  "野菜卸", "卸野菜", "野菜卸業者", "野菜卸会社", "野菜仲卸", "野菜仲卸業者",
+  "野菜仕入れ", "野菜の仕入れ", "仕入れ野菜", "野菜仕入れ業者", "青果仕入れ", "八百屋仕入れ",
+  "業務用野菜", "野菜業務用", "業務用野菜配送", "業務用野菜配達",
+  "飲食店野菜仕入れ", "レストラン野菜仕入れ", "スーパー野菜仕入れ",
+  "カット野菜業務用", "業務用カット野菜",
+  "旬の野菜", "野菜旬", "旬野菜", "今旬の野菜",
+  "オーガニック野菜", "有機野菜", "有機野菜宅配", "オーガニック野菜仕入れ",
+  "無農薬野菜卸", "無農薬野菜仕入れ",
+  "サツマイモ", "さつまいも旬", "サツマイモ仕入れ",
+  "かぼちゃ", "かぼちゃ旬",
+  "タマネギ", "玉ねぎ仕入れ", "玉ねぎ業務用", "業務用玉ねぎ",
+  "キャベツ", "春キャベツ", "キャベツ旬", "キャベツ業務用", "業務用キャベツ", "キャベツ仕入れ",
+  "ジャガイモ", "じゃがいも仕入れ", "じゃがいも業務用", "じゃがいも卸",
+  "ニンニク",
+  "トマト旬", "トマト卸", "ミニトマト業務用",
+  "アスパラ旬", "アスパラガス旬", "アスパラガス業務用",
+  "レタス仕入れ", "レタス業務用", "業務用レタス",
+  "ほうれん草業務用", "業務用ほうれん草", "小松菜仕入れ",
+];
 
 const companyData = {
   name: "CV Green Fresh Cipanas",
@@ -457,52 +465,52 @@ const formattedPhone = companyData?.waNumber
   : "+628123456789";
 
 const altTemplates = [
-  (p: string, c: string) => `${p}（${c}）Grade A — ${namaLokasi}向け新鮮野菜サプライヤー | CV Green Fresh Cipanas`,
-  (p: string, c: string) => `${namaLokasi}向け新鮮${p}（${c}）— チパナス農園のB2B青果供給`,
-  (p: string, c: string) => `${namaLokasi}のホテル・レストラン向け${p}卸 — Grade A`,
+  (p: string, c: string) => `${p}（${c}）Grade A — ${namaLokasi}向け野菜卸・業務用野菜仕入れ | CV Green Fresh Cipanas`,
+  (p: string, c: string) => `${namaLokasi}の業務用野菜・${p}（${c}）— 旬の野菜・青果仕入れ`,
+  (p: string, c: string) => `${namaLokasi}の飲食店・レストラン・スーパー向け${p}卸 — Grade A`,
 ];
 const buildProductAlt = (p: { name: string; category: string }) =>
   altTemplates[(hash + p.name.length) % altTemplates.length](p.name, p.category);
 
 const descTemplates = [
-  (p: string, c: string) => `CV Green Fresh CipanasのGrade A ${p}（${c}）。${namaLokasi}向け新鮮野菜サプライヤーとしてプンチャック・チパナス農園から供給し、ホテル・レストラン・病院・ケータリングに対応します。`,
-  (p: string, c: string) => `${namaLokasi}向け新鮮${p}の供給。Grade A基準の${c}青果を、HoReCa現場のニーズに合わせてお届けします。`,
-  (p: string, c: string) => `${namaLokasi}エリアの${p}卸供給。プンチャック・チパナス産の${c}品目を扱い、基準外品目には100%返品保証を適用します。`,
+  (p: string, c: string) => `CV Green Fresh CipanasのGrade A ${p}（${c}）。${namaLokasi}向け野菜卸・業務用野菜仕入れとして供給し、飲食店・レストラン・スーパー・ホテル・病院・ケータリングに対応します。`,
+  (p: string, c: string) => `${namaLokasi}向け業務用野菜・${p}の仕入れ供給。旬の野菜・Grade A基準の${c}青果を、現場のニーズに合わせてお届けします。`,
+  (p: string, c: string) => `${namaLokasi}エリアの${p}野菜卸・仕入れ供給。${c}品目を扱い、鮮度不良品には100%返品保証を適用します。`,
 ];
 const buildProductDescription = (p: { name: string; category: string }) =>
   descTemplates[(hash + p.name.length) % descTemplates.length](p.name, p.category);
 
 const faqs = [
   {
-    q: `CV Green Freshは${namaLokasi}へ毎日の青果配送に対応していますか？`,
-    a: `はい、${namaLokasi}のホテル、レストラン、病院、工場ケータリング向けに、朝の時間帯に合わせた定期配送でGrade Aの新鮮野菜を供給しています。`,
+    q: `CV Green Freshは${namaLokasi}へ毎日の野菜卸・業務用野菜配送に対応していますか？`,
+    a: `はい、${namaLokasi}の飲食店、レストラン、スーパー、八百屋、ホテル、病院、工場ケータリング向けに、業務用野菜や旬の野菜を定期配送で供給しています。`,
   },
   {
-    q: `${namaLokasi}エリアの法人向け（B2B）最低注文金額（MOV）はいくらですか？`,
-    a: `${namaLokasi}への配送における最低注文金額はRp 1,500,000です。登録法人パートナー様向けに7日サイト（TOP 7）の支払い条件もご用意しています。`,
+    q: `${namaLokasi}エリアの野菜卸・野菜仕入れにおける最低注文金額（MOV）はいくらですか？`,
+    a: `${namaLokasi}への野菜卸・仕入れにおける最低注文金額はRp 1.500.000です。登録法人パートナー様向けに7日サイト（TOP 7）の支払い条件もご用意しています。`,
   },
   {
-    q: `拠点から${namaLokasi}までの配送はどのように行われますか？`,
-    a: `チパナス拠点から定期スケジュールに沿って専用車両で出荷し、${namaLokasi}のご指定先へ直接お届けします。`,
+    q: `${namaLokasi}への業務用野菜配送・青果配達はどのように行われますか？`,
+    a: `チパナス拠点から定期スケジュールに沿って出荷し、${namaLokasi}のご指定先へ直接お届けします。`,
   },
   {
     q: `${namaLokasi}で受け取った際に鮮度基準を満たさない場合の返品保証はありますか？`,
     a: `はい、Grade A基準を満たさない品目については100%返品保証の対象となります。受領後24時間以内にご連絡ください。`,
   },
   {
-    q: `${namaLokasi}向け注文で在庫対応している品目にはどのようなものがありますか？`,
-    a: `葉物野菜、きのこ類、根菜類、香辛料・香味野菜、豆類、果実・野菜類など、Grade A品質の${products.length}品目以上を取り扱っています。`,
+    q: `${namaLokasi}の野菜仕入れで対応している旬の野菜や主要品目にはどのようなものがありますか？`,
+    a: `キャベツ、玉ねぎ、じゃがいも、サツマイモ、ニンニク、レタス、ほうれん草、小松菜、トマト、アスパラガス、きのこ類、有機・無農薬野菜など${products.length}品目以上を取り扱っています。`,
   },
   {
     q: `CV Green Freshで利用できる支払い方法を教えてください。`,
-    a: `日々の銀行振込（公式BCA口座 1978400999 名義：Green Fresh Cipanas）のほか、条件を満たす法人取引先様向けの7日サイトに対応しています。`,
+    a: `日々の銀行振込（公式BCA口座 1978400999 名義：Green Fresh Cipanas）のほか、条件を満たす法人取引先様向けの7日サイト（TOP 7）に対応しています。`,
   },
   {
-    q: `${namaLokasi}の新規取引先でもトライアル注文は可能ですか？`,
-    a: `可能です。${namaLokasi}の新規B2B取引先様向けに、最低注文金額Rp 1,500,000・初回現金または当日銀行振込条件でのトライアル注文を受け付けています。`,
+    q: `${namaLokasi}の新規取引先でも野菜仕入れ・トライアル注文は可能ですか？`,
+    a: `可能です。${namaLokasi}の新規B2B取引先様向けに、最低注文金額Rp 1.500.000・初回現金または当日銀行振込条件でのトライアル注文を受け付けています。`,
   },
   {
-    q: `${namaLokasi}での取引に公式の請求書は発行されますか？`,
+    q: `${namaLokasi}での野菜卸・仕入れ取引に公式の請求書は発行されますか？`,
     a: `はい。すべてのB2B取引に会社の公式請求書を発行しており、要件に応じて税務関連書類の対応も可能です。`,
   },
 ];
@@ -557,7 +565,7 @@ const jsonLdSchema = {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "ホーム", "item": `${siteUrl}/ja/` },
         { "@type": "ListItem", "position": 2, "name": "対応エリア", "item": `${siteUrl}/ja/wilayah/` },
-        { "@type": "ListItem", "position": 3, "name": `${namaLokasi}向け新鮮野菜サプライヤー`, "item": pageUrl },
+        { "@type": "ListItem", "position": 3, "name": selectedTitle, "item": pageUrl },
       ],
     },
     {
@@ -581,7 +589,7 @@ const jsonLdSchema = {
           "closes": "17:00",
         },
       ],
-      "description": `${namaLokasi}のホテル、レストラン、病院、工場向けGrade A新鮮野菜サプライヤー・卸業者。100%返品保証、7日サイト、定期配送対応。`,
+      "description": `${namaLokasi}の飲食店、レストラン、スーパー、八百屋、ホテル、病院、工場向け野菜卸・業務用野菜仕入れ・旬の野菜サプライヤー。100%返品保証、7日サイト、定期配送対応。`,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Kp. Kayumanis, RT 001 / RW 006, Kel. Sukatani",
@@ -603,7 +611,7 @@ const jsonLdSchema = {
       "parentOrganization": { "@id": `${siteUrl}/#organization` },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": `${namaLokasi}向け新鮮野菜カタログ`,
+        "name": `${namaLokasi}向け野菜卸・業務用野菜カタログ`,
         "numberOfItems": products.length,
         "itemListElement": products.map((p, idx) => ({
           "@type": "Offer",
@@ -619,7 +627,7 @@ const jsonLdSchema = {
             "@type": "PriceSpecification",
             "priceCurrency": "IDR",
             "valueAddedTaxIncluded": false,
-            "description": "法人向け（B2B）卸売価格 — 最新見積もりはお問い合わせください",
+            "description": "法人向け（B2B）野菜卸・仕入れ価格 — 最新見積もりはお問い合わせください",
           },
           "itemOffered": {
             "@type": "Product",
@@ -641,7 +649,7 @@ const jsonLdSchema = {
               "@type": "Review",
               "author": {
                 "@type": "Organization",
-                "name": `${namaLokasi}のホテル・レストランご担当者様`
+                "name": `${namaLokasi}の飲食店・ホテル・レストランご担当者様`
               },
               "datePublished": "2025-01-15",
               "reviewRating": {
@@ -650,7 +658,7 @@ const jsonLdSchema = {
                 "bestRating": "5",
                 "worstRating": "1"
               },
-              "reviewBody": `CV Green Freshの${p.name}は鮮度が安定しており、${namaLokasi}での厨房運営に必要なタイミングで届いています。`
+              "reviewBody": `CV Green Freshの${p.name}は鮮度と野菜卸品質が安定しており、${namaLokasi}での仕入れ・厨房運営に必要なタイミングで届いています。`
             },
             "offers": {
               "@type": "Offer",
@@ -666,7 +674,7 @@ const jsonLdSchema = {
                 "@type": "PriceSpecification",
                 "priceCurrency": "IDR",
                 "valueAddedTaxIncluded": false,
-                "description": "法人向け（B2B）卸売価格 — 最新見積もりはお問い合わせください",
+                "description": "法人向け（B2B）野菜卸・仕入れ価格 — 最新見積もりはお問い合わせください",
               },
               "shippingDetails": {
                 "@type": "OfferShippingDetails",
@@ -728,13 +736,13 @@ const jsonLdSchema = {
     {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
-      "name": `${namaLokasi}向け法人青果供給サービス`,
-      "serviceType": "B2B Fresh Vegetable Supply",
+      "name": `${namaLokasi}向け野菜卸・業務用野菜仕入れサービス`,
+      "serviceType": "野菜卸・野菜仕入れ・業務用野菜配送",
       "provider": { "@id": `${pageUrl}#localbusiness` },
       "areaServed": { "@type": "City", "name": namaLokasi },
       "audience": {
         "@type": "BusinessAudience",
-        "audienceType": "ホテル, レストラン, 病院, 工場ケータリング",
+        "audienceType": "飲食店, レストラン, スーパー, 八百屋, ホテル, 病院, 工場ケータリング",
       },
     },
     {
@@ -776,15 +784,15 @@ const jsonLdSchema = {
     <meta name="revisit-after" content="7 days" />
 
     <!-- Keywords -->
-    <meta name="keywords" content={`野菜 サプライヤー ${namaLokasi.toLowerCase()}, 青果 卸 ${namaLokasi.toLowerCase()}, ホテル 野菜 仕入れ ${namaLokasi.toLowerCase()}, レストラン 青果 卸 ${namaLokasi.toLowerCase()}, 病院 食材 供給 ${namaLokasi.toLowerCase()}, ケータリング 野菜, grade a 野菜, b2b 青果, CV Green Fresh Cipanas`} />
+    <meta name="keywords" content={[...targetKeywordsList, namaLokasi, `${namaLokasi} 野菜卸`, `${namaLokasi} 野菜仕入れ`, `${namaLokasi} 業務用野菜`, "CV Green Fresh Cipanas"].join(", ")} />
 
     <!-- Geo SEO -->
     <meta name="geo.region" content="ID-JB" />
     <meta name="geo.placename" content={namaLokasi} />
     <meta name="geo.position" content="-6.7444817;107.0236364" />
     <meta name="ICBM" content="-6.7444817, 107.0236364" />
-    <meta name="DC.title" content={`${namaLokasi}向け新鮮野菜サプライヤー`} />
-    <meta name="DC.subject" content="新鮮野菜サプライヤー, 青果卸, B2B" />
+    <meta name="DC.title" content={selectedTitle} />
+    <meta name="DC.subject" content="野菜卸, 野菜仕入れ, 業務用野菜, 旬の野菜, 有機野菜, 青果仕入れ" />
     <meta name="DC.coverage" content={namaLokasi} />
     <meta name="DC.language" content="ja" />
 
@@ -804,14 +812,14 @@ const jsonLdSchema = {
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${namaLokasi}向け新鮮野菜サプライヤー — CV Green Fresh Cipanas`} />
+    <meta property="og:image:alt" content={selectedTitle} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={selectedTitle} />
     <meta name="twitter:description" content={selectedDescription} />
     <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
-    <meta name="twitter:image:alt" content={`${namaLokasi}向け新鮮野菜サプライヤー`} />
+    <meta name="twitter:image:alt" content={selectedTitle} />
 
     <!-- Performance hint -->
     <link rel="preconnect" href="https://www.google.com" />
@@ -840,10 +848,10 @@ const jsonLdSchema = {
 
       <div class="flex flex-col sm:flex-row justify-center gap-5 mt-8">
         <a href="#order-form" class="px-8 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-xl transition-all duration-300 hover:scale-105 hover:bg-emerald-300 text-center">
-          注文フォーム（{namaLokasi}）
+          野菜仕入れ・注文フォーム（{namaLokasi}）
         </a>
         <a href="#katalog" class="px-8 py-4 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 text-center">
-          カタログを見る（{products.length}品目）
+          野菜卸カタログを見る（{products.length}品目）
         </a>
       </div>
     </div>
@@ -881,13 +889,13 @@ const jsonLdSchema = {
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 font-extrabold text-xs uppercase tracking-widest mb-4 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          <span>B2B供給への取り組み</span>
+          <span>野菜卸・B2B供給への取り組み</span>
         </div>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
           <span class="text-emerald-700">{namaLokasi}</span>向けビジョン＆ミッション
         </h2>
         <p class="text-slate-600 text-sm sm:text-base mt-3 font-normal leading-relaxed max-w-2xl mx-auto">
-          日々の青果供給における品質管理と安定納品を支える基本方針です。
+          日々の野菜卸・業務用野菜仕入れにおける品質管理と安定納品を支える基本方針です。
         </p>
       </div>
 
@@ -912,7 +920,7 @@ const jsonLdSchema = {
           </div>
           <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-600 font-semibold flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-100 flex-shrink-0"></span>
-            <span>青果品質と日々の供給継続を重視します。</span>
+            <span>野菜卸・仕入れの鮮度と日々の供給継続を重視します。</span>
           </div>
         </div>
 
@@ -951,15 +959,15 @@ const jsonLdSchema = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm">
-          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🚚 配送ルートと納品体制</span>
-          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}への定期配送</h3>
+          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🚚 業務用野菜配送とルート</span>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}への定期配送・野菜卸</h3>
           <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedLogisticNote}</p>
         </div>
 
         <div class="bg-emerald-50/60 border border-emerald-100 p-8 rounded-3xl shadow-sm relative overflow-hidden">
           <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-200/40 rounded-full blur-3xl"></div>
-          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🏨 業務用キッチンの基準対応</span>
-          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}のHoReCaパートナー様へ</h3>
+          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block mb-2">🏨 業務用野菜・仕入れ基準対応</span>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-3">{namaLokasi}の飲食店・法人パートナー様へ</h3>
           <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-normal">{selectedHorekaNote}</p>
         </div>
       </div>
@@ -980,7 +988,7 @@ const jsonLdSchema = {
           <input
             type="text"
             id="search-input"
-            placeholder="野菜を検索（にんじん、きのこ、唐辛子など）"
+            placeholder="キャベツ、玉ねぎ、じゃがいも、サツマイモ、レタス、ほうれん草、トマトを検索..."
             class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 text-xs md:text-sm bg-slate-50 font-medium"
             aria-label="野菜商品を検索"
           />
@@ -1090,7 +1098,7 @@ const jsonLdSchema = {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="form-nama" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">法人名・店舗名・ホテル名 *</label>
-              <input type="text" id="form-nama" required placeholder={`${namaLokasi}の法人名・店舗名`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
+              <input type="text" id="form-nama" required placeholder={`${namaLokasi}の法人名・飲食店・店舗名`} class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm bg-slate-50/80 text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all" />
             </div>
             <div>
               <label for="form-alamat" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{namaLokasi}の納品先住所 *</label>
@@ -1114,11 +1122,11 @@ const jsonLdSchema = {
 
           <div>
             <label for="form-komoditas" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">ご希望品目・数量 (Kg/パック) *</label>
-            <textarea id="form-komoditas" rows="4" required placeholder="- スイートキャロット: 50 Kg&#10;- ディエン産じゃがいも: 30 Kg" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm font-mono bg-slate-50/80 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"></textarea>
+            <textarea id="form-komoditas" rows="4" required placeholder="- キャベツ（業務用）: 50 Kg&#10;- 玉ねぎ: 30 Kg&#10;- じゃがいも: 40 Kg" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 text-xs md:text-sm font-mono bg-slate-50/80 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition-all"></textarea>
           </div>
 
           <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 transition-all duration-300 hover:scale-[1.01] hover:from-emerald-500 hover:to-teal-500 cursor-pointer flex items-center justify-center gap-2">
-            <span>{namaLokasi}の注文をWhatsAppで送信 ({companyData.phone})</span>
+            <span>{namaLokasi}の野菜卸・仕入れ注文をWhatsAppで送信 ({companyData.phone})</span>
           </button>
         </form>
       </div>
@@ -1167,7 +1175,7 @@ const jsonLdSchema = {
         <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
           <div class="mb-4 px-2">
             <h3 class="font-extrabold text-slate-900 text-lg md:text-xl">拠点・農園所在地</h3>
-            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — パチェット・チアンジュール青果サプライヤー</p>
+            <p class="text-xs text-slate-500 font-medium">CV Green Fresh Cipanas — パチェット・チアンジュール野菜卸・新鮮野菜サプライヤー</p>
           </div>
           <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-100 shadow-inner">
             <iframe
@@ -1178,7 +1186,7 @@ const jsonLdSchema = {
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
-              title={`CV Green Fresh Cipanas 所在地 — ${namaLokasi}向け新鮮野菜サプライヤー`}
+              title={`CV Green Fresh Cipanas 所在地 — ${namaLokasi}向け野菜卸・新鮮野菜サプライヤー`}
             ></iframe>
           </div>
         </div>
@@ -1223,7 +1231,7 @@ const jsonLdSchema = {
 
       <div class="mt-8 text-center">
         <a
-          href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`CV Green Fresh様、${namaLokasi}向けの青果供給についてお問い合わせします。`)}`}
+          href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`CV Green Fresh様、${namaLokasi}向けの野菜卸・野菜仕入れについてお問い合わせします。`)}`}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs md:text-sm shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 active:scale-95 transition-all"
@@ -1231,7 +1239,7 @@ const jsonLdSchema = {
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
           </svg>
-          <span>WhatsAppで担当者に相談</span>
+          <span>WhatsAppで野菜卸・仕入れを相談</span>
         </a>
       </div>
     </div>
@@ -1241,9 +1249,9 @@ const jsonLdSchema = {
   <section id="area-layanan-lain" class="py-12 md:py-16 bg-slate-900 text-white border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-6">
-        <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-wider block mb-1">B2B供給ネットワーク</span>
+        <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-wider block mb-1">野菜卸・B2B供給ネットワーク</span>
         <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          その他の対応エリア
+          その他の野菜卸・仕入れ対応エリア
         </h2>
       </div>
 
@@ -1254,7 +1262,7 @@ const jsonLdSchema = {
             <a
               href={`/ja/wilayah/${k.id}/`}
               class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm"
-              title={`${namaKotaLain}向け新鮮野菜サプライヤー`}
+              title={`${namaKotaLain}向け野菜卸・新鮮野菜サプライヤー`}
             >
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="text-emerald-400 text-sm">📍</span>
@@ -1298,7 +1306,7 @@ const jsonLdSchema = {
       </a>
 
       <a
-        href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`CV Green Fresh様、${namaLokasi}の青果について問い合わせます。`)}`}
+        href={`https://wa.me/${companyData.waNumber}?text=${encodeURIComponent(`CV Green Fresh様、${namaLokasi}の野菜卸・野菜仕入れについて問い合わせます。`)}`}
         target="_blank"
         rel="noopener noreferrer"
         class="flex flex-col items-center justify-center text-emerald-600 font-extrabold flex-1 min-w-0 py-1"
@@ -1392,7 +1400,7 @@ const jsonLdSchema = {
       const tgl = (document.getElementById('form-tanggal') as HTMLInputElement).value;
       const bayar = (document.getElementById('form-pembayaran') as HTMLSelectElement).value;
       const komoditas = (document.getElementById('form-komoditas') as HTMLTextAreaElement).value;
-      const message = `CV Green Fresh Cipanas様、${lokasi}向け青果注文のご連絡です：\n\n*法人名・店舗名:* ${nama}\n*納品先住所:* ${alamat}\n*納品希望日:* ${tgl}\n*お支払い:* ${bayar}\n\n*ご希望品目:*\n${komoditas}`;
+      const message = `CV Green Fresh Cipanas様、${lokasi}向け野菜卸・仕入れ注文のご連絡です：\n\n*法人名・店舗名:* ${nama}\n*納品先住所:* ${alamat}\n*納品希望日:* ${tgl}\n*お支払い:* ${bayar}\n\n*ご希望品目:*\n${komoditas}`;
       window.open(`https://wa.me/6287780937884?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
 
