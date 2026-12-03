@@ -220,7 +220,7 @@ export const COMMODITIES: CommodityItem[] = [
       id: {
         slug: "supplier-pisang",
         name: "Pisang",
-        title: "Supplier Pisang Grosir Segar (Cavendish, Kepok, Raja, Tanduk)",
+        title: "Supplier Pisang Premium Segar (Cavendish, Kepok, Raja, Tanduk)",
         metaDescription: "Supplier pisang segar rutin untuk hotel, katering, kafe, dan ritel. Menyediakan Pisang Cavendish, Kepok Kuning, Raja, dan Tanduk.",
         targetKeywords: ["supplier pisang cavendish", "supplier pisang kepok", "supplier pisang raja", "supplier pisang tanduk"],
         category: "Buah Lokal Harian",
