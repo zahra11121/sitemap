@@ -245,9 +245,10 @@ const buildProductDescription = (p: { name: string; category: string }) =>
 
 const offerPriceSpecification = {
   "@type": "PriceSpecification",
-  "priceCurrency": "IDR",
+  "price": "0",
+  "priceCurrency": "JPY",
   "valueAddedTaxIncluded": false,
-  "description": "B2B卸売価格（野菜卸・業務用仕入れ） — 最新見積もりは担当者までお問い合わせください"
+  "description": "B2B卸売価格（野菜卸・業務用仕入れ） — 最新見積もり（¥）は担当者までお問い合わせください"
 };
 
 const offerShippingDetails = {
@@ -255,7 +256,7 @@ const offerShippingDetails = {
   "shippingRate": {
     "@type": "MonetaryAmount",
     "value": "0",
-    "currency": "IDR"
+    "currency": "JPY"
   },
   "shippingDestination": {
     "@type": "DefinedRegion",
@@ -343,8 +344,8 @@ const jsonLdSchema = {
       "telephone": formattedPhone,
       "email": companyData.email,
       "taxID": companyData.npwp,
-      "priceRange": "Rp",
-      "currenciesAccepted": "IDR",
+      "priceRange": "¥",
+      "currenciesAccepted": "JPY",
       "paymentAccepted": "現金, 銀行振込, 7日間支払サイト (TOP)",
       "description": "チパナス＆プンチャックの地元農家から直送する旬の新鮮野菜、有機・無農薬野菜、業務用野菜（キャベツ・玉ねぎ・じゃがいも・サツマイモ・レタス・ほうれん草・トマト・アスパラガス・きのこ類・香辛料）の野菜卸・青果仕入れB2Bサプライヤー。",
       "address": {
@@ -380,7 +381,8 @@ const jsonLdSchema = {
         "itemListElement": products.map((p) => ({
           "@type": "Offer",
           "url": pageUrl,
-          "priceCurrency": "IDR",
+          "price": "0",
+          "priceCurrency": "JPY",
           "priceValidUntil": "2030-12-31",
           "validFrom": "2025-01-01",
           "availability": "https://schema.org/InStock",
@@ -423,7 +425,8 @@ const jsonLdSchema = {
             "offers": {
               "@type": "Offer",
               "url": pageUrl,
-              "priceCurrency": "IDR",
+              "price": "0",
+              "priceCurrency": "JPY",
               "priceValidUntil": "2030-12-31",
               "validFrom": "2025-01-01",
               "availability": "https://schema.org/InStock",
