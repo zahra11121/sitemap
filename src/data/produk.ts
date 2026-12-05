@@ -828,10 +828,10 @@ export const COMMODITIES: CommodityItem[] = [
     translations: {
       id: {
         slug: "supplier-buah-impor",
-        name: "Buah Impor",
-        title: "Supplier & Distributor Buah Impor Segar Premium (Apel, Anggur, Pir, Sunkist)",
+        name: "Buah Import",
+        title: "Supplier & Distributor Buah Import Segar Premium (Apel, Anggur, Pir, Sunkist)",
         metaDescription: "Distributor dan supplier buah impor segar grade premium untuk supermarket, hotel, restoran, dan toko buah. Stok rutin Apel Fuji, Anggur, Pir, dan Sunkist.",
-        targetKeywords: ["supplier buah import", "distributor buah impor"],
+        targetKeywords: ["supplier buah import", "distributor buah import"],
         category: "Buah Impor & Premium",
         varieties: [
           { name: "Apel Fuji & Apel Merah (USA / China)", grade: "Karton 15–18 kg (Size 80, 100, 113)", character: "Tekstur renyah, manis segar, warna merah merata, standar ritel & parcel hotel" },
