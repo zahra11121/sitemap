@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import kotaData from '../../data/gabungan.json';
 
 const siteUrl = "https://greenfresh.co.id";
-const pageUrl = `${siteUrl}/wilayah/`;
-const enUrl = `${siteUrl}/en/wilayah/`;
-const jaUrl = `${siteUrl}/ja/wilayah/`;
+const pageUrl = `${siteUrl}/kota/`;
+const enUrl = `${siteUrl}/en/kota/`;
+const jaUrl = `${siteUrl}/ja/kota/`;
 
 const pageTitle = "Area Layanan Supplier Sayur — CV Green Fresh Cipanas";
 const pageDescription = "Direktori area layanan pasokan sayur mayur segar B2B CV Green Fresh Cipanas di berbagai kota dan wilayah.";
@@ -148,7 +148,7 @@ function getUniqueDescription(id: string, namaLokasi: string) {
               <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-slate-400">Termin TOP 7 Hari</span>
                 <a
-                  href={`/wilayah/${item.id}/`}
+                  href={`/kota/${item.id}/`}
                   class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-600 hover:text-emerald-700 group-hover:translate-x-1 transition-all"
                 >
                   <span>Lihat Layanan</span>
