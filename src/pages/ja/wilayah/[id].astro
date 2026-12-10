@@ -459,9 +459,9 @@ const products: { name: string; aliases: string; category: string; image: ImageM
 const categories = ['すべて', ...new Set(products.map(p => p.category))];
 
 const siteUrl = "https://greenfresh.co.id";
-const idPageUrl = `${siteUrl}/service/${item.id}/`;
-const pageUrl = `${siteUrl}/ja/service/${item.id}/`;
-const enPageUrl = `${siteUrl}/en/service/${item.id}/`;
+const idPageUrl = `${siteUrl}/wilayah/${item.id}/`;
+const pageUrl = `${siteUrl}/ja/wilayah/${item.id}/`;
+const enPageUrl = `${siteUrl}/en/wilayah/${item.id}/`;
 
 const formattedPhone = companyData?.waNumber
   ? `+${companyData.waNumber.replace(/\D/g, "")}`
@@ -633,7 +633,7 @@ const jsonLdSchema = {
       "@id": `${pageUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "ホーム", "item": `${siteUrl}/ja/` },
-        { "@type": "ListItem", "position": 2, "name": "対応エリア", "item": `${siteUrl}/ja/service/` },
+        { "@type": "ListItem", "position": 2, "name": "対応エリア", "item": `${siteUrl}/ja/wilayah/` },
         { "@type": "ListItem", "position": 3, "name": selectedTitle, "item": pageUrl },
       ],
     },
@@ -1280,7 +1280,7 @@ const jsonLdSchema = {
           const namaKotaLain = k.lokasi.charAt(0).toUpperCase() + k.lokasi.slice(1);
           return (
             <a
-              href={`/ja/service/${k.id}/`}
+              href={`/ja/wilayah/${k.id}/`}
               class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm"
               title={`${namaKotaLain}向け野菜卸・新鮮野菜供給元`}
             >
