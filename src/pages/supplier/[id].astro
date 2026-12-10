@@ -273,9 +273,9 @@ const products: { name: string; category: string; image: ImageMetadata; price?: 
 const categories = ['Semua', ...new Set(products.map(p => p.category))];
 
 const siteUrl = "https://greenfresh.co.id";
-const pageUrl = `${siteUrl}/layanan/${item.id}/`;
-const jaPageUrl = `${siteUrl}/ja/layanan/${item.id}/`;
-const enPageUrl = `${siteUrl}/en/layanan/${item.id}/`;
+const pageUrl = `${siteUrl}/supplier/${item.id}/`;
+const jaPageUrl = `${siteUrl}/ja/supplier/${item.id}/`;
+const enPageUrl = `${siteUrl}/en/supplier/${item.id}/`;
 
 const formattedPhone = companyData?.waNumber ? `+${companyData.waNumber.replace(/\D/g, "")}` : "+628123456789";
 
@@ -908,7 +908,7 @@ const jsonLdSchema = {
         {kotaLain.map((k) => {
           const namaKotaLain = k.lokasi.charAt(0).toUpperCase() + k.lokasi.slice(1);
           return (
-            <a href={`/layanan/${k.id}/`} class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm" title={`Supplier Sayuran Segar ${namaKotaLain}`}>
+            <a href={`/supplier/${k.id}/`} class="group bg-slate-800/80 hover:bg-emerald-700/30 border border-slate-700/70 hover:border-emerald-500/60 p-4 rounded-xl transition-all duration-200 flex items-center justify-between shadow-sm" title={`Supplier Sayuran Segar ${namaKotaLain}`}>
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="text-emerald-400 text-sm">📍</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-200 group-hover:text-emerald-300 truncate">{namaKotaLain}</span>
