@@ -203,7 +203,7 @@ const companyData = {
   bank: { name: "BCA", branch: "KCP Cipanas", accountName: "Green Fresh Cipanas", accountNumber: "1978400999" },
 };
 
-const products: { name: string; category: string; image: ImageMetadata }[] = [
+const products: { name: string; category: string; image: ImageMetadata; price?: number }[] = [
   { name: 'Asparagus', category: 'Sayuran Premium', image: Asparagus_7 },
   { name: 'Bawang Bombay', category: 'Bumbu & Rempah', image: Bawang_Bombay_9 },
   { name: 'Bawang Daun', category: 'Bumbu & Rempah', image: Bawang_Daun_3 },
@@ -303,6 +303,44 @@ const faqs = [
   { q: `Metode pembayaran apa saja yang diterima oleh CV Green Fresh?`, a: `Transfer harian ke BCA 1978400999 a/n Green Fresh Cipanas atau termin pembayaran 7 hari bagi mitra korporat.` },
 ];
 
+// Helper Offer agar "price" dan "priceSpecification.price" konsisten
+// Catatan: gunakan angka harga aktual/indikatif yang sesuai dengan kebijakan harga Anda.
+const buildOfferSchema = (priceValue: number = 1500000) => ({
+  "@type": "Offer",
+  "url": pageUrl,
+  "price": priceValue,
+  "priceCurrency": "IDR",
+  "availability": "https://schema.org/InStock",
+  "itemCondition": "https://schema.org/NewCondition",
+  "seller": { "@id": `${siteUrl}/#organization` },
+  "priceSpecification": {
+    "@type": "PriceSpecification",
+    "price": priceValue,
+    "priceCurrency": "IDR",
+    "valueAddedTaxIncluded": false,
+    "description": "Harga grosir B2B (min. order Rp 1.500.000) — hubungi admin untuk penawaran terbaru",
+  },
+  "shippingDetails": {
+    "@type": "OfferShippingDetails",
+    "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "IDR" },
+    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "ID", "addressRegion": "Jawa Barat" },
+    "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+      "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+    },
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "ID",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 1,
+    "returnFees": "https://schema.org/FreeReturn",
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "description": "Garansi retur 100% untuk produk tidak segar, klaim maksimal 24 jam setelah penerimaan.",
+  },
+});
+
 // ====================== SCHEMA ======================
 const jsonLdSchema = {
   "@context": "https://schema.org",
@@ -393,63 +431,36 @@ const jsonLdSchema = {
         "@type": "OfferCatalog",
         "name": `Katalog Sayuran Segar ${namaLokasi}`,
         "numberOfItems": products.length,
-        "itemListElement": products.map((p) => ({
-          "@type": "Offer",
-          "url": pageUrl,
-          "priceCurrency": "IDR",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "seller": { "@id": `${siteUrl}/#organization` },
-          "priceSpecification": {
-            "@type": "PriceSpecification",
+        "itemListElement": products.map((p) => {
+          const productPrice = p.price ?? 1500000;
+          return {
+            "@type": "Offer",
+            "url": pageUrl,
+            "price": productPrice,
             "priceCurrency": "IDR",
-            "valueAddedTaxIncluded": false,
-            "description": "Harga grosir B2B — hubungi admin untuk penawaran terbaru",
-          },
-          "itemOffered": {
-            "@type": "Product",
-            "name": p.name,
-            "category": p.category,
-            "brand": { "@type": "Brand", "name": companyData.name },
-            "image": `${siteUrl}/og-image.jpg`,
-            "description": buildProductDescription(p),
-            "sku": `${item.id}-${p.name.toLowerCase().replace(/\s+/g, "-")}`,
-            "mpn": `${item.id.toUpperCase()}-${p.category.replace(/\s+/g, "").toUpperCase()}`,
-            "offers": {
-              "@type": "Offer",
-              "url": pageUrl,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": { "@id": `${siteUrl}/#organization` },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": productPrice,
               "priceCurrency": "IDR",
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition",
-              "seller": { "@id": `${siteUrl}/#organization` },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "priceCurrency": "IDR",
-                "valueAddedTaxIncluded": false,
-                "description": "Harga grosir B2B — hubungi admin untuk penawaran terbaru",
-              },
-              "shippingDetails": {
-                "@type": "OfferShippingDetails",
-                "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "IDR" },
-                "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "ID", "addressRegion": "Jawa Barat" },
-                "deliveryTime": {
-                  "@type": "ShippingDeliveryTime",
-                  "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-                  "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-                },
-              },
-              "hasMerchantReturnPolicy": {
-                "@type": "MerchantReturnPolicy",
-                "applicableCountry": "ID",
-                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                "merchantReturnDays": 1,
-                "returnFees": "https://schema.org/FreeReturn",
-                "returnMethod": "https://schema.org/ReturnByMail",
-                "description": "Garansi retur 100% untuk produk tidak segar, klaim maksimal 24 jam setelah penerimaan.",
-              },
+              "valueAddedTaxIncluded": false,
+              "description": "Harga grosir B2B (min. order Rp 1.500.000) — hubungi admin untuk penawaran terbaru",
             },
-          },
-        })),
+            "itemOffered": {
+              "@type": "Product",
+              "name": p.name,
+              "category": p.category,
+              "brand": { "@type": "Brand", "name": companyData.name },
+              "image": `${siteUrl}/og-image.jpg`,
+              "description": buildProductDescription(p),
+              "sku": `${item.id}-${p.name.toLowerCase().replace(/\s+/g, "-")}`,
+              "mpn": `${item.id.toUpperCase()}-${p.category.replace(/\s+/g, "").toUpperCase()}`,
+              "offers": buildOfferSchema(productPrice),
+            },
+          };
+        }),
       },
     },
     {
